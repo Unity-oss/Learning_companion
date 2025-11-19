@@ -457,3 +457,263 @@ class FileManager:
             summary["backups_count"] = len(list(self.backup_dir.glob("*")))
         
         return summary
+    
+    def cleanup_old_backups(self, keep_count: int = 10) -> int:
+        """
+        Clean up old backup files, keeping only the most recent ones.
+        
+        Args:
+            keep_count: Number of backups to keep
+            
+        Returns:
+            Number of files deleted
+        """
+        try:
+            if not self.backup_dir.exists():
+                return 0
+            
+            # Get all backup files sorted by modification time (newest first)
+            backup_files = sorted(
+                self.backup_dir.glob("*"),
+                key=lambda p: p.stat().st_mtime,
+                reverse=True
+            )
+            
+            # Delete old backups
+            deleted_count = 0
+            for backup_file in backup_files[keep_count:]:
+                try:
+                    backup_file.unlink()
+                    deleted_count += 1
+                    logger.debug(f"Deleted old backup: {backup_file}")
+                except Exception as e:
+                    logger.warning(f"Failed to delete backup {backup_file}: {e}")
+            
+            if deleted_count > 0:
+                logger.info(f"Cleaned up {deleted_count} old backups, kept {min(len(backup_files), keep_count)}")
+            
+            return deleted_count
+            
+        except Exception as e:
+            logger.error(f"Failed to cleanup old backups: {e}")
+            return 0
+    
+    def validate_data_integrity(self) -> Dict[str, Any]:
+        """
+        Validate the integrity of stored data files.
+        
+        Returns:
+            Dictionary with validation results
+        """
+        results = {
+            "valid": True,
+            "errors": [],
+            "warnings": [],
+            "questions_valid": False,
+            "results_valid": False
+        }
+        
+        try:
+            # Validate questions file
+            if self.questions_file.exists():
+                try:
+                    with open(self.questions_file, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                    
+                    # Check required structure
+                    if "metadata" not in data or "questions" not in data:
+                        results["errors"].append("Questions file missing required structure")
+                        results["valid"] = False
+                    else:
+                        results["questions_valid"] = True
+                        
+                        # Validate each question
+                        invalid_questions = []
+                        for i, q_data in enumerate(data["questions"]):
+                            try:
+                                Question.from_dict(q_data)
+                            except Exception as e:
+                                invalid_questions.append(f"Question {i}: {str(e)}")
+                        
+                        if invalid_questions:
+                            results["warnings"].extend(invalid_questions)
+                            
+                except json.JSONDecodeError as e:
+                    results["errors"].append(f"Questions file contains invalid JSON: {e}")
+                    results["valid"] = False
+                except Exception as e:
+                    results["errors"].append(f"Failed to validate questions file: {e}")
+                    results["valid"] = False
+            
+            # Validate results file
+            if self.results_file.exists():
+                try:
+                    success, _, error = self.load_test_results()
+                    if success:
+                        results["results_valid"] = True
+                    else:
+                        results["errors"].append(f"Results file validation failed: {error}")
+                        results["valid"] = False
+                        
+                except Exception as e:
+                    results["errors"].append(f"Failed to validate results file: {e}")
+                    results["valid"] = False
+            
+        except Exception as e:
+            results["errors"].append(f"Data validation failed: {e}")
+            results["valid"] = False
+        
+        return results
+    
+    def export_data_backup(self, backup_path: Optional[str] = None) -> bool:
+        """
+        Create a complete backup of all data files.
+        
+        Args:
+            backup_path: Custom backup location (defaults to timestamped backup)
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            if backup_path is None:
+                timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                backup_path = self.data_dir / f"full_backup_{timestamp}"
+            else:
+                backup_path = Path(backup_path)
+            
+            backup_path.mkdir(exist_ok=True)
+            
+            # Copy all data files
+            files_copied = 0
+            for file_path in [self.questions_file, self.results_file, self.config_file]:
+                if file_path.exists():
+                    dest = backup_path / file_path.name
+                    shutil.copy2(file_path, dest)
+                    files_copied += 1
+            
+            # Create backup manifest
+            manifest = {
+                "backup_date": datetime.now().isoformat(),
+                "files_included": files_copied,
+                "data_summary": self.get_data_summary()
+            }
+            
+            manifest_file = backup_path / "backup_manifest.json"
+            with open(manifest_file, 'w', encoding='utf-8') as f:
+                json.dump(manifest, f, indent=2)
+            
+            logger.info(f"Created complete data backup at {backup_path} with {files_copied} files")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to create data backup: {e}")
+            return False
+    
+    def recover_from_backup(self, backup_source: str) -> bool:
+        """
+        Recover data from a backup source.
+        
+        Args:
+            backup_source: Path to backup file or directory
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            backup_path = Path(backup_source)
+            
+            if not backup_path.exists():
+                logger.error(f"Backup source does not exist: {backup_path}")
+                return False
+            
+            # Create current backup before recovery
+            self.export_data_backup()
+            
+            recovered_files = 0
+            
+            if backup_path.is_file() and backup_path.suffix == '.json':
+                # Single questions file recovery
+                dest = self.questions_file
+                shutil.copy2(backup_path, dest)
+                recovered_files += 1
+                logger.info(f"Recovered questions from {backup_path}")
+                
+            elif backup_path.is_dir():
+                # Directory recovery
+                for file_name in ["questions.json", "results.txt", "config.json"]:
+                    source_file = backup_path / file_name
+                    if source_file.exists():
+                        dest_file = self.data_dir / file_name
+                        shutil.copy2(source_file, dest_file)
+                        recovered_files += 1
+                        logger.info(f"Recovered {file_name} from backup")
+            
+            if recovered_files > 0:
+                logger.info(f"Successfully recovered {recovered_files} files from backup")
+                return True
+            else:
+                logger.warning("No files were recovered from backup")
+                return False
+                
+        except Exception as e:
+            logger.error(f"Failed to recover from backup: {e}")
+            return False
+    
+    def get_storage_stats(self) -> Dict[str, Any]:
+        """
+        Get detailed storage statistics and health metrics.
+        
+        Returns:
+            Dictionary with storage information
+        """
+        stats = {
+            "data_directory": str(self.data_dir),
+            "total_size_mb": 0,
+            "file_count": 0,
+            "backup_count": 0,
+            "backup_size_mb": 0,
+            "oldest_backup": None,
+            "newest_backup": None,
+            "health_status": "good"
+        }
+        
+        try:
+            # Main data files
+            total_size = 0
+            file_count = 0
+            
+            for file_path in self.data_dir.rglob("*"):
+                if file_path.is_file():
+                    size = file_path.stat().st_size
+                    total_size += size
+                    file_count += 1
+            
+            stats["total_size_mb"] = round(total_size / (1024 * 1024), 2)
+            stats["file_count"] = file_count
+            
+            # Backup statistics
+            if self.backup_dir.exists():
+                backup_files = list(self.backup_dir.glob("*"))
+                stats["backup_count"] = len(backup_files)
+                
+                if backup_files:
+                    backup_times = [f.stat().st_mtime for f in backup_files]
+                    stats["oldest_backup"] = datetime.fromtimestamp(min(backup_times)).isoformat()
+                    stats["newest_backup"] = datetime.fromtimestamp(max(backup_times)).isoformat()
+                    
+                    backup_size = sum(f.stat().st_size for f in backup_files if f.is_file())
+                    stats["backup_size_mb"] = round(backup_size / (1024 * 1024), 2)
+            
+            # Health check
+            validation = self.validate_data_integrity()
+            if not validation["valid"]:
+                stats["health_status"] = "corrupted"
+            elif validation["warnings"]:
+                stats["health_status"] = "warnings"
+            
+        except Exception as e:
+            logger.error(f"Failed to get storage stats: {e}")
+            stats["health_status"] = "error"
+        
+        return stats

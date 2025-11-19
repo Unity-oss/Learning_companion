@@ -45,10 +45,10 @@
   - [x] Results persistence to results.txt
 
 ## Data Persistence
-- [] JSON file structure for questions storage
-- [] Statistics persistence
-- [] Test results logging with timestamps
-- [] Question enable/disable status storage
+- [x] JSON file structure for questions storage
+- [x] Statistics persistence
+- [x] Test results logging with timestamps
+- [x] Question enable/disable status storage
 
 ## Code Quality & Standards
 - [] Proper docstrings for all classes and methods (Google/NumPy style)
