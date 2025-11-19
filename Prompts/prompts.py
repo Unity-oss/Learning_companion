@@ -7,8 +7,7 @@ This module contains all the prompts used to interact with the LLM for:
 - Content validation and formatting
 """
 
-from typing import Dict, Any, List, Tuple
-
+from typing import Any, Dict, List, Optional, Tuple
 
 # Question Generation Prompts
 QUESTION_GENERATION_SYSTEM_PROMPT = """
@@ -114,32 +113,30 @@ Provide validation feedback.
 def get_question_generation_prompt(topic: str) -> Dict[str, str]:
     """
     Get formatted prompts for question generation.
-    
+
     Args:
         topic: The topic to generate questions about
-        
+
     Returns:
         Dictionary with system and user prompts
     """
     return {
         "system": QUESTION_GENERATION_SYSTEM_PROMPT,
-        "user": QUESTION_GENERATION_USER_PROMPT.format(topic=topic)
+        "user": QUESTION_GENERATION_USER_PROMPT.format(topic=topic),
     }
 
 
 def get_answer_evaluation_prompt(
-    question: str, 
-    reference_answer: str, 
-    student_answer: str
+    question: str, reference_answer: str, student_answer: str
 ) -> Dict[str, str]:
     """
     Get formatted prompts for answer evaluation.
-    
+
     Args:
         question: The original question
         reference_answer: The correct/reference answer
         student_answer: The student's submitted answer
-        
+
     Returns:
         Dictionary with system and user prompts
     """
@@ -148,34 +145,30 @@ def get_answer_evaluation_prompt(
         "user": ANSWER_EVALUATION_USER_PROMPT.format(
             question=question,
             reference_answer=reference_answer,
-            student_answer=student_answer
-        )
+            student_answer=student_answer,
+        ),
     }
 
 
 def get_content_validation_prompt(
-    question: str,
-    answer_content: str,
-    topic: str
+    question: str, answer_content: str, topic: str
 ) -> Dict[str, str]:
     """
     Get formatted prompts for content validation.
-    
+
     Args:
         question: The question to validate
         answer_content: The answer or options to validate
         topic: The topic context
-        
+
     Returns:
         Dictionary with system and user prompts
     """
     return {
         "system": CONTENT_VALIDATION_SYSTEM_PROMPT,
         "user": CONTENT_VALIDATION_USER_PROMPT.format(
-            question=question,
-            answer_content=answer_content,
-            topic=topic
-        )
+            question=question, answer_content=answer_content, topic=topic
+        ),
     }
 
 
@@ -185,7 +178,7 @@ DIFFICULTY_SPECIFIC_PROMPTS = {
     2: "Include simple application of concepts. Questions should test basic understanding.",
     3: "Mix recall, comprehension, and application. Questions should test solid understanding.",
     4: "Emphasize analysis and synthesis. Questions should challenge deeper thinking.",
-    5: "Focus on evaluation, creation, and complex problem-solving. Questions should be challenging."
+    5: "Focus on evaluation, creation, and complex problem-solving. Questions should be challenging.",
 }
 
 # Topic-specific prompt modifiers
@@ -199,36 +192,38 @@ TOPIC_MODIFIERS = {
 
 
 def get_enhanced_question_generation_prompt(
-    topic: str, 
-    difficulty: int = 3, 
+    topic: str,
+    difficulty: int = 3,
     question_count: int = 5,
-    focus_areas: list = None
+    focus_areas: Optional[List[str]] = None,
 ) -> Dict[str, str]:
     """
     Get enhanced prompts for question generation with difficulty and focus control.
-    
+
     Args:
         topic: The topic to generate questions about
         difficulty: Difficulty level (1-5)
         question_count: Number of questions to generate
         focus_areas: Specific areas to focus on
-        
+
     Returns:
         Dictionary with system and user prompts
     """
-    difficulty_instruction = DIFFICULTY_SPECIFIC_PROMPTS.get(difficulty, DIFFICULTY_SPECIFIC_PROMPTS[3])
-    
+    difficulty_instruction = DIFFICULTY_SPECIFIC_PROMPTS.get(
+        difficulty, DIFFICULTY_SPECIFIC_PROMPTS[3]
+    )
+
     # Detect topic type for specific modifiers
     topic_modifier = ""
     for topic_type, modifier in TOPIC_MODIFIERS.items():
         if topic_type.lower() in topic.lower():
             topic_modifier = f"\n\nSpecial Instructions: {modifier}"
             break
-    
+
     focus_instruction = ""
     if focus_areas:
         focus_instruction = f"\n\nFocus Areas: Pay special attention to these aspects: {', '.join(focus_areas)}"
-    
+
     enhanced_system_prompt = f"""{QUESTION_GENERATION_SYSTEM_PROMPT}
 
 Difficulty Level Instructions (Level {difficulty}/5):
@@ -236,59 +231,58 @@ Difficulty Level Instructions (Level {difficulty}/5):
 
 Generate exactly {question_count} questions with appropriate difficulty distribution.
 """
-    
+
     enhanced_user_prompt = f"""{QUESTION_GENERATION_USER_PROMPT.format(topic=topic)}
 
 Target difficulty: {difficulty}/5
 Question count: {question_count}
 """
-    
-    return {
-        "system": enhanced_system_prompt,
-        "user": enhanced_user_prompt
-    }
+
+    return {"system": enhanced_system_prompt, "user": enhanced_user_prompt}
 
 
 def get_contextual_evaluation_prompt(
     question: str,
     reference_answer: str,
     student_answer: str,
-    context: Dict[str, Any] = None
+    context: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, str]:
     """
     Get evaluation prompts with additional context for more accurate assessment.
-    
+
     Args:
         question: The original question
         reference_answer: The correct/reference answer
         student_answer: The student's submitted answer
         context: Additional context (difficulty level, topic, etc.)
-        
+
     Returns:
         Dictionary with system and user prompts
     """
     context_info = ""
     if context:
-        if 'difficulty' in context:
+        if "difficulty" in context:
             context_info += f"\nQuestion Difficulty: {context['difficulty']}/5"
-        if 'topic' in context:
+        if "topic" in context:
             context_info += f"\nTopic Area: {context['topic']}"
-        if 'key_points' in context:
-            context_info += f"\nKey Points to Look For: {', '.join(context['key_points'])}"
-    
+        if "key_points" in context:
+            context_info += (
+                f"\nKey Points to Look For: {', '.join(context['key_points'])}"
+            )
+
     enhanced_system_prompt = f"""{ANSWER_EVALUATION_SYSTEM_PROMPT}
 {context_info}
 
 Adjust evaluation strictness based on difficulty level and topic complexity.
 """
-    
+
     return {
         "system": enhanced_system_prompt,
         "user": ANSWER_EVALUATION_USER_PROMPT.format(
             question=question,
             reference_answer=reference_answer,
-            student_answer=student_answer
-        )
+            student_answer=student_answer,
+        ),
     }
 
 
@@ -301,80 +295,87 @@ Use this exact structure:
   "questions": [...]
 }
 """,
-    
     "insufficient_questions": """
 You provided fewer questions than requested. Please generate the exact number of questions specified.
 """,
-    
     "missing_fields": """
 Your response was missing required fields. Ensure each question has all necessary properties:
 - For MCQ: type, question, options (4 items), correct_answer, explanation
 - For freeform: type, question, reference_answer, key_points
-"""
+""",
 }
 
 
-def get_retry_prompt(original_prompt: Dict[str, str], error_type: str) -> Dict[str, str]:
+def get_retry_prompt(
+    original_prompt: Dict[str, str], error_type: str
+) -> Dict[str, str]:
     """
     Get a retry prompt with additional instructions based on the error.
-    
+
     Args:
         original_prompt: The original prompt that failed
         error_type: Type of error encountered
-        
+
     Returns:
         Enhanced prompt with retry instructions
     """
-    retry_instruction = RETRY_PROMPTS.get(error_type, "Please try again with correct format.")
-    
+    retry_instruction = RETRY_PROMPTS.get(
+        error_type, "Please try again with correct format."
+    )
+
     enhanced_system_prompt = f"""{original_prompt['system']}
 
 IMPORTANT RETRY INSTRUCTION:
 {retry_instruction}
 """
-    
-    return {
-        "system": enhanced_system_prompt,
-        "user": original_prompt['user']
-    }
+
+    return {"system": enhanced_system_prompt, "user": original_prompt["user"]}
 
 
 # Validation prompts for different question types
 def validate_question_format(question_data: Dict[str, Any]) -> Tuple[bool, List[str]]:
     """
     Validate question data format and completeness.
-    
+
     Args:
         question_data: Question data to validate
-        
+
     Returns:
         Tuple of (is_valid, error_messages)
     """
     errors = []
-    
+
     # Check required fields
-    if 'type' not in question_data:
+    if "type" not in question_data:
         errors.append("Missing 'type' field")
-    
-    if 'question' not in question_data or not question_data['question'].strip():
+
+    if "question" not in question_data or not question_data["question"].strip():
         errors.append("Missing or empty 'question' field")
-    
-    question_type = question_data.get('type', '').lower()
-    
-    if question_type == 'mcq':
-        if 'options' not in question_data:
+
+    question_type = question_data.get("type", "").lower()
+
+    if question_type == "mcq":
+        if "options" not in question_data:
             errors.append("MCQ questions must have 'options' field")
-        elif not isinstance(question_data['options'], list) or len(question_data['options']) != 4:
+        elif (
+            not isinstance(question_data["options"], list)
+            or len(question_data["options"]) != 4
+        ):
             errors.append("MCQ questions must have exactly 4 options")
-        
-        if 'correct_answer' not in question_data:
+
+        if "correct_answer" not in question_data:
             errors.append("MCQ questions must have 'correct_answer' field")
-    
-    elif question_type == 'freeform':
-        if 'reference_answer' not in question_data or not question_data['reference_answer'].strip():
+
+    elif question_type == "freeform":
+        if (
+            "reference_answer" not in question_data
+            or not question_data["reference_answer"].strip()
+        ):
             errors.append("Freeform questions must have 'reference_answer' field")
-    
+
     else:
-        errors.append(f"Invalid question type: {question_type}. Must be 'mcq' or 'freeform'")
-    
+        errors.append(
+            f"Invalid question type: {question_type}. Must be 'mcq' or 'freeform'"
+        )
+
     return len(errors) == 0, errors

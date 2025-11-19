@@ -10,17 +10,15 @@ import logging.config
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any
+from typing import Any, Dict
 
 
 def setup_logging(
-    log_level: str = "INFO",
-    log_to_file: bool = True,
-    log_to_console: bool = True
+    log_level: str = "INFO", log_to_file: bool = True, log_to_console: bool = True
 ) -> None:
     """
     Set up logging configuration for the application.
-    
+
     Args:
         log_level: Logging level (DEBUG, INFO, WARNING, ERROR, CRITICAL)
         log_to_file: Whether to log to a file
@@ -29,10 +27,12 @@ def setup_logging(
     # Create logs directory if it doesn't exist
     log_dir = Path("logs")
     log_dir.mkdir(exist_ok=True)
-    
+
     # Generate log filename with timestamp
-    log_filename = log_dir / f"learning_companion_{datetime.now().strftime('%Y%m%d')}.log"
-    
+    log_filename = (
+        log_dir / f"learning_companion_{datetime.now().strftime('%Y%m%d')}.log"
+    )
+
     # Define logging configuration
     logging_config: Dict[str, Any] = {
         "version": 1,
@@ -40,19 +40,14 @@ def setup_logging(
         "formatters": {
             "detailed": {
                 "format": "%(asctime)s - %(name)s - %(levelname)s - %(filename)s:%(lineno)d - %(message)s",
-                "datefmt": "%Y-%m-%d %H:%M:%S"
+                "datefmt": "%Y-%m-%d %H:%M:%S",
             },
-            "simple": {
-                "format": "%(levelname)s - %(message)s"
-            }
+            "simple": {"format": "%(levelname)s - %(message)s"},
         },
         "handlers": {},
-        "root": {
-            "level": log_level,
-            "handlers": []
-        }
+        "root": {"level": log_level, "handlers": []},
     }
-    
+
     # Add file handler if requested
     if log_to_file:
         logging_config["handlers"]["file"] = {
@@ -62,20 +57,20 @@ def setup_logging(
             "filename": str(log_filename),
             "maxBytes": 10485760,  # 10MB
             "backupCount": 5,
-            "encoding": "utf8"
+            "encoding": "utf8",
         }
         logging_config["root"]["handlers"].append("file")
-    
+
     # Add console handler if requested
     if log_to_console:
         logging_config["handlers"]["console"] = {
             "class": "logging.StreamHandler",
             "level": log_level,
             "formatter": "simple",
-            "stream": "ext://sys.stdout"
+            "stream": "ext://sys.stdout",
         }
         logging_config["root"]["handlers"].append("console")
-    
+
     # Apply configuration
     logging.config.dictConfig(logging_config)
 
@@ -83,10 +78,10 @@ def setup_logging(
 def get_logger(name: str) -> logging.Logger:
     """
     Get a logger instance for a module.
-    
+
     Args:
         name: Name of the module (usually __name__)
-        
+
     Returns:
         Configured logger instance
     """
