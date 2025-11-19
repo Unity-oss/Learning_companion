@@ -1,0 +1,37 @@
+# AI-Powered Learning Companion - Dependencies
+# Core dependencies for the learning companion application
+
+# LLM API clients
+openai>=1.0.0                    # OpenAI GPT API integration
+anthropic>=0.18.0               # Anthropic Claude API (alternative)
+
+# Data handling and persistence
+pydantic>=2.0.0                 # Data validation and settings management
+python-dotenv>=1.0.0            # Environment variable management
+
+# HTTP requests and networking
+requests>=2.31.0                # HTTP library for API calls
+httpx>=0.25.0                   # Async HTTP client (if needed)
+
+# Data processing
+pandas>=2.0.0                   # Data manipulation (for statistics)
+numpy>=1.24.0                   # Numerical computations
+
+# Development and testing
+pytest>=7.4.0                   # Testing framework
+pytest-mock>=3.11.0             # Mocking for tests
+pytest-asyncio>=0.21.0          # Async test support
+black>=23.0.0                   # Code formatting
+flake8>=6.0.0                   # Code linting
+mypy>=1.5.0                     # Static type checking
+
+# Optional: Progress bars and CLI enhancements
+tqdm>=4.65.0                    # Progress bars
+rich>=13.0.0                    # Rich text and beautiful formatting
+click>=8.1.0                    # CLI framework (if needed)
+
+# Security
+cryptography>=41.0.0            # Encryption utilities (if needed)
+
+# Logging enhancements
+colorlog>=6.7.0                 # Colored logging output

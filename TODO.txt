@@ -1,0 +1,92 @@
+# AI-Powered Learning Companion - TODO List
+
+## Project Structure Setup
+- [x] Create main application structure with proper package organization
+- [x] Set up logging configuration
+- [x] Create prompts directory with system and user prompts
+- [x] Set up mypy configuration for strict type checking
+- [x] Create requirements.txt with necessary dependencies
+
+## Core Classes & Architecture (OOP)
+- [] Create Question class with proper type hints and docstrings
+- [] Create QuizManager class for managing questions and statistics
+- [] Create LLMClient class for API interactions
+- [] Create UserInterface class for menu handling
+- [] Create FileManager class for persistence operations
+
+## LLM Integration
+- [] Implement secure API key handling (environment variables)
+- [] Create system/user prompts for question generation
+- [] Create system/user prompts for answer evaluation
+- [] Implement error handling for API calls (rate limits, network issues)
+- [] Add retry logic for failed API calls
+
+## Core Functionality
+- [] Generate Questions Mode:
+  - [] Topic input with validation
+  - [] LLM question generation (MCQ and freeform)
+  - [] User validation/editing of generated questions
+  - [] Persistent storage with unique IDs
+- [] Statistics Viewing Mode:
+  - [] Display all questions with metadata
+  - [] Show performance statistics
+- [] Manage Questions Mode:
+  - [] List questions functionality
+  - [] Enable/disable questions with confirmation
+  - [] Persist enable/disable status
+- [] Practice Mode:
+  - [] Weighted random selection based on performance
+  - [] MCQ evaluation (direct comparison)
+  - [] Freeform evaluation (LLM-based)
+  - [] Statistics updates
+- [] Test Mode:
+  - [] Random question selection without repetition
+  - [] Score calculation and display
+  - [] Results persistence to results.txt
+
+## Data Persistence
+- [] JSON file structure for questions storage
+- [] Statistics persistence
+- [] Test results logging with timestamps
+- [] Question enable/disable status storage
+
+## Code Quality & Standards
+- [] Proper docstrings for all classes and methods (Google/NumPy style)
+- [] Comprehensive type hints for all functions
+- [] PEP8 compliance
+- [] Mypy strict mode compatibility
+- [] Logging implementation throughout the application
+- [] Error handling and exception management
+
+## Testing
+- [] Unit tests for Question class
+- [] Unit tests for statistics calculations
+- [] Unit tests for file I/O operations
+- [] Unit tests for MCQ evaluation logic
+- [] Unit tests for quiz manager functionality
+- [ ] Mock tests for LLM API interactions (partially complete)
+- [ ] Integration tests for core workflows
+
+## Configuration & Security
+- [] Environment variables for API keys
+- [] Configuration file for application settings
+- [] .gitignore setup to exclude sensitive files
+- [] API key validation and error handling
+
+## Documentation
+- [] README.md with project overview and setup instructions
+- [] API documentation for classes and methods
+- [] Usage examples and screenshots
+- [] Installation and configuration guide
+
+## Git & Version Control
+- [ ] Initialize git repository
+- [ ] Set up proper .gitignore
+- [ ] Create meaningful commit messages
+- [ ] Upload to GitHub with proper documentation
+
+## Final Review Preparation
+- [] Code review and refactoring
+- [] Performance testing
+- [] Error edge case testing
+- [] Documentation completeness check
