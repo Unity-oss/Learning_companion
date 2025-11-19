@@ -18,7 +18,6 @@ from llm_client import (
     LLMClientFactory
 )
 from models import Question, QuestionType, QuestionSource
-from config.api_config import APIConfig
 
 
 class TestLLMResponse(unittest.TestCase):
@@ -171,7 +170,7 @@ class TestOpenAIClient(unittest.TestCase):
     def setUp(self):
         """Set up test fixtures with mocked OpenAI."""
         # Mock API config
-        self.mock_config = Mock(spec=APIConfig)
+        self.mock_config = Mock()
         self.mock_config.api_key = "test-api-key"
         self.mock_config.base_url = "https://api.openai.com/v1"
         self.mock_config.default_model = "gpt-3.5-turbo"
@@ -180,9 +179,7 @@ class TestOpenAIClient(unittest.TestCase):
         self.mock_config.timeout = 30
         
         # Create client with mocked config
-        with patch('llm_client.APIConfig.load_from_env') as mock_load:
-            mock_load.return_value = self.mock_config
-            self.client = OpenAIClient(api_config=self.mock_config)
+        self.client = OpenAIClient(api_config=self.mock_config)
 
     @patch('llm_client.OpenAI')
     def test_initialization(self, mock_openai_class):
@@ -326,10 +323,15 @@ class TestOpenAIClient(unittest.TestCase):
     @patch('llm_client.OpenAI')
     def test_rate_limit_handling(self, mock_openai_class):
         """Test rate limit error handling."""
-        from openai import RateLimitError
+        # Create mock RateLimitError for testing
+        class MockRateLimitError(Exception):
+            def __init__(self, message, response=None, body=None):
+                super().__init__(message)
+                self.response = response
+                self.body = body
         
         mock_client = Mock()
-        mock_client.chat.completions.create.side_effect = RateLimitError(
+        mock_client.chat.completions.create.side_effect = MockRateLimitError(
             message="Rate limit exceeded",
             response=Mock(),
             body={}
@@ -349,7 +351,7 @@ class TestLLMManager(unittest.TestCase):
 
     def setUp(self):
         """Set up test fixtures."""
-        self.mock_config = Mock(spec=APIConfig)
+        self.mock_config = Mock()
         self.mock_client = Mock()
         
         with patch('llm_client.LLMClientFactory.create_client') as mock_factory:
@@ -408,7 +410,7 @@ class TestLLMClientFactory(unittest.TestCase):
 
     def test_create_openai_client(self):
         """Test creating OpenAI client."""
-        mock_config = Mock(spec=APIConfig)
+        mock_config = Mock()
         
         with patch('llm_client.OpenAIClient') as mock_openai:
             mock_instance = Mock()
@@ -432,7 +434,7 @@ class TestLLMClientFactory(unittest.TestCase):
 
     def test_create_client_with_kwargs(self):
         """Test creating client with additional kwargs."""
-        mock_config = Mock(spec=APIConfig)
+        mock_config = Mock()
         
         with patch('llm_client.OpenAIClient') as mock_openai:
             LLMClientFactory.create_client(

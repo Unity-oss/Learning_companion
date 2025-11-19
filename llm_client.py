@@ -13,10 +13,23 @@ from typing import Dict, List, Optional, Any, Tuple
 from dataclasses import dataclass
 from abc import ABC, abstractmethod
 
-import openai
-from openai import OpenAI
-import requests
-from requests.exceptions import RequestException, HTTPError, Timeout
+# Optional imports for production dependencies
+try:
+    import openai
+    from openai import OpenAI
+    OPENAI_AVAILABLE = True
+except ImportError:
+    OPENAI_AVAILABLE = False
+    openai = None
+    OpenAI = None
+
+try:
+    import requests
+    from requests.exceptions import RequestException, HTTPError, Timeout
+    REQUESTS_AVAILABLE = True
+except ImportError:
+    REQUESTS_AVAILABLE = False
+    requests = None
 
 from config.logging_config import get_logger
 from config.config_manager import get_api_config, APIConfig
@@ -117,6 +130,12 @@ class OpenAIClient(BaseLLMClient):
             retry_delay: Delay between retries (overrides config)
             timeout: Request timeout (overrides config)
         """
+        # Check if OpenAI is available
+        if not OPENAI_AVAILABLE:
+            raise ImportError(
+                "OpenAI library is not installed. Install with: pip install openai"
+            )
+            
         # Load configuration
         if api_config is None:
             api_config = get_api_config()
@@ -685,3 +704,144 @@ class LLMManager:
         except Exception as e:
             logger.error(f"LLM connection test error: {e}")
             return False, f"Connection test failed: {str(e)}"
+
+
+class MockLLMClient(BaseLLMClient):
+    """
+    Mock LLM client for testing and development.
+    
+    Provides realistic mock responses without making actual API calls.
+    Useful for testing and when API keys are not available.
+    """
+    
+    def __init__(self):
+        """Initialize mock LLM client."""
+        logger.info("Initialized Mock LLM client")
+        
+    def generate_questions(
+        self, 
+        topic: str, 
+        difficulty: int = 3, 
+        question_count: int = 5, 
+        focus_areas: Optional[List[str]] = None
+    ) -> LLMResponse:
+        """Generate mock questions for testing."""
+        import time
+        
+        # Simulate API delay
+        time.sleep(0.5)
+        
+        mock_content = f"""Here are {question_count} questions about {topic}:
+
+**Multiple Choice Questions:**
+
+1. What is a fundamental concept in {topic}?
+   A) Basic principle A
+   B) Basic principle B  
+   C) Basic principle C
+   D) Basic principle D
+   *Correct Answer: A*
+
+2. Which of the following best describes {topic}?
+   A) Description A
+   B) Description B
+   C) Description C
+   D) Description D
+   *Correct Answer: B*
+
+**Free-form Questions:**
+
+3. Explain the importance of {topic} in modern applications.
+   *Reference Answer: {topic} is important because it provides fundamental understanding and practical applications in various fields.*
+
+4. Describe the relationship between {topic} and related concepts.
+   *Reference Answer: {topic} relates to other concepts through shared principles and interconnected methodologies.*
+
+5. What are the main challenges when learning {topic}?
+   *Reference Answer: The main challenges include understanding core concepts, practical application, and staying current with developments.*
+"""
+        
+        return LLMResponse(
+            success=True,
+            content=mock_content,
+            tokens_used=250,
+            response_time=0.5,
+            model_used="mock-gpt-4o-mini"
+        )
+        
+    def evaluate_answer(
+        self, 
+        question: str, 
+        reference_answer: str, 
+        student_answer: str,
+        context: Optional[Dict[str, Any]] = None
+    ) -> LLMResponse:
+        """Evaluate student answer with mock response."""
+        import time
+        
+        # Simulate API delay
+        time.sleep(0.3)
+        
+        # Simple mock evaluation based on similarity
+        similarity_score = 0.8  # Mock score
+        
+        mock_content = f"""**Evaluation Result:**
+        
+**Score: {similarity_score:.1f}/1.0**
+
+**Feedback:**
+Your answer demonstrates good understanding of the concept. You've covered the main points from the reference answer. Consider expanding on specific details for a more comprehensive response.
+
+**Areas for improvement:**
+- Add more specific examples
+- Include technical details where appropriate
+- Connect to broader concepts
+
+**Strengths:**
+- Clear explanation
+- Good structure
+- Relevant content
+"""
+        
+        return LLMResponse(
+            success=True,
+            content=mock_content,
+            tokens_used=150,
+            response_time=0.3,
+            model_used="mock-gpt-4o-mini"
+        )
+        
+    def validate_content(
+        self, question: str, answer_content: str, topic: str
+    ) -> LLMResponse:
+        """Validate content with mock response."""
+        import time
+        
+        # Simulate API delay
+        time.sleep(0.2)
+        
+        mock_content = """**Content Validation Result:**
+
+**Status: VALID**
+
+**Quality Score: 85/100**
+
+**Assessment:**
+- Question is well-structured and appropriate for the topic
+- Answer content is accurate and comprehensive
+- Difficulty level is suitable
+- Language is clear and professional
+
+**Suggestions:**
+- Question structure is good
+- Answer provides adequate detail
+- Content is factually accurate
+"""
+        
+        return LLMResponse(
+            success=True,
+            content=mock_content,
+            tokens_used=100,
+            response_time=0.2,
+            model_used="mock-gpt-4o-mini"
+        )

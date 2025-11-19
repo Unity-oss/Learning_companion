@@ -26,13 +26,8 @@ class TestFileManager(unittest.TestCase):
         self.temp_dir = tempfile.mkdtemp()
         self.test_file = os.path.join(self.temp_dir, "test_questions.json")
         self.backup_dir = os.path.join(self.temp_dir, "backups")
-        
-        self.file_manager = FileManager(
-            file_path=self.test_file,
-            backup_dir=self.backup_dir
-        )
-        
-        # Create sample questions for testing
+
+        self.file_manager = FileManager(data_directory=self.temp_dir)        # Create sample questions for testing
         self.sample_questions = self._create_sample_questions()
 
     def tearDown(self):

@@ -9,7 +9,7 @@ import os
 import re
 import stat
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, Any
 from dataclasses import dataclass
 from config.logging_config import get_logger
 
@@ -337,14 +337,14 @@ class SecurityValidator:
         except Exception:
             return False
             
-    def get_summary(self) -> Dict[str, any]:
+    def get_summary(self) -> Dict[str, Any]:
         """
         Get summary of security validation results.
         
         Returns:
             Dictionary with validation summary
         """
-        summary = {
+        summary: Dict[str, Any] = {
             'total_issues': len(self.issues),
             'by_level': {},
             'by_category': {},
