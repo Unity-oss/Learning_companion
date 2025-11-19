@@ -17,8 +17,11 @@ logger = get_logger(__name__)
 class APIKeyValidator:
     """Validator for API keys with security best practices."""
 
-    # Pattern for OpenAI API keys (starts with sk- followed by characters)
-    OPENAI_KEY_PATTERN = re.compile(r"^sk-[a-zA-Z0-9]{48,}$")
+    # Patterns for OpenAI API keys (legacy and project-based formats)
+    OPENAI_KEY_PATTERNS = [
+        re.compile(r"^sk-[a-zA-Z0-9]{48}$"),           # Legacy format
+        re.compile(r"^sk-proj-[a-zA-Z0-9_-]{120,}$"),  # Project-based format
+    ]
 
     @classmethod
     def validate_openai_key(cls, api_key: Optional[str]) -> Tuple[bool, str]:
@@ -59,9 +62,15 @@ class APIKeyValidator:
         if len(api_key) < 50:
             return False, "OpenAI API key appears too short"
 
-        # Check for valid characters
-        if not cls.OPENAI_KEY_PATTERN.match(api_key):
-            return False, "API key contains invalid characters"
+        # Check for valid characters using updated patterns
+        format_valid = False
+        for pattern in cls.OPENAI_KEY_PATTERNS:
+            if pattern.match(api_key):
+                format_valid = True
+                break
+                
+        if not format_valid:
+            return False, "API key format is invalid (expected sk-... or sk-proj-... format)"
 
         return True, "API key format is valid"
 

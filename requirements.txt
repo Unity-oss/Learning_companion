@@ -9,6 +9,9 @@ anthropic>=0.18.0               # Anthropic Claude API (alternative)
 pydantic>=2.0.0                 # Data validation and settings management
 python-dotenv>=1.0.0            # Environment variable management
 
+# Configuration management
+PyYAML>=6.0                     # YAML configuration file support
+
 # HTTP requests and networking
 requests>=2.31.0                # HTTP library for API calls
 httpx>=0.25.0                   # Async HTTP client (if needed)
