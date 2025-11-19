@@ -22,27 +22,27 @@
 - [x] Add retry logic for failed API calls
 
 ## Core Functionality
-- [] Generate Questions Mode:
-  - [] Topic input with validation
-  - [] LLM question generation (MCQ and freeform)
-  - [] User validation/editing of generated questions
-  - [] Persistent storage with unique IDs
-- [] Statistics Viewing Mode:
-  - [] Display all questions with metadata
-  - [] Show performance statistics
-- [] Manage Questions Mode:
-  - [] List questions functionality
-  - [] Enable/disable questions with confirmation
-  - [] Persist enable/disable status
-- [] Practice Mode:
-  - [] Weighted random selection based on performance
-  - [] MCQ evaluation (direct comparison)
-  - [] Freeform evaluation (LLM-based)
-  - [] Statistics updates
-- [] Test Mode:
-  - [] Random question selection without repetition
-  - [] Score calculation and display
-  - [] Results persistence to results.txt
+- [x] Generate Questions Mode:
+  - [x] Topic input with validation
+  - [x] LLM question generation (MCQ and freeform)
+  - [x] User validation/editing of generated questions
+  - [x] Persistent storage with unique IDs
+- [x] Statistics Viewing Mode:
+  - [x] Display all questions with metadata
+  - [x] Show performance statistics
+- [x] Manage Questions Mode:
+  - [x] List questions functionality
+  - [x] Enable/disable questions with confirmation
+  - [x] Persist enable/disable status
+- [x] Practice Mode:
+  - [x] Weighted random selection based on performance
+  - [x] MCQ evaluation (direct comparison)
+  - [x] Freeform evaluation (LLM-based)
+  - [x] Statistics updates
+- [x] Test Mode:
+  - [x] Random question selection without repetition
+  - [x] Score calculation and display
+  - [x] Results persistence to results.txt
 
 ## Data Persistence
 - [] JSON file structure for questions storage

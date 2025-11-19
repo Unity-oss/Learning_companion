@@ -253,7 +253,7 @@ class UserInterface:
     # Mode Implementation Methods
     
     def _generate_questions_mode(self) -> None:
-        """Handle question generation mode."""
+        """Handle enhanced question generation mode with difficulty and focus areas."""
         self.formatter.print_header("Question Generation Mode")
         
         try:
@@ -271,11 +271,38 @@ class UserInterface:
                 print(f"❌ {error_msg}")
                 return
             
+            # Get difficulty level
+            print("\nDifficulty levels:")
+            print("1 - Basic (recall and recognition)")
+            print("2 - Simple (basic understanding)")  
+            print("3 - Moderate (solid understanding)")
+            print("4 - Advanced (analysis and synthesis)")
+            print("5 - Expert (complex problem-solving)")
+            
+            difficulty_str = self._get_input("Enter difficulty level (1-5, default=3): ") or "3"
+            is_valid, difficulty, error_msg = self.validator.validate_integer_input(difficulty_str, 1, 5)
+            
+            if not is_valid:
+                print(f"❌ {error_msg}")
+                return
+            
+            # Get focus areas (optional)
+            focus_areas_input = self._get_input("Enter focus areas (comma-separated, optional): ").strip()
+            focus_areas = [area.strip() for area in focus_areas_input.split(",") if area.strip()] if focus_areas_input else None
+            
             print(f"\n🤖 Generating {count} questions about '{topic}'...")
+            print(f"📊 Difficulty level: {difficulty}/5")
+            if focus_areas:
+                print(f"🎯 Focus areas: {', '.join(focus_areas)}")
             print("⏳ This may take a moment...")
             
-            # Generate questions
-            success, questions, error = self.quiz_manager.generate_questions(topic, count)
+            # Generate questions with enhanced parameters
+            success, questions, error = self.quiz_manager.generate_questions(
+                topic=topic,
+                count=count,
+                difficulty=difficulty,
+                focus_areas=focus_areas
+            )
             
             if not success:
                 print(f"❌ Failed to generate questions: {error}")
@@ -305,6 +332,8 @@ class UserInterface:
             
             # Display question details
             print(f"Type: {question.question_type.value.upper()}")
+            print(f"Difficulty: {question.difficulty}/5")
+            print(f"Topic: {question.topic}")
             print(f"Question: {question.question_text}")
             
             if question.question_type == QuestionType.MCQ:
@@ -409,7 +438,7 @@ class UserInterface:
             return None
     
     def _statistics_viewing_mode(self) -> None:
-        """Handle statistics viewing mode."""
+        """Handle comprehensive statistics viewing mode with detailed metadata."""
         self.formatter.print_header("Statistics Viewing")
         
         try:
@@ -419,38 +448,130 @@ class UserInterface:
             print("📊 Overall Statistics:")
             self.formatter.print_statistics_table(stats)
             
-            # Topic breakdown
-            if stats.get('topics'):
-                print("\n📚 Topics:")
-                for topic in stats['topics']:
-                    print(f"  • {topic}")
+            # Difficulty distribution
+            print("\n🎚️ Difficulty Distribution:")
+            difficulty_stats = stats.get('difficulty_distribution', {})
+            for level in range(1, 6):
+                count = difficulty_stats.get(str(level), 0)
+                print(f"  Level {level}: {count} questions")
             
-            # Topic performance
-            topic_performance = self.quiz_manager.get_topic_performance()
-            if topic_performance:
-                print("\n🎯 Performance by Topic:")
-                print(f"{'Topic':<30} {'Success Rate':<15} {'Attempts':<10}")
-                print("-" * 55)
-                for topic, perf in sorted(topic_performance.items()):
-                    print(f"{topic:<30} {perf['success_rate']:.1f}%{'':<10} {perf['total_attempts']:<10}")
+            # Question type distribution  
+            print("\n📝 Question Types:")
+            type_stats = stats.get('type_distribution', {})
+            for q_type, count in type_stats.items():
+                print(f"  {q_type.upper()}: {count} questions")
             
-            # Recent performance
-            recent_perf = self.quiz_manager.get_recent_performance(7)
-            if recent_perf['questions_attempted'] > 0:
-                print("\n📈 Last 7 Days:")
-                print(f"  Questions attempted: {recent_perf['questions_attempted']}")
-                print(f"  Total attempts: {recent_perf['total_attempts']}")
-                print(f"  Average success rate: {recent_perf['average_success_rate']:.1f}%")
-                print(f"  Topics covered: {recent_perf['topics_covered']}")
+            # Source distribution
+            print("\n🔧 Question Sources:")
+            source_stats = stats.get('source_distribution', {})
+            for source, count in source_stats.items():
+                print(f"  {source.upper()}: {count} questions")
             
-            # Show all questions option
-            show_all = input("\nShow detailed question list? (y/n): ").lower().strip()
-            if show_all == 'y':
+            # Topic breakdown with performance
+            topics = self.quiz_manager.get_all_topics()
+            if topics:
+                print("\n📚 Topics with Performance:")
+                topic_performance = self.quiz_manager.get_topic_performance()
+                print(f"{'Topic':<30} {'Questions':<10} {'Success Rate':<15} {'Attempts':<10}")
+                print("-" * 65)
+                for topic in topics:
+                    topic_stats = self.quiz_manager.get_question_statistics(topic)
+                    perf = topic_performance.get(topic, {'success_rate': 0, 'total_attempts': 0})
+                    print(f"{topic:<30} {topic_stats.get('total_questions', 0):<10} {perf['success_rate']:.1f}%{'':<10} {perf['total_attempts']:<10}")
+            
+            # Recent performance trends
+            print("\n📈 Performance Trends:")
+            for days in [7, 30]:
+                recent_perf = self.quiz_manager.get_recent_performance(days)
+                if recent_perf['questions_attempted'] > 0:
+                    print(f"  Last {days} days:")
+                    print(f"    Questions attempted: {recent_perf['questions_attempted']}")
+                    print(f"    Total attempts: {recent_perf['total_attempts']}")
+                    print(f"    Average success rate: {recent_perf['average_success_rate']:.1f}%")
+                    print(f"    Topics covered: {recent_perf['topics_covered']}")
+            
+            # Show options for detailed views
+            print("\n📋 Detailed Views Available:")
+            print("1. Show all questions with metadata")
+            print("2. Show questions by topic")
+            print("3. Show questions by difficulty")
+            print("4. Show performance by question type")
+            print("0. Return to main menu")
+            
+            choice = input("\nSelect view (0-4): ").strip()
+            
+            if choice == "1":
                 self._show_detailed_question_list()
+            elif choice == "2":
+                self._show_questions_by_topic()
+            elif choice == "3":
+                self._show_questions_by_difficulty()
+            elif choice == "4":
+                self._show_performance_by_type()
                 
         except Exception as e:
             print(f"❌ Error displaying statistics: {e}")
             logger.error(f"Error in statistics viewing mode: {e}")
+    
+    def _show_questions_by_topic(self) -> None:
+        """Show questions grouped by topic."""
+        topics = self.quiz_manager.get_all_topics()
+        
+        if not topics:
+            print("ℹ️  No topics found.")
+            return
+        
+        print("\n📚 Questions by Topic:")
+        for topic in topics:
+            questions = self.quiz_manager.get_questions_by_topic(topic)
+            print(f"\n🏷️  {topic} ({len(questions)} questions):")
+            
+            for i, question in enumerate(questions, 1):
+                status = "🟢" if question.is_enabled else "🔴"
+                print(f"  {i}. [{question.question_type.value}] {question.question_text[:80]}{'...' if len(question.question_text) > 80 else ''} {status}")
+    
+    def _show_questions_by_difficulty(self) -> None:
+        """Show questions grouped by difficulty level."""
+        print("\n🎚️ Questions by Difficulty Level:")
+        
+        for level in range(1, 6):
+            questions = [q for q in self.quiz_manager.get_all_questions() if q.difficulty == level]
+            if questions:
+                print(f"\n📊 Level {level} ({len(questions)} questions):")
+                for i, question in enumerate(questions, 1):
+                    status = "🟢" if question.is_enabled else "🔴"
+                    success_rate = question.statistics.success_rate
+                    print(f"  {i}. [{question.question_type.value}] {question.topic} - {success_rate:.1f}% {status}")
+    
+    def _show_performance_by_type(self) -> None:
+        """Show performance statistics by question type."""
+        all_questions = self.quiz_manager.get_all_questions()
+        
+        if not all_questions:
+            print("ℹ️  No questions found.")
+            return
+        
+        print("\n📝 Performance by Question Type:")
+        
+        # Group by type
+        mcq_questions = [q for q in all_questions if q.question_type == QuestionType.MCQ]
+        freeform_questions = [q for q in all_questions if q.question_type == QuestionType.FREEFORM]
+        
+        types_data = [
+            ("MCQ", mcq_questions),
+            ("Freeform", freeform_questions)
+        ]
+        
+        print(f"{'Type':<15} {'Count':<10} {'Avg Success':<15} {'Total Attempts':<15}")
+        print("-" * 55)
+        
+        for type_name, questions in types_data:
+            if questions:
+                total_attempts = sum(q.statistics.total_attempts for q in questions)
+                avg_success = sum(q.statistics.success_rate for q in questions) / len(questions) if questions else 0
+                print(f"{type_name:<15} {len(questions):<10} {avg_success:.1f}%{'':<10} {total_attempts:<15}")
+            else:
+                print(f"{type_name:<15} {0:<10} {0:.1f}%{'':<10} {0:<15}")
     
     def _show_detailed_question_list(self) -> None:
         """Show detailed list of all questions."""

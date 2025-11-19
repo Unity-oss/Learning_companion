@@ -233,31 +233,44 @@ class QuizManager:
     
     # Question Generation Methods
     
-    def generate_questions(self, topic: str, count: int = 5) -> Tuple[bool, List[Question], Optional[str]]:
+    def generate_questions(
+        self, 
+        topic: str, 
+        count: int = 5, 
+        difficulty: int = 3,
+        focus_areas: List[str] = None
+    ) -> Tuple[bool, List[Question], Optional[str]]:
         """
-        Generate questions using LLM for a given topic.
+        Generate questions using LLM for a given topic with enhanced parameters.
         
         Args:
             topic: Topic to generate questions about
             count: Number of questions to generate
+            difficulty: Difficulty level (1-5)
+            focus_areas: Specific areas to focus on
             
         Returns:
             Tuple of (success, questions_list, error_message)
         """
-        logger.info(f"Generating {count} questions for topic: {topic}")
+        logger.info(f"Generating {count} questions for topic: {topic}, difficulty: {difficulty}")
         
         try:
-            # Generate questions using LLM
-            success, questions_data, error = self.llm_manager.generate_questions(topic)
+            # Generate questions using enhanced LLM features
+            success, questions_data, error = self.llm_manager.generate_questions(
+                topic=topic,
+                difficulty=difficulty,
+                question_count=count,
+                focus_areas=focus_areas
+            )
             
             if not success or not questions_data:
                 return False, [], error or "Failed to generate questions"
             
             # Convert to Question objects
             questions = []
-            for q_data in questions_data[:count]:  # Limit to requested count
+            for q_data in questions_data:
                 try:
-                    question = self._create_question_from_llm_data(q_data, topic)
+                    question = self._create_question_from_llm_data(q_data, topic, difficulty)
                     questions.append(question)
                 except Exception as e:
                     logger.warning(f"Skipping invalid question data: {e}")
@@ -274,13 +287,14 @@ class QuizManager:
             logger.error(error_msg)
             return False, [], error_msg
     
-    def _create_question_from_llm_data(self, data: Dict[str, Any], topic: str) -> Question:
+    def _create_question_from_llm_data(self, data: Dict[str, Any], topic: str, difficulty: int = 3) -> Question:
         """
         Create a Question object from LLM-generated data.
         
         Args:
             data: Question data from LLM
             topic: Topic for the question
+            difficulty: Difficulty level for the question
             
         Returns:
             Question object
@@ -292,7 +306,8 @@ class QuizManager:
             topic=topic,
             question_text=data["question"],
             source=QuestionSource.LLM,
-            explanation=data.get("explanation", "")
+            explanation=data.get("explanation", ""),
+            difficulty=difficulty
         )
         
         if question_type == QuestionType.MCQ:
@@ -527,16 +542,16 @@ class QuizManager:
             "topics": sorted(topics),
             "average_success_rate": round(average_success_rate, 2),
             "total_attempts": total_attempts,
-            "question_types": dict(type_breakdown),
-            "question_sources": dict(source_breakdown),
+            "type_distribution": dict(type_breakdown),
+            "source_distribution": dict(source_breakdown),
             "difficulty_distribution": self._get_difficulty_distribution(questions)
         }
     
-    def _get_difficulty_distribution(self, questions: QuestionList) -> Dict[int, int]:
+    def _get_difficulty_distribution(self, questions: List[Question]) -> Dict[str, int]:
         """Get distribution of questions by difficulty level."""
         distribution = defaultdict(int)
         for question in questions:
-            distribution[question.difficulty_level] += 1
+            distribution[str(question.difficulty)] += 1
         return dict(distribution)
     
     def get_topic_performance(self) -> Dict[str, Dict[str, float]]:
@@ -673,3 +688,40 @@ class QuizManager:
             "data_summary": file_summary,
             "question_statistics": question_stats
         }
+    
+    def get_all_topics(self) -> List[str]:
+        """
+        Get all unique topics from questions.
+        
+        Returns:
+            List of unique topics
+        """
+        topics = set()
+        for question in self._questions.values():
+            if question.topic:
+                topics.add(question.topic)
+        return sorted(list(topics))
+    
+    def get_questions_by_topic(self, topic: str) -> List[Question]:
+        """
+        Get all questions for a specific topic.
+        
+        Args:
+            topic: Topic to filter by
+            
+        Returns:
+            List of questions for the topic
+        """
+        return [q for q in self._questions.values() if q.topic == topic]
+    
+    def get_questions_by_difficulty(self, difficulty: int) -> List[Question]:
+        """
+        Get all questions for a specific difficulty level.
+        
+        Args:
+            difficulty: Difficulty level (1-5)
+            
+        Returns:
+            List of questions for the difficulty level
+        """
+        return [q for q in self._questions.values() if q.difficulty == difficulty]
