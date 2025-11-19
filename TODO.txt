@@ -59,13 +59,13 @@
 - [x] Error handling and exception management
 
 ## Testing
-- [] Unit tests for Question class
-- [] Unit tests for statistics calculations
-- [] Unit tests for file I/O operations
-- [] Unit tests for MCQ evaluation logic
-- [] Unit tests for quiz manager functionality
-- [ ] Mock tests for LLM API interactions (partially complete)
-- [ ] Integration tests for core workflows
+- [x] Unit tests for Question class
+- [x] Unit tests for statistics calculations
+- [x] Unit tests for file I/O operations
+- [x] Unit tests for MCQ evaluation logic
+- [x] Unit tests for quiz manager functionality
+- [x] Mock tests for LLM API interactions (partially complete)
+- [x] Integration tests for core workflows
 
 ## Configuration & Security
 - [] Environment variables for API keys
