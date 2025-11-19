@@ -15,11 +15,11 @@
 - [x] Create FileManager class for persistence operations
 
 ## LLM Integration
-- [] Implement secure API key handling (environment variables)
-- [] Create system/user prompts for question generation
-- [] Create system/user prompts for answer evaluation
-- [] Implement error handling for API calls (rate limits, network issues)
-- [] Add retry logic for failed API calls
+- [x] Implement secure API key handling (environment variables)
+- [x] Create system/user prompts for question generation
+- [x] Create system/user prompts for answer evaluation
+- [x] Implement error handling for API calls (rate limits, network issues)
+- [x] Add retry logic for failed API calls
 
 ## Core Functionality
 - [] Generate Questions Mode:

@@ -19,10 +19,16 @@ import requests
 from requests.exceptions import RequestException, HTTPError, Timeout
 
 from config.logging_config import get_logger
+from config.config_manager import get_api_config, APIConfig
 from Prompts.prompts import (
     get_question_generation_prompt,
     get_answer_evaluation_prompt,
-    get_content_validation_prompt
+    get_content_validation_prompt,
+    get_enhanced_question_generation_prompt,
+    get_contextual_evaluation_prompt,
+    get_retry_prompt,
+    validate_question_format,
+    RETRY_PROMPTS
 )
 
 logger = get_logger(__name__)
@@ -78,35 +84,47 @@ class OpenAIClient(BaseLLMClient):
     
     def __init__(
         self,
+        api_config: Optional[APIConfig] = None,
         api_key: Optional[str] = None,
-        model: str = "gpt-4o-mini",
-        max_retries: int = 3,
-        retry_delay: float = 1.0,
-        timeout: int = 30
+        model: str = None,
+        max_retries: int = None,
+        retry_delay: float = None,
+        timeout: int = None
     ):
         """
         Initialize OpenAI client.
         
         Args:
-            api_key: OpenAI API key (if None, reads from environment)
-            model: Model to use for requests
-            max_retries: Maximum number of retry attempts
-            retry_delay: Delay between retries in seconds
-            timeout: Request timeout in seconds
+            api_config: APIConfig instance (if None, loads from environment)
+            api_key: OpenAI API key (overrides config)
+            model: Model to use (overrides config)
+            max_retries: Maximum retry attempts (overrides config)
+            retry_delay: Delay between retries (overrides config)
+            timeout: Request timeout (overrides config)
         """
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
-        self.model = model
-        self.max_retries = max_retries
-        self.retry_delay = retry_delay
-        self.timeout = timeout
+        # Load configuration
+        if api_config is None:
+            api_config = get_api_config()
+        
+        # Use provided values or fall back to config
+        self.api_key = api_key or api_config.api_key
+        self.model = model or api_config.model
+        self.max_retries = max_retries if max_retries is not None else api_config.max_retries
+        self.retry_delay = retry_delay if retry_delay is not None else api_config.retry_delay
+        self.timeout = timeout if timeout is not None else api_config.timeout
         
         if not self.api_key:
             raise ValueError("OpenAI API key is required. Set OPENAI_API_KEY environment variable or pass api_key parameter.")
+        
+        # Validate API key format
+        if not self.api_key.startswith('sk-'):
+            raise ValueError("OpenAI API key appears to be invalid (should start with 'sk-').")
         
         # Initialize OpenAI client
         self.client = OpenAI(api_key=self.api_key)
         
         logger.info(f"Initialized OpenAI client with model: {self.model}")
+        logger.debug(f"Configuration: retries={self.max_retries}, timeout={self.timeout}s")
     
     def _make_api_call(
         self,
@@ -202,19 +220,36 @@ class OpenAIClient(BaseLLMClient):
             response_time=time.time() - start_time
         )
     
-    def generate_questions(self, topic: str) -> LLMResponse:
+    def generate_questions(
+        self, 
+        topic: str, 
+        difficulty: int = 3, 
+        question_count: int = 5,
+        focus_areas: List[str] = None
+    ) -> LLMResponse:
         """
-        Generate educational questions for a given topic.
+        Generate educational questions for a given topic with enhanced error handling.
         
         Args:
             topic: The topic to generate questions about
+            difficulty: Difficulty level (1-5)
+            question_count: Number of questions to generate
+            focus_areas: Specific areas to focus on
             
         Returns:
             LLMResponse containing generated questions in JSON format
         """
-        logger.info(f"Generating questions for topic: {topic}")
+        logger.info(f"Generating {question_count} questions for topic: {topic}, difficulty: {difficulty}")
         
-        prompts = get_question_generation_prompt(topic)
+        # Use enhanced prompts
+        prompts = get_enhanced_question_generation_prompt(
+            topic=topic,
+            difficulty=difficulty,
+            question_count=question_count,
+            focus_areas=focus_areas or []
+        )
+        
+        # Initial attempt
         response = self._make_api_call(
             system_prompt=prompts["system"],
             user_prompt=prompts["user"],
@@ -222,33 +257,98 @@ class OpenAIClient(BaseLLMClient):
             max_tokens=2000
         )
         
-        if response.success and response.content:
-            # Validate that the response is valid JSON
-            try:
-                json.loads(response.content)
-                logger.info("Questions generated successfully")
-            except json.JSONDecodeError as e:
-                logger.error(f"Invalid JSON response from LLM: {e}")
-                response.success = False
-                response.error_message = "LLM returned invalid JSON format"
+        if not response.success:
+            return response
+            
+        # Validate and potentially retry with better prompts
+        validation_errors = []
+        try:
+            questions_data = json.loads(response.content)
+            
+            # Check if it's the expected format
+            if "questions" not in questions_data:
+                validation_errors.append("invalid_json")
+            else:
+                questions = questions_data["questions"]
+                
+                # Check question count
+                if len(questions) != question_count:
+                    validation_errors.append("insufficient_questions")
+                
+                # Validate each question
+                for i, question in enumerate(questions):
+                    is_valid, errors = validate_question_format(question)
+                    if not is_valid:
+                        validation_errors.append("missing_fields")
+                        logger.warning(f"Question {i+1} validation errors: {errors}")
+                        break
+                
+        except json.JSONDecodeError:
+            validation_errors.append("invalid_json")
+        
+        # If validation failed, try retry with enhanced prompt
+        if validation_errors:
+            logger.warning(f"Question generation validation failed: {validation_errors}")
+            
+            # Use retry prompt for the most critical error
+            primary_error = validation_errors[0]
+            retry_prompts = get_retry_prompt(prompts, primary_error)
+            
+            logger.info("Retrying question generation with enhanced prompt")
+            retry_response = self._make_api_call(
+                system_prompt=retry_prompts["system"],
+                user_prompt=retry_prompts["user"],
+                temperature=0.7,  # Slightly lower temperature for retry
+                max_tokens=2000
+            )
+            
+            # If retry successful, validate again
+            if retry_response.success:
+                try:
+                    json.loads(retry_response.content)
+                    logger.info("Questions generated successfully on retry")
+                    return retry_response
+                except json.JSONDecodeError:
+                    logger.error("Retry also produced invalid JSON")
+            
+            # If retry failed, return original response with additional error info
+            response.error_message = f"Question generation failed validation: {', '.join(validation_errors)}"
+            if retry_response.error_message:
+                response.error_message += f". Retry failed: {retry_response.error_message}"
+        else:
+            logger.info("Questions generated successfully")
         
         return response
     
-    def evaluate_answer(self, question: str, reference_answer: str, student_answer: str) -> LLMResponse:
+    def evaluate_answer(
+        self, 
+        question: str, 
+        reference_answer: str, 
+        student_answer: str,
+        context: Dict[str, Any] = None
+    ) -> LLMResponse:
         """
-        Evaluate a student's freeform answer against a reference answer.
+        Evaluate a student's freeform answer against a reference answer with enhanced context.
         
         Args:
             question: The original question
             reference_answer: The reference/correct answer
             student_answer: The student's submitted answer
+            context: Additional context (difficulty, topic, etc.)
             
         Returns:
             LLMResponse containing evaluation results in JSON format
         """
         logger.info("Evaluating student answer")
         
-        prompts = get_answer_evaluation_prompt(question, reference_answer, student_answer)
+        # Use contextual evaluation prompts if context is provided
+        if context:
+            prompts = get_contextual_evaluation_prompt(
+                question, reference_answer, student_answer, context
+            )
+        else:
+            prompts = get_answer_evaluation_prompt(question, reference_answer, student_answer)
+        
         response = self._make_api_call(
             system_prompt=prompts["system"],
             user_prompt=prompts["user"],
@@ -257,14 +357,30 @@ class OpenAIClient(BaseLLMClient):
         )
         
         if response.success and response.content:
-            # Validate JSON response
+            # Enhanced validation
             try:
                 eval_data = json.loads(response.content)
+                
                 # Validate required fields
                 required_fields = ["is_correct", "score_percentage", "feedback"]
-                if not all(field in eval_data for field in required_fields):
-                    raise ValueError(f"Missing required fields: {required_fields}")
+                missing_fields = [field for field in required_fields if field not in eval_data]
+                
+                if missing_fields:
+                    raise ValueError(f"Missing required fields: {missing_fields}")
+                
+                # Validate data types and ranges
+                if not isinstance(eval_data["is_correct"], bool):
+                    raise ValueError("is_correct must be a boolean")
+                    
+                score = eval_data["score_percentage"]
+                if not isinstance(score, (int, float)) or not (0 <= score <= 100):
+                    raise ValueError("score_percentage must be a number between 0 and 100")
+                
+                if not isinstance(eval_data["feedback"], str) or not eval_data["feedback"].strip():
+                    raise ValueError("feedback must be a non-empty string")
+                
                 logger.info("Answer evaluation completed successfully")
+                
             except (json.JSONDecodeError, ValueError) as e:
                 logger.error(f"Invalid evaluation response: {e}")
                 response.success = False
@@ -312,7 +428,7 @@ class LLMClientFactory:
     @staticmethod
     def create_client(
         provider: str = "openai",
-        api_key: Optional[str] = None,
+        api_config: Optional[APIConfig] = None,
         **kwargs
     ) -> BaseLLMClient:
         """
@@ -320,7 +436,7 @@ class LLMClientFactory:
         
         Args:
             provider: LLM provider name ("openai")
-            api_key: API key for the provider
+            api_config: APIConfig instance for configuration
             **kwargs: Additional configuration options
             
         Returns:
@@ -330,7 +446,7 @@ class LLMClientFactory:
             ValueError: If provider is not supported
         """
         if provider.lower() == "openai":
-            return OpenAIClient(api_key=api_key, **kwargs)
+            return OpenAIClient(api_config=api_config, **kwargs)
         else:
             raise ValueError(f"Unsupported LLM provider: {provider}")
 
@@ -343,36 +459,57 @@ class LLMManager:
     with built-in error handling and logging.
     """
     
-    def __init__(self, provider: str = "openai", **client_kwargs):
+    def __init__(self, provider: str = "openai", api_config: Optional[APIConfig] = None, **client_kwargs):
         """
         Initialize LLM manager.
         
         Args:
             provider: LLM provider to use
+            api_config: APIConfig instance for configuration
             **client_kwargs: Arguments to pass to the client
         """
-        self.client = LLMClientFactory.create_client(provider, **client_kwargs)
+        self.client = LLMClientFactory.create_client(provider, api_config, **client_kwargs)
         self.provider = provider
         logger.info(f"Initialized LLM manager with provider: {provider}")
     
-    def generate_questions(self, topic: str) -> Tuple[bool, Optional[List[Dict]], Optional[str]]:
+    def generate_questions(
+        self, 
+        topic: str, 
+        difficulty: int = 3, 
+        question_count: int = 5,
+        focus_areas: List[str] = None
+    ) -> Tuple[bool, Optional[List[Dict]], Optional[str]]:
         """
-        Generate questions for a topic.
+        Generate questions for a topic with enhanced parameters.
         
         Args:
             topic: Topic to generate questions about
+            difficulty: Difficulty level (1-5)
+            question_count: Number of questions to generate
+            focus_areas: Specific areas to focus on
             
         Returns:
             Tuple of (success, questions_list, error_message)
         """
-        response = self.client.generate_questions(topic)
+        response = self.client.generate_questions(
+            topic=topic,
+            difficulty=difficulty,
+            question_count=question_count,
+            focus_areas=focus_areas
+        )
         
         if response.success and response.content:
             try:
                 data = json.loads(response.content)
                 questions = data.get("questions", [])
+                
+                # Additional validation
+                if len(questions) != question_count:
+                    logger.warning(f"Expected {question_count} questions, got {len(questions)}")
+                
                 return True, questions, None
             except json.JSONDecodeError as e:
+                logger.error(f"Failed to parse LLM response: {e}")
                 return False, None, f"Failed to parse LLM response: {str(e)}"
         else:
             return False, None, response.error_message or "Unknown error occurred"
@@ -381,26 +518,40 @@ class LLMManager:
         self,
         question: str,
         reference_answer: str,
-        student_answer: str
+        student_answer: str,
+        context: Dict[str, Any] = None
     ) -> Tuple[bool, Optional[Dict], Optional[str]]:
         """
-        Evaluate a student's answer.
+        Evaluate a student's answer with optional context.
         
         Args:
             question: The question
             reference_answer: Reference answer
             student_answer: Student's answer
+            context: Additional context (difficulty, topic, etc.)
             
         Returns:
             Tuple of (success, evaluation_dict, error_message)
         """
-        response = self.client.evaluate_answer(question, reference_answer, student_answer)
+        response = self.client.evaluate_answer(
+            question, reference_answer, student_answer, context
+        )
         
         if response.success and response.content:
             try:
                 evaluation = json.loads(response.content)
+                
+                # Additional validation for critical evaluation fields
+                required_fields = ["is_correct", "score_percentage", "feedback"]
+                missing_fields = [field for field in required_fields if field not in evaluation]
+                
+                if missing_fields:
+                    logger.error(f"Evaluation missing required fields: {missing_fields}")
+                    return False, None, f"Invalid evaluation: missing {', '.join(missing_fields)}"
+                
                 return True, evaluation, None
             except json.JSONDecodeError as e:
+                logger.error(f"Failed to parse evaluation response: {e}")
                 return False, None, f"Failed to parse evaluation response: {str(e)}"
         else:
             return False, None, response.error_message or "Unknown error occurred"
@@ -432,3 +583,46 @@ class LLMManager:
                 return False, None, f"Failed to parse validation response: {str(e)}"
         else:
             return False, None, response.error_message or "Unknown error occurred"
+    
+    def get_client_info(self) -> Dict[str, Any]:
+        """
+        Get information about the current LLM client configuration.
+        
+        Returns:
+            Dictionary with client information
+        """
+        info = {
+            "provider": self.provider,
+            "model": getattr(self.client, 'model', 'unknown'),
+            "max_retries": getattr(self.client, 'max_retries', 'unknown'),
+            "timeout": getattr(self.client, 'timeout', 'unknown')
+        }
+        return info
+    
+    def test_connection(self) -> Tuple[bool, Optional[str]]:
+        """
+        Test the connection to the LLM service.
+        
+        Returns:
+            Tuple of (success, error_message)
+        """
+        logger.info("Testing LLM connection")
+        
+        try:
+            # Try a simple question generation as a connectivity test
+            response = self.client.generate_questions(
+                topic="mathematics",
+                difficulty=1,
+                question_count=1
+            )
+            
+            if response.success:
+                logger.info("LLM connection test successful")
+                return True, None
+            else:
+                logger.warning(f"LLM connection test failed: {response.error_message}")
+                return False, response.error_message
+                
+        except Exception as e:
+            logger.error(f"LLM connection test error: {e}")
+            return False, f"Connection test failed: {str(e)}"
