@@ -8,11 +8,11 @@
 - [x] Create requirements.txt with necessary dependencies
 
 ## Core Classes & Architecture (OOP)
-- [] Create Question class with proper type hints and docstrings
-- [] Create QuizManager class for managing questions and statistics
-- [] Create LLMClient class for API interactions
-- [] Create UserInterface class for menu handling
-- [] Create FileManager class for persistence operations
+- [x] Create Question class with proper type hints and docstrings
+- [x] Create QuizManager class for managing questions and statistics
+- [x] Create LLMClient class for API interactions
+- [x] Create UserInterface class for menu handling
+- [x] Create FileManager class for persistence operations
 
 ## LLM Integration
 - [] Implement secure API key handling (environment variables)

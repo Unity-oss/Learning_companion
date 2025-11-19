@@ -1,0 +1,459 @@
+"""
+File management and persistence for the AI-Powered Learning Companion.
+
+This module handles all file I/O operations including saving and loading
+questions, statistics, test results, and other persistent data.
+"""
+
+import json
+import os
+import shutil
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Optional, Any, Tuple
+import csv
+
+from models import Question, QuestionList
+from config.logging_config import get_logger
+
+logger = get_logger(__name__)
+
+
+class FileManager:
+    """
+    Manages all file operations for the learning companion application.
+    
+    Handles loading and saving of questions, statistics, test results,
+    and configuration data with proper error handling and backup functionality.
+    """
+    
+    def __init__(self, data_directory: str = "data"):
+        """
+        Initialize FileManager with data directory.
+        
+        Args:
+            data_directory: Directory to store all data files
+        """
+        self.data_dir = Path(data_directory)
+        self.data_dir.mkdir(exist_ok=True)
+        
+        # Define file paths
+        self.questions_file = self.data_dir / "questions.json"
+        self.results_file = self.data_dir / "results.txt"
+        self.config_file = self.data_dir / "config.json"
+        self.backup_dir = self.data_dir / "backups"
+        self.backup_dir.mkdir(exist_ok=True)
+        
+        logger.info(f"Initialized FileManager with data directory: {self.data_dir}")
+    
+    def save_questions(self, questions: QuestionList) -> bool:
+        """
+        Save questions to JSON file.
+        
+        Args:
+            questions: List of Question objects to save
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            # Create backup of existing file if it exists
+            if self.questions_file.exists():
+                self._create_backup(self.questions_file)
+            
+            # Convert questions to dictionary format
+            questions_data = {
+                "metadata": {
+                    "saved_at": datetime.now().isoformat(),
+                    "version": "1.0",
+                    "total_questions": len(questions)
+                },
+                "questions": [question.to_dict() for question in questions]
+            }
+            
+            # Write to temporary file first, then rename (atomic operation)
+            temp_file = self.questions_file.with_suffix('.tmp')
+            with open(temp_file, 'w', encoding='utf-8') as f:
+                json.dump(questions_data, f, indent=2, ensure_ascii=False)
+            
+            # Atomic rename
+            temp_file.rename(self.questions_file)
+            
+            logger.info(f"Successfully saved {len(questions)} questions to {self.questions_file}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to save questions: {e}")
+            # Clean up temporary file if it exists
+            temp_file = self.questions_file.with_suffix('.tmp')
+            if temp_file.exists():
+                temp_file.unlink()
+            return False
+    
+    def load_questions(self) -> Tuple[bool, QuestionList, Optional[str]]:
+        """
+        Load questions from JSON file.
+        
+        Returns:
+            Tuple of (success, questions_list, error_message)
+        """
+        try:
+            if not self.questions_file.exists():
+                logger.info("Questions file does not exist, returning empty list")
+                return True, [], None
+            
+            with open(self.questions_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            
+            # Validate file structure
+            if "questions" not in data:
+                raise ValueError("Invalid questions file format: missing 'questions' key")
+            
+            questions = []
+            for question_data in data["questions"]:
+                try:
+                    question = Question.from_dict(question_data)
+                    questions.append(question)
+                except Exception as e:
+                    logger.warning(f"Skipping invalid question data: {e}")
+                    continue
+            
+            logger.info(f"Successfully loaded {len(questions)} questions from {self.questions_file}")
+            return True, questions, None
+            
+        except json.JSONDecodeError as e:
+            error_msg = f"Invalid JSON in questions file: {e}"
+            logger.error(error_msg)
+            return False, [], error_msg
+        
+        except Exception as e:
+            error_msg = f"Failed to load questions: {e}"
+            logger.error(error_msg)
+            return False, [], error_msg
+    
+    def save_test_result(self, score: int, total_questions: int, test_date: Optional[datetime] = None) -> bool:
+        """
+        Append test result to results file.
+        
+        Args:
+            score: Number of correct answers
+            total_questions: Total number of questions in test
+            test_date: Date of test (defaults to now)
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            if test_date is None:
+                test_date = datetime.now()
+            
+            percentage = (score / total_questions) * 100 if total_questions > 0 else 0
+            result_line = f"{test_date.isoformat()},{score},{total_questions},{percentage:.1f}%\n"
+            
+            # Create header if file doesn't exist
+            if not self.results_file.exists():
+                with open(self.results_file, 'w', encoding='utf-8') as f:
+                    f.write("Date,Correct,Total,Percentage\n")
+            
+            # Append result
+            with open(self.results_file, 'a', encoding='utf-8') as f:
+                f.write(result_line)
+            
+            logger.info(f"Saved test result: {score}/{total_questions} ({percentage:.1f}%)")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to save test result: {e}")
+            return False
+    
+    def load_test_results(self) -> Tuple[bool, List[Dict[str, Any]], Optional[str]]:
+        """
+        Load test results from file.
+        
+        Returns:
+            Tuple of (success, results_list, error_message)
+        """
+        try:
+            if not self.results_file.exists():
+                logger.info("Results file does not exist, returning empty list")
+                return True, [], None
+            
+            results = []
+            with open(self.results_file, 'r', encoding='utf-8') as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    try:
+                        result = {
+                            'date': datetime.fromisoformat(row['Date']),
+                            'correct': int(row['Correct']),
+                            'total': int(row['Total']),
+                            'percentage': float(row['Percentage'].rstrip('%'))
+                        }
+                        results.append(result)
+                    except (ValueError, KeyError) as e:
+                        logger.warning(f"Skipping invalid result row: {e}")
+                        continue
+            
+            logger.info(f"Loaded {len(results)} test results")
+            return True, results, None
+            
+        except Exception as e:
+            error_msg = f"Failed to load test results: {e}"
+            logger.error(error_msg)
+            return False, [], error_msg
+    
+    def save_config(self, config_data: Dict[str, Any]) -> bool:
+        """
+        Save configuration data to JSON file.
+        
+        Args:
+            config_data: Configuration dictionary to save
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            # Add metadata
+            config_with_metadata = {
+                "metadata": {
+                    "saved_at": datetime.now().isoformat(),
+                    "version": "1.0"
+                },
+                "config": config_data
+            }
+            
+            with open(self.config_file, 'w', encoding='utf-8') as f:
+                json.dump(config_with_metadata, f, indent=2)
+            
+            logger.info("Configuration saved successfully")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to save configuration: {e}")
+            return False
+    
+    def load_config(self) -> Tuple[bool, Dict[str, Any], Optional[str]]:
+        """
+        Load configuration data from JSON file.
+        
+        Returns:
+            Tuple of (success, config_dict, error_message)
+        """
+        try:
+            if not self.config_file.exists():
+                logger.info("Config file does not exist, returning default config")
+                default_config = self._get_default_config()
+                return True, default_config, None
+            
+            with open(self.config_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            
+            config = data.get("config", {})
+            
+            # Merge with defaults to ensure all required keys exist
+            default_config = self._get_default_config()
+            default_config.update(config)
+            
+            logger.info("Configuration loaded successfully")
+            return True, default_config, None
+            
+        except Exception as e:
+            error_msg = f"Failed to load configuration: {e}"
+            logger.error(error_msg)
+            # Return default config on error
+            default_config = self._get_default_config()
+            return False, default_config, error_msg
+    
+    def _get_default_config(self) -> Dict[str, Any]:
+        """
+        Get default configuration settings.
+        
+        Returns:
+            Dictionary with default configuration
+        """
+        return {
+            "llm_provider": "openai",
+            "llm_model": "gpt-4o-mini",
+            "max_questions_per_generation": 5,
+            "default_difficulty": 3,
+            "practice_mode_max_questions": 20,
+            "test_mode_max_questions": 10,
+            "auto_save": True,
+            "backup_retention_days": 30
+        }
+    
+    def _create_backup(self, file_path: Path) -> bool:
+        """
+        Create a timestamped backup of a file.
+        
+        Args:
+            file_path: Path to file to backup
+            
+        Returns:
+            True if backup successful, False otherwise
+        """
+        try:
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            backup_name = f"{file_path.stem}_{timestamp}{file_path.suffix}"
+            backup_path = self.backup_dir / backup_name
+            
+            shutil.copy2(file_path, backup_path)
+            logger.debug(f"Created backup: {backup_path}")
+            
+            # Clean old backups
+            self._cleanup_old_backups()
+            
+            return True
+            
+        except Exception as e:
+            logger.warning(f"Failed to create backup for {file_path}: {e}")
+            return False
+    
+    def _cleanup_old_backups(self, retention_days: int = 30) -> None:
+        """
+        Remove backup files older than retention period.
+        
+        Args:
+            retention_days: Number of days to keep backups
+        """
+        try:
+            cutoff_time = datetime.now().timestamp() - (retention_days * 24 * 3600)
+            
+            for backup_file in self.backup_dir.glob("*"):
+                if backup_file.stat().st_mtime < cutoff_time:
+                    backup_file.unlink()
+                    logger.debug(f"Deleted old backup: {backup_file}")
+                    
+        except Exception as e:
+            logger.warning(f"Failed to cleanup old backups: {e}")
+    
+    def export_questions(self, questions: QuestionList, export_path: str, format_type: str = "json") -> bool:
+        """
+        Export questions to specified format and location.
+        
+        Args:
+            questions: List of questions to export
+            export_path: Path to export file
+            format_type: Export format ("json" or "csv")
+            
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            export_file = Path(export_path)
+            export_file.parent.mkdir(parents=True, exist_ok=True)
+            
+            if format_type.lower() == "json":
+                return self._export_questions_json(questions, export_file)
+            elif format_type.lower() == "csv":
+                return self._export_questions_csv(questions, export_file)
+            else:
+                logger.error(f"Unsupported export format: {format_type}")
+                return False
+                
+        except Exception as e:
+            logger.error(f"Failed to export questions: {e}")
+            return False
+    
+    def _export_questions_json(self, questions: QuestionList, file_path: Path) -> bool:
+        """Export questions to JSON format."""
+        try:
+            export_data = {
+                "export_metadata": {
+                    "exported_at": datetime.now().isoformat(),
+                    "total_questions": len(questions),
+                    "format_version": "1.0"
+                },
+                "questions": [question.to_dict() for question in questions]
+            }
+            
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(export_data, f, indent=2, ensure_ascii=False)
+            
+            logger.info(f"Exported {len(questions)} questions to {file_path}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to export questions to JSON: {e}")
+            return False
+    
+    def _export_questions_csv(self, questions: QuestionList, file_path: Path) -> bool:
+        """Export questions to CSV format."""
+        try:
+            with open(file_path, 'w', newline='', encoding='utf-8') as f:
+                writer = csv.writer(f)
+                
+                # Write header
+                header = [
+                    "ID", "Type", "Topic", "Question", "Options", "Correct Answer",
+                    "Reference Answer", "Explanation", "Success Rate", "Total Attempts",
+                    "Enabled", "Created", "Modified"
+                ]
+                writer.writerow(header)
+                
+                # Write questions
+                for question in questions:
+                    options_str = "; ".join(question.options) if question.options else ""
+                    
+                    row = [
+                        question.question_id,
+                        question.question_type.value,
+                        question.topic,
+                        question.question_text,
+                        options_str,
+                        question.correct_answer or "",
+                        question.reference_answer or "",
+                        question.explanation,
+                        f"{question.statistics.success_rate:.1f}%",
+                        question.statistics.total_attempts,
+                        "Yes" if question.is_enabled else "No",
+                        question.created_at.isoformat(),
+                        question.modified_at.isoformat()
+                    ]
+                    writer.writerow(row)
+            
+            logger.info(f"Exported {len(questions)} questions to {file_path}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Failed to export questions to CSV: {e}")
+            return False
+    
+    def get_data_summary(self) -> Dict[str, Any]:
+        """
+        Get summary of data files and their status.
+        
+        Returns:
+            Dictionary with file information and statistics
+        """
+        summary = {
+            "data_directory": str(self.data_dir),
+            "files": {},
+            "backups_count": 0,
+            "total_size_bytes": 0
+        }
+        
+        # Check main files
+        files_to_check = [
+            ("questions", self.questions_file),
+            ("results", self.results_file),
+            ("config", self.config_file)
+        ]
+        
+        for name, file_path in files_to_check:
+            if file_path.exists():
+                stat = file_path.stat()
+                summary["files"][name] = {
+                    "exists": True,
+                    "size_bytes": stat.st_size,
+                    "modified": datetime.fromtimestamp(stat.st_mtime).isoformat()
+                }
+                summary["total_size_bytes"] += stat.st_size
+            else:
+                summary["files"][name] = {"exists": False}
+        
+        # Count backups
+        if self.backup_dir.exists():
+            summary["backups_count"] = len(list(self.backup_dir.glob("*")))
+        
+        return summary
