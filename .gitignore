@@ -71,3 +71,11 @@ Thumbs.db
 .dmypy.json
 dmypy.json
 
+# Important: Include project data files (override any exclusions)
+!data/questions.json
+!data/results.txt
+!data/statistics.json
+!data/question_status.json
+!data/backups/
+!logs/
+
