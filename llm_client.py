@@ -7,7 +7,6 @@ and answer evaluation.
 """
 
 import json
-import os
 import time
 from typing import Dict, List, Optional, Any, Tuple
 from dataclasses import dataclass
@@ -20,19 +19,11 @@ try:
     OPENAI_AVAILABLE = True
 except ImportError:
     OPENAI_AVAILABLE = False
-    openai = None
-    OpenAI = None
-
-try:
-    import requests
-    from requests.exceptions import RequestException, HTTPError, Timeout
-    REQUESTS_AVAILABLE = True
-except ImportError:
-    REQUESTS_AVAILABLE = False
-    requests = None
+    openai = None  # type: ignore
+    OpenAI = None  # type: ignore
 
 from config.logging_config import get_logger
-from config.config_manager import get_api_config, APIConfig
+from config.app_config import get_api_config, APIConfig
 from Prompts.prompts import (
     get_question_generation_prompt,
     get_answer_evaluation_prompt,
@@ -118,6 +109,7 @@ class OpenAIClient(BaseLLMClient):
         max_retries: Optional[int] = None,
         retry_delay: Optional[float] = None,
         timeout: Optional[int] = None,
+        **kwargs: Any,  # Accept and ignore extra keyword arguments
     ):
         """
         Initialize OpenAI client.
@@ -551,7 +543,7 @@ class LLMManager:
         difficulty: int = 3,
         question_count: int = 5,
         focus_areas: Optional[List[str]] = None,
-    ) -> Tuple[bool, Optional[List[Dict]], Optional[str]]:
+    ) -> Tuple[bool, Optional[List[Dict[str, Any]]], Optional[str]]:
         """
         Generate questions for a topic with enhanced parameters.
 
@@ -595,7 +587,7 @@ class LLMManager:
         reference_answer: str,
         student_answer: str,
         context: Optional[Dict[str, Any]] = None,
-    ) -> Tuple[bool, Optional[Dict], Optional[str]]:
+    ) -> Tuple[bool, Optional[Dict[str, Any]], Optional[str]]:
         """
         Evaluate a student's answer with optional context.
 
@@ -641,7 +633,7 @@ class LLMManager:
 
     def validate_content(
         self, question: str, answer_content: str, topic: str
-    ) -> Tuple[bool, Optional[Dict], Optional[str]]:
+    ) -> Tuple[bool, Optional[Dict[str, Any]], Optional[str]]:
         """
         Validate question content.
 
@@ -714,7 +706,7 @@ class MockLLMClient(BaseLLMClient):
     Useful for testing and when API keys are not available.
     """
     
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize mock LLM client."""
         logger.info("Initialized Mock LLM client")
         
@@ -731,35 +723,79 @@ class MockLLMClient(BaseLLMClient):
         # Simulate API delay
         time.sleep(0.5)
         
-        mock_content = f"""Here are {question_count} questions about {topic}:
-
-**Multiple Choice Questions:**
-
-1. What is a fundamental concept in {topic}?
-   A) Basic principle A
-   B) Basic principle B  
-   C) Basic principle C
-   D) Basic principle D
-   *Correct Answer: A*
-
-2. Which of the following best describes {topic}?
-   A) Description A
-   B) Description B
-   C) Description C
-   D) Description D
-   *Correct Answer: B*
-
-**Free-form Questions:**
-
-3. Explain the importance of {topic} in modern applications.
-   *Reference Answer: {topic} is important because it provides fundamental understanding and practical applications in various fields.*
-
-4. Describe the relationship between {topic} and related concepts.
-   *Reference Answer: {topic} relates to other concepts through shared principles and interconnected methodologies.*
-
-5. What are the main challenges when learning {topic}?
-   *Reference Answer: The main challenges include understanding core concepts, practical application, and staying current with developments.*
-"""
+        # Create mock questions in JSON format
+        mock_questions = []
+        
+        # For simplicity, generate both types when possible
+        if question_count >= 2:
+            # Generate MCQ questions (half of requested count)
+            mcq_count = max(1, question_count // 2)
+            for i in range(min(mcq_count, 3)):
+                mock_questions.append({
+                    "id": f"mock_mcq_{i+1}",
+                    "question": f"What is a fundamental concept {i+1} in {topic}?",
+                    "type": "mcq",
+                    "topic": topic,
+                    "difficulty_level": difficulty,
+                    "options": [
+                        f"A) Basic principle A for {topic}",
+                        f"B) Basic principle B for {topic}",
+                        f"C) Basic principle C for {topic}",
+                        f"D) Basic principle D for {topic}"
+                    ],
+                    "correct_answer": "A",
+                    "explanation": f"This is the correct answer for {topic} concept {i+1}."
+                })
+            
+            # Generate freeform questions (remaining count)
+            freeform_count = question_count - len(mock_questions)
+            for i in range(min(freeform_count, 2)):
+                mock_questions.append({
+                    "id": f"mock_freeform_{i+1}",
+                    "question": f"Explain the importance of {topic} in application {i+1}.",
+                    "type": "freeform",
+                    "topic": topic,
+                    "difficulty_level": difficulty,
+                    "reference_answer": f"{topic} is important because it provides fundamental understanding and practical applications in various fields.",
+                    "key_points": [f"concept_{i+1}", "application", "importance"]
+                })
+        else:
+            # For single question, alternate based on topic
+            if topic.lower() in ["history", "literature", "philosophy"]:
+                # Generate freeform for subjects that typically have essay questions
+                mock_questions.append({
+                    "id": f"mock_freeform_1",
+                    "question": f"Explain the importance of {topic} in modern context.",
+                    "type": "freeform",
+                    "topic": topic,
+                    "difficulty_level": difficulty,
+                    "reference_answer": f"{topic} is important because it provides fundamental understanding and practical applications in various fields.",
+                    "key_points": ["concept", "application", "importance"]
+                })
+            else:
+                # Generate MCQ for other subjects
+                mock_questions.append({
+                    "id": f"mock_mcq_1",
+                    "question": f"What is a fundamental concept in {topic}?",
+                    "type": "mcq",
+                    "topic": topic,
+                    "difficulty_level": difficulty,
+                    "options": [
+                        f"A) Basic principle A for {topic}",
+                        f"B) Basic principle B for {topic}",
+                        f"C) Basic principle C for {topic}",
+                        f"D) Basic principle D for {topic}"
+                    ],
+                    "correct_answer": "A",
+                    "explanation": f"This is the correct answer for {topic} concept."
+                })
+        
+        mock_content = json.dumps({
+            "questions": mock_questions,
+            "topic": topic,
+            "difficulty": difficulty,
+            "total_generated": len(mock_questions)
+        }, indent=2)
         
         return LLMResponse(
             success=True,
@@ -785,23 +821,23 @@ class MockLLMClient(BaseLLMClient):
         # Simple mock evaluation based on similarity
         similarity_score = 0.8  # Mock score
         
-        mock_content = f"""**Evaluation Result:**
+        mock_result = {
+            "score": similarity_score,
+            "feedback": "Your answer demonstrates good understanding of the concept. You've covered the main points from the reference answer.",
+            "areas_for_improvement": [
+                "Add more specific examples",
+                "Include technical details where appropriate",
+                "Connect to broader concepts"
+            ],
+            "strengths": [
+                "Clear understanding of core concepts",
+                "Good structure and organization"
+            ],
+            "is_correct": similarity_score >= 0.7
+        }
         
-**Score: {similarity_score:.1f}/1.0**
-
-**Feedback:**
-Your answer demonstrates good understanding of the concept. You've covered the main points from the reference answer. Consider expanding on specific details for a more comprehensive response.
-
-**Areas for improvement:**
-- Add more specific examples
-- Include technical details where appropriate
-- Connect to broader concepts
-
-**Strengths:**
-- Clear explanation
-- Good structure
-- Relevant content
-"""
+        mock_content = json.dumps(mock_result, indent=2)
+        
         
         return LLMResponse(
             success=True,
@@ -820,23 +856,24 @@ Your answer demonstrates good understanding of the concept. You've covered the m
         # Simulate API delay
         time.sleep(0.2)
         
-        mock_content = """**Content Validation Result:**
-
-**Status: VALID**
-
-**Quality Score: 85/100**
-
-**Assessment:**
-- Question is well-structured and appropriate for the topic
-- Answer content is accurate and comprehensive
-- Difficulty level is suitable
-- Language is clear and professional
-
-**Suggestions:**
-- Question structure is good
-- Answer provides adequate detail
-- Content is factually accurate
-"""
+        mock_result = {
+            "status": "VALID",
+            "quality_score": 85,
+            "assessment": [
+                "Question is well-structured and appropriate for the topic",
+                "Answer content is accurate and comprehensive",
+                "Difficulty level is suitable",
+                "Language is clear and professional"
+            ],
+            "suggestions": [
+                "Question structure is good",
+                "Answer provides adequate detail",
+                "Content is factually accurate"
+            ],
+            "is_valid": True
+        }
+        
+        mock_content = json.dumps(mock_result, indent=2)
         
         return LLMResponse(
             success=True,

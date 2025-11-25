@@ -1,0 +1,136 @@
+2025-11-20 09:25:49 - config.app_config - INFO - app_config.py:323 - Configuration validation passed
+2025-11-20 09:57:21 - config.app_config - INFO - app_config.py:323 - Configuration validation passed
+2025-11-20 09:57:21 - file_manager - INFO - file_manager.py:47 - Initialized FileManager with data directory: data
+2025-11-20 09:57:21 - __main__ - INFO - main.py:60 - Using OpenAI LLM client
+2025-11-20 09:57:21 - __main__ - ERROR - main.py:66 - Failed to create OpenAI LLM manager: OpenAI library is not installed. Install with: pip install openai
+2025-11-20 09:57:21 - __main__ - INFO - main.py:67 - Falling back to mock LLM client
+2025-11-20 09:57:21 - llm_client - INFO - llm_client.py:719 - Initialized Mock LLM client
+2025-11-20 09:57:21 - file_manager - INFO - file_manager.py:107 - Questions file does not exist, returning empty dictionary
+2025-11-20 09:57:21 - quiz_manager - INFO - quiz_manager.py:63 - Loaded 0 questions
+2025-11-20 09:57:21 - file_manager - INFO - file_manager.py:266 - Config file does not exist, returning default config
+2025-11-20 09:57:21 - quiz_manager - INFO - quiz_manager.py:69 - Configuration loaded successfully
+2025-11-20 09:57:21 - quiz_manager - INFO - quiz_manager.py:56 - QuizManager initialized with 0 questions
+2025-11-20 09:57:21 - user_interface - INFO - user_interface.py:190 - UserInterface initialized
+2025-11-20 09:57:21 - __main__ - INFO - main.py:84 - AI Learning Companion initialized successfully
+2025-11-20 09:57:21 - __main__ - INFO - main.py:113 - Starting AI Learning Companion
+2025-11-20 09:58:50 - user_interface - INFO - user_interface.py:204 - User selected: Generate Questions
+2025-11-20 09:59:24 - quiz_manager - INFO - quiz_manager.py:258 - Generating 10 questions for topic: Python, difficulty: 1
+2025-11-20 09:59:25 - quiz_manager - ERROR - quiz_manager.py:294 - Failed to generate questions: cannot unpack non-iterable LLMResponse object
+2025-11-20 10:00:34 - user_interface - INFO - user_interface.py:204 - User selected: Exit
+2025-11-20 10:00:43 - __main__ - INFO - main.py:149 - Application cleanup completed
+2025-11-20 10:04:10 - config.app_config - INFO - app_config.py:323 - Configuration validation passed
+2025-11-20 10:04:59 - config.app_config - INFO - app_config.py:323 - Configuration validation passed
+2025-11-20 10:05:47 - config.app_config - INFO - app_config.py:323 - Configuration validation passed
+2025-11-20 10:09:16 - config.app_config - INFO - app_config.py:323 - Configuration validation passed
+2025-11-20 10:10:52 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:12:39 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:12:40 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:12:40 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:12:40 - llm_client - INFO - llm_client.py:293 - Generating 5 questions for topic: Python programming, difficulty: 1
+2025-11-20 10:12:58 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-20 10:12:58 - llm_client - INFO - llm_client.py:216 - OpenAI API call successful. Tokens used: 1039, Response time: 18.84s
+2025-11-20 10:12:58 - llm_client - INFO - llm_client.py:377 - Questions generated successfully
+2025-11-20 10:13:19 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:13:19 - file_manager - INFO - file_manager.py:47 - Initialized FileManager with data directory: data
+2025-11-20 10:13:19 - __main__ - INFO - main.py:64 - Using OpenAI LLM client
+2025-11-20 10:13:19 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:13:19 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:13:19 - file_manager - INFO - file_manager.py:107 - Questions file does not exist, returning empty dictionary
+2025-11-20 10:13:19 - quiz_manager - INFO - quiz_manager.py:63 - Loaded 0 questions
+2025-11-20 10:13:19 - file_manager - INFO - file_manager.py:266 - Config file does not exist, returning default config
+2025-11-20 10:13:19 - quiz_manager - INFO - quiz_manager.py:69 - Configuration loaded successfully
+2025-11-20 10:13:19 - quiz_manager - INFO - quiz_manager.py:56 - QuizManager initialized with 0 questions
+2025-11-20 10:13:19 - user_interface - INFO - user_interface.py:190 - UserInterface initialized
+2025-11-20 10:13:19 - __main__ - INFO - main.py:89 - AI Learning Companion initialized successfully
+2025-11-20 10:13:19 - __main__ - INFO - main.py:118 - Starting AI Learning Companion
+2025-11-20 10:13:19 - user_interface - INFO - user_interface.py:204 - User selected: Generate Questions
+2025-11-20 10:14:58 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:14:58 - file_manager - INFO - file_manager.py:47 - Initialized FileManager with data directory: data
+2025-11-20 10:14:58 - __main__ - INFO - main.py:64 - Using OpenAI LLM client
+2025-11-20 10:14:59 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:14:59 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:14:59 - file_manager - INFO - file_manager.py:107 - Questions file does not exist, returning empty dictionary
+2025-11-20 10:14:59 - quiz_manager - INFO - quiz_manager.py:63 - Loaded 0 questions
+2025-11-20 10:14:59 - file_manager - INFO - file_manager.py:266 - Config file does not exist, returning default config
+2025-11-20 10:14:59 - quiz_manager - INFO - quiz_manager.py:69 - Configuration loaded successfully
+2025-11-20 10:14:59 - quiz_manager - INFO - quiz_manager.py:56 - QuizManager initialized with 0 questions
+2025-11-20 10:14:59 - user_interface - INFO - user_interface.py:190 - UserInterface initialized
+2025-11-20 10:14:59 - __main__ - INFO - main.py:89 - AI Learning Companion initialized successfully
+2025-11-20 10:14:59 - __main__ - INFO - main.py:118 - Starting AI Learning Companion
+2025-11-20 10:15:29 - user_interface - INFO - user_interface.py:204 - User selected: Generate Questions
+2025-11-20 10:16:01 - quiz_manager - INFO - quiz_manager.py:258 - Generating 5 questions for topic: girls, difficulty: 1
+2025-11-20 10:16:01 - llm_client - INFO - llm_client.py:293 - Generating 5 questions for topic: girls, difficulty: 1
+2025-11-20 10:16:14 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-20 10:16:14 - llm_client - INFO - llm_client.py:216 - OpenAI API call successful. Tokens used: 878, Response time: 13.34s
+2025-11-20 10:16:14 - llm_client - INFO - llm_client.py:377 - Questions generated successfully
+2025-11-20 10:16:14 - quiz_manager - INFO - quiz_manager.py:289 - Successfully generated 5 questions
+2025-11-20 10:18:05 - file_manager - INFO - file_manager.py:85 - Successfully saved 1 questions to data\questions.json
+2025-11-20 10:18:05 - quiz_manager - INFO - quiz_manager.py:97 - Added question: 9efee57e-2b0f-4350-b39c-26fd81d535d4
+2025-11-20 10:18:05 - file_manager - INFO - file_manager.py:85 - Successfully saved 2 questions to data\questions.json
+2025-11-20 10:18:05 - quiz_manager - INFO - quiz_manager.py:97 - Added question: c43aa5bc-c52d-4495-92c5-d577d45bdb94
+2025-11-20 10:18:05 - file_manager - INFO - file_manager.py:85 - Successfully saved 3 questions to data\questions.json
+2025-11-20 10:18:05 - quiz_manager - INFO - quiz_manager.py:97 - Added question: f4872c8d-9ea3-4bdb-8f96-897e018eddc9
+2025-11-20 10:18:05 - file_manager - INFO - file_manager.py:85 - Successfully saved 4 questions to data\questions.json
+2025-11-20 10:18:05 - quiz_manager - INFO - quiz_manager.py:97 - Added question: 87d65293-20b4-4d1c-babe-d39d7247767a
+2025-11-20 10:18:45 - user_interface - INFO - user_interface.py:204 - User selected: Statistics Viewing
+2025-11-20 10:19:31 - user_interface - INFO - user_interface.py:204 - User selected: Test Mode
+2025-11-20 10:19:51 - quiz_manager - INFO - quiz_manager.py:414 - Selected 2 questions for test mode
+2025-11-20 10:20:04 - models - INFO - models.py:202 - Updated stats for question 9efee57e-2b0f-4350-b39c-26fd81d535d4: 100.0% success rate
+2025-11-20 10:20:04 - file_manager - INFO - file_manager.py:85 - Successfully saved 4 questions to data\questions.json
+2025-11-20 10:20:04 - quiz_manager - INFO - quiz_manager.py:508 - Recorded answer for 9efee57e-2b0f-4350-b39c-26fd81d535d4: correct
+2025-11-20 10:20:12 - models - INFO - models.py:202 - Updated stats for question f4872c8d-9ea3-4bdb-8f96-897e018eddc9: 100.0% success rate
+2025-11-20 10:20:12 - file_manager - INFO - file_manager.py:85 - Successfully saved 4 questions to data\questions.json
+2025-11-20 10:20:12 - quiz_manager - INFO - quiz_manager.py:508 - Recorded answer for f4872c8d-9ea3-4bdb-8f96-897e018eddc9: correct
+2025-11-20 10:20:12 - file_manager - INFO - file_manager.py:185 - Saved test result: 2/2 (100.0%)
+2025-11-20 10:20:36 - user_interface - INFO - user_interface.py:204 - User selected: Exit
+2025-11-20 10:20:43 - __main__ - INFO - main.py:154 - Application cleanup completed
+2025-11-20 10:20:59 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:20:59 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:20:59 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:20:59 - llm_client - INFO - llm_client.py:293 - Generating 5 questions for topic: Python basics, difficulty: 1
+2025-11-20 10:21:18 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-20 10:21:18 - llm_client - INFO - llm_client.py:216 - OpenAI API call successful. Tokens used: 895, Response time: 19.21s
+2025-11-20 10:21:18 - llm_client - INFO - llm_client.py:377 - Questions generated successfully
+2025-11-20 10:23:13 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:23:13 - file_manager - INFO - file_manager.py:47 - Initialized FileManager with data directory: data
+2025-11-20 10:23:13 - main - INFO - main.py:64 - Using OpenAI LLM client
+2025-11-20 10:23:13 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:23:13 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:23:13 - file_manager - INFO - file_manager.py:140 - Successfully loaded 4 questions from data\questions.json
+2025-11-20 10:23:13 - quiz_manager - INFO - quiz_manager.py:63 - Loaded 4 questions
+2025-11-20 10:23:13 - file_manager - INFO - file_manager.py:266 - Config file does not exist, returning default config
+2025-11-20 10:23:13 - quiz_manager - INFO - quiz_manager.py:69 - Configuration loaded successfully
+2025-11-20 10:23:13 - quiz_manager - INFO - quiz_manager.py:56 - QuizManager initialized with 4 questions
+2025-11-20 10:23:13 - user_interface - INFO - user_interface.py:190 - UserInterface initialized
+2025-11-20 10:23:13 - main - INFO - main.py:89 - AI Learning Companion initialized successfully
+2025-11-20 10:23:47 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:23:48 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:23:48 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:23:48 - llm_client - INFO - llm_client.py:293 - Generating 5 questions for topic: Python basics, difficulty: 1
+2025-11-20 10:24:02 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-20 10:24:02 - llm_client - INFO - llm_client.py:216 - OpenAI API call successful. Tokens used: 915, Response time: 14.38s
+2025-11-20 10:24:02 - llm_client - INFO - llm_client.py:377 - Questions generated successfully
+2025-11-20 10:27:30 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:27:30 - llm_client - INFO - llm_client.py:169 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:27:30 - llm_client - INFO - llm_client.py:547 - Initialized LLM manager with provider: openai
+2025-11-20 10:27:30 - llm_client - INFO - llm_client.py:293 - Generating 5 questions for topic: Python programming, difficulty: 1
+2025-11-20 10:27:45 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-20 10:27:45 - llm_client - INFO - llm_client.py:216 - OpenAI API call successful. Tokens used: 1001, Response time: 14.72s
+2025-11-20 10:27:45 - llm_client - INFO - llm_client.py:377 - Questions generated successfully
+2025-11-20 10:57:32 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:57:32 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-20 10:57:32 - main - INFO - main.py:53 - Using mock LLM client
+2025-11-20 10:57:32 - llm_client - INFO - llm_client.py:711 - Initialized Mock LLM client
+2025-11-20 10:57:32 - file_manager - INFO - file_manager.py:139 - Successfully loaded 4 questions from data\questions.json
+2025-11-20 10:57:32 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 4 questions
+2025-11-20 10:57:32 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-20 10:57:32 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-20 10:57:32 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 4 questions
+2025-11-20 10:57:32 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-20 10:57:32 - main - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-20 10:57:43 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 10:57:44 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-20 10:57:44 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-20 11:03:38 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-20 11:04:41 - test - INFO - <string>:9 - Test message
+2025-11-20 11:04:41 - config.app_config - INFO - app_config.py:327 - Configuration validation passed

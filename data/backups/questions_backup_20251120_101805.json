@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "saved_at": "2025-11-20T10:18:05.950035",
+    "version": "1.0",
+    "total_questions": 3
+  },
+  "questions": {
+    "9efee57e-2b0f-4350-b39c-26fd81d535d4": {
+      "question_id": "9efee57e-2b0f-4350-b39c-26fd81d535d4",
+      "question_type": "mcq",
+      "topic": "girls",
+      "question_text": "What is a common activity that many girls participate in during childhood?",
+      "options": [
+        "A) Playing sports",
+        "B) Studying physics",
+        "C) Investing in stocks",
+        "D) Cooking gourmet meals"
+      ],
+      "correct_answer": "A",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Playing sports is a typical activity that encourages physical exercise and teamwork among girls.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741214",
+      "modified_at": "2025-11-20T10:16:14.741217",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "c43aa5bc-c52d-4495-92c5-d577d45bdb94": {
+      "question_id": "c43aa5bc-c52d-4495-92c5-d577d45bdb94",
+      "question_type": "mcq",
+      "topic": "girls",
+      "question_text": "Which of the following is often considered a traditional role for girls in many cultures?",
+      "options": [
+        "A) Policeman",
+        "B) Nurse",
+        "C) Scientist",
+        "D) Architect"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Nursing has historically been seen as a traditional role for girls due to societal norms.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741281",
+      "modified_at": "2025-11-20T10:16:14.741282",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "f4872c8d-9ea3-4bdb-8f96-897e018eddc9": {
+      "question_id": "f4872c8d-9ea3-4bdb-8f96-897e018eddc9",
+      "question_type": "mcq",
+      "topic": "girls",
+      "question_text": "What is a common form of self-expression that many girls use?",
+      "options": [
+        "A) Writing poetry",
+        "B) Calculating equations",
+        "C) Building machines",
+        "D) Conducting experiments"
+      ],
+      "correct_answer": "A",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Writing poetry is a widely used method for self-expression among girls.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741320",
+      "modified_at": "2025-11-20T10:16:14.741320",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    }
+  }
+}

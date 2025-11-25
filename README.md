@@ -499,4 +499,4 @@ For support, please:
 
 ---
 
-**Happy Learning! 🚀**
+**Happy Learning!**

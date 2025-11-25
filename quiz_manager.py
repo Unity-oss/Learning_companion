@@ -6,7 +6,6 @@ operations including question management, statistics tracking, and game modes.
 """
 
 import random
-import time
 from datetime import datetime
 from typing import Dict, List, Optional, Tuple, Any
 from collections import defaultdict
@@ -56,13 +55,10 @@ class QuizManager:
 
     def _load_data(self) -> None:
         """Load questions and configuration from files."""
-        # Load questions
-        success, questions, error = self.file_manager.load_questions()
-        if success:
-            self._questions = {q.question_id: q for q in questions}
-            logger.info(f"Loaded {len(questions)} questions")
-        else:
-            logger.warning(f"Failed to load questions: {error}")
+        # Load questions (FileManager now returns dict directly)
+        questions_dict = self.file_manager.load_questions()
+        self._questions = questions_dict
+        logger.info(f"Loaded {len(questions_dict)} questions")
 
         # Load configuration
         success, config, error = self.file_manager.load_config()
@@ -75,8 +71,8 @@ class QuizManager:
     def _save_questions(self) -> bool:
         """Save questions to file if auto_save is enabled."""
         if self.auto_save:
-            questions_list = list(self._questions.values())
-            return self.file_manager.save_questions(questions_list)
+            # FileManager expects a dictionary with question_id as keys
+            return self.file_manager.save_questions(self._questions)
         return True
 
     # Question Management Methods
@@ -120,7 +116,12 @@ class QuizManager:
         """
         return self._questions.get(question_id)
 
-    def get_all_questions(self, enabled_only: bool = False) -> QuestionList:
+    @property
+    def questions(self) -> Dict[str, Question]:
+        """Get all questions (for backwards compatibility)."""
+        return self._questions
+
+    def get_all_questions(self, enabled_only: bool = False) -> List[Question]:
         """
         Get all questions.
 
@@ -309,40 +310,64 @@ class QuizManager:
             QuestionType.MCQ if data.get("type") == "mcq" else QuestionType.FREEFORM
         )
 
-        question = Question(
-            question_type=question_type,
-            topic=topic,
-            question_text=data["question"],
-            source=QuestionSource.LLM,
-            explanation=data.get("explanation", ""),
-            difficulty_level=difficulty,
-        )
+        # Prepare all fields before creating Question to avoid validation errors
+        kwargs = {
+            "question_type": question_type,
+            "topic": topic,
+            "question_text": data["question"],
+            "source": QuestionSource.LLM,
+            "explanation": data.get("explanation", ""),
+            "difficulty_level": difficulty,
+        }
 
         if question_type == QuestionType.MCQ:
-            question.options = data.get("options", [])
-            question.correct_answer = data.get("correct_answer", "")
+            kwargs["options"] = data.get("options", [])
+            kwargs["correct_answer"] = data.get("correct_answer", "")
         else:
-            question.reference_answer = data.get("reference_answer", "")
-            question.key_points = data.get("key_points", [])
+            kwargs["reference_answer"] = data.get("reference_answer", "")
+            kwargs["key_points"] = data.get("key_points", [])
+
+        question = Question(**kwargs)
 
         return question
 
     # Practice and Test Mode Methods
 
-    def get_practice_questions(self, max_count: int = 10) -> QuestionList:
+    def get_practice_questions(
+        self, 
+        max_count: int = 10, 
+        count: Optional[int] = None,
+        topic: Optional[str] = None,
+        difficulty: Optional[int] = None
+    ) -> QuestionList:
         """
         Get questions for practice mode using weighted random selection.
 
         Args:
             max_count: Maximum number of questions to return
+            count: Alias for max_count (for backward compatibility)
+            topic: Filter by topic if provided
+            difficulty: Filter by difficulty level if provided
 
         Returns:
             List of questions for practice
         """
+        # Use count if provided, otherwise use max_count
+        if count is not None:
+            max_count = count
+            
         enabled_questions = [q for q in self._questions.values() if q.is_enabled]
 
         if not enabled_questions:
             return []
+        
+        # Filter by topic if specified
+        if topic:
+            enabled_questions = [q for q in enabled_questions if q.topic.lower() == topic.lower()]
+        
+        # Filter by difficulty if specified
+        if difficulty:
+            enabled_questions = [q for q in enabled_questions if q.difficulty_level == difficulty]
 
         # If we have fewer questions than max_count, return all
         if len(enabled_questions) <= max_count:
@@ -415,7 +440,7 @@ class QuizManager:
 
     def evaluate_freeform_answer(
         self, question: Question, user_answer: str
-    ) -> Tuple[bool, Optional[Dict[str, Any]], Optional[str]]:
+    ) -> Dict[str, Any]:
         """
         Evaluate a freeform answer using LLM.
 
@@ -424,10 +449,10 @@ class QuizManager:
             user_answer: User's text answer
 
         Returns:
-            Tuple of (success, evaluation_dict, error_message)
+            Dictionary with evaluation results
         """
         if question.question_type != QuestionType.FREEFORM:
-            raise ValueError("Question is not freeform type")
+            return {"error": "Question is not freeform type", "is_correct": False, "score": 0}
 
         try:
             success, evaluation, error = self.llm_manager.evaluate_answer(
@@ -438,14 +463,17 @@ class QuizManager:
                 logger.info(
                     f"Freeform answer evaluated: {evaluation.get('is_correct', False)}"
                 )
-                return True, evaluation, None
+                # Convert score_percentage to score for backward compatibility
+                if 'score_percentage' in evaluation:
+                    evaluation['score'] = evaluation['score_percentage']
+                return evaluation
             else:
-                return False, None, error or "Evaluation failed"
+                return {"error": error or "Evaluation failed", "is_correct": False, "score": 0}
 
         except Exception as e:
             error_msg = f"Failed to evaluate freeform answer: {e}"
             logger.error(error_msg)
-            return False, None, error_msg
+            return {"error": error_msg, "is_correct": False, "score": 0}
 
     def record_answer(
         self,
@@ -745,3 +773,67 @@ class QuizManager:
             List of questions for the difficulty level
         """
         return [q for q in self._questions.values() if q.difficulty_level == difficulty]
+
+    def get_question_by_id(self, question_id: str) -> Optional[Question]:
+        """Get a question by its ID."""
+        return self._questions.get(question_id)
+
+    def set_question_enabled(self, question_id: str, enabled: bool) -> bool:
+        """Enable or disable a question."""
+        if question_id in self._questions:
+            self._questions[question_id].is_enabled = enabled
+            return self._save_questions()
+        return False
+
+    def update_question_statistics(self, question_id: str, is_correct: bool, response_time: float = 0.0) -> bool:
+        """Update statistics for a question."""
+        if question_id in self._questions:
+            self._questions[question_id].update_statistics(is_correct, response_time, is_practice=True)
+            return self._save_questions()
+        return False
+
+    def get_statistics_overview(self) -> Dict[str, Any]:
+        """Get overall statistics summary."""
+        total_questions = len(self._questions)
+        enabled_questions = len([q for q in self._questions.values() if q.is_enabled])
+        total_attempts = sum(q.statistics.correct_answers + q.statistics.incorrect_answers for q in self._questions.values())
+        total_correct = sum(q.statistics.correct_answers for q in self._questions.values())
+        
+        return {
+            "total_questions": total_questions,
+            "enabled_questions": enabled_questions,
+            "total_attempts": total_attempts,
+            "accuracy": total_correct / max(1, total_attempts) * 100,
+            "topics": len(set(q.topic for q in self._questions.values())),
+            "type_breakdown": {
+                "mcq": len([q for q in self._questions.values() if q.question_type.value == "mcq"]),
+                "freeform": len([q for q in self._questions.values() if q.question_type.value == "freeform"])
+            }
+        }
+
+    def _calculate_test_score(self, test_results: List[Dict[str, Any]]) -> float:
+        """Calculate test score from results."""
+        if not test_results:
+            return 0.0
+        
+        correct_count = sum(1 for result in test_results if result.get("is_correct", False))
+        return (correct_count / len(test_results)) * 100
+
+    def _save_test_results(self, test_results: List[Dict[str, Any]], score: float) -> bool:
+        """Save test results to file."""
+        try:
+            correct_count = sum(1 for r in test_results if r.get("is_correct", False))
+            total_questions = len(test_results)
+            
+            # Save to file manager using correct parameters
+            return self.file_manager.save_test_result(
+                score=int(correct_count),
+                total_questions=total_questions
+            )
+        except Exception as e:
+            logger.error(f"Error saving test results: {e}")
+            return False
+
+    def _validate_question(self, question: Question) -> None:
+        """Validate a question (delegates to Question's validation)."""
+        question._validate()

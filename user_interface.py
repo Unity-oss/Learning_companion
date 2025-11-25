@@ -8,7 +8,6 @@ application features including menus, input validation, and formatted output.
 import time
 from datetime import datetime
 from typing import Dict, List, Optional, Any, Tuple, Callable
-import sys
 import os
 
 from models import Question, QuestionType
@@ -209,13 +208,13 @@ class UserInterface:
                     else:
                         handler()
                 else:
-                    print("❌ Invalid choice. Please try again.")
+                    print(" Invalid choice. Please try again.")
 
             except KeyboardInterrupt:
                 print("\n\nExiting application...")
                 break
             except Exception as e:
-                print(f"\n❌ An unexpected error occurred: {e}")
+                print(f"\nERROR: An unexpected error occurred: {e}")
                 logger.error(f"Unexpected error in main loop: {e}")
                 input("Press Enter to continue...")
 
@@ -225,7 +224,7 @@ class UserInterface:
         for key, (name, _) in self.main_menu_options.items():
             print(f"{key}. {name}")
 
-    def _get_input(self, prompt: str, validator: Optional[Callable] = None) -> str:
+    def _get_input(self, prompt: str, validator: Optional[Callable[[str], Tuple[bool, Any, str]]] = None) -> str:
         """
         Get user input with optional validation.
 
@@ -241,7 +240,7 @@ class UserInterface:
                 value = input(prompt).strip()
 
                 if not value and validator:
-                    print("❌ Input cannot be empty. Please try again.")
+                    print("ERROR: Input cannot be empty. Please try again.")
                     continue
 
                 if validator:
@@ -249,7 +248,7 @@ class UserInterface:
                     if is_valid:
                         return str(result)
                     else:
-                        print(f"❌ {error_msg}")
+                        print(f"ERROR: {error_msg}")
                         continue
 
                 return value
@@ -257,7 +256,7 @@ class UserInterface:
             except KeyboardInterrupt:
                 raise
             except Exception as e:
-                print(f"❌ Input error: {e}")
+                print(f"ERROR: Input error: {e}")
                 continue
 
     # Mode Implementation Methods
@@ -282,7 +281,7 @@ class UserInterface:
             )
 
             if not is_valid:
-                print(f"❌ {error_msg}")
+                print(f" {error_msg}")
                 return
 
             # Get difficulty level
@@ -301,7 +300,7 @@ class UserInterface:
             )
 
             if not is_valid:
-                print(f"❌ {error_msg}")
+                print(f" {error_msg}")
                 return
 
             # Get focus areas (optional)
@@ -314,11 +313,11 @@ class UserInterface:
                 else None
             )
 
-            print(f"\n🤖 Generating {count} questions about '{topic}'...")
-            print(f"📊 Difficulty level: {difficulty}/5")
+            print(f"\nGenerating {count} questions about '{topic}'...")
+            print(f"Difficulty level: {difficulty}/5")
             if focus_areas:
-                print(f"🎯 Focus areas: {', '.join(focus_areas)}")
-            print("⏳ This may take a moment...")
+                print(f"Focus areas: {', '.join(focus_areas)}")
+            print("Please wait, this may take a moment...")
 
             # Generate questions with enhanced parameters
             success, questions, error = self.quiz_manager.generate_questions(
@@ -326,25 +325,25 @@ class UserInterface:
             )
 
             if not success:
-                print(f"❌ Failed to generate questions: {error}")
+                print(f"ERROR: Failed to generate questions: {error}")
                 return
 
             if not questions:
-                print("❌ No valid questions were generated.")
+                print("ERROR: No valid questions were generated.")
                 return
 
-            print(f"✅ Generated {len(questions)} questions!")
+            print(f"SUCCESS: Generated {len(questions)} questions!")
 
             # Show questions for review and approval
             self._review_and_save_questions(questions)
 
         except Exception as e:
-            print(f"❌ Error in question generation: {e}")
+            print(f"ERROR: Error in question generation: {e}")
             logger.error(f"Error in question generation mode: {e}")
 
     def _review_and_save_questions(self, questions: List[Question]) -> None:
         """Allow user to review and approve generated questions."""
-        print("\n📋 Review generated questions:")
+        print("\nReview generated questions:")
 
         approved_questions = []
 
@@ -394,7 +393,7 @@ class UserInterface:
 
         # Save approved questions
         if approved_questions:
-            print(f"\n💾 Saving {len(approved_questions)} approved questions...")
+            print(f"\nSaving {len(approved_questions)} approved questions...")
 
             saved_count = 0
             for question in approved_questions:
@@ -402,17 +401,17 @@ class UserInterface:
                     saved_count += 1
 
             print(
-                f"✅ Successfully saved {saved_count}/{len(approved_questions)} questions!"
+                f"SUCCESS: Successfully saved {saved_count}/{len(approved_questions)} questions!"
             )
 
             if saved_count < len(approved_questions):
-                print("❌ Some questions failed to save. Check logs for details.")
+                print("ERROR: Some questions failed to save. Check logs for details.")
         else:
-            print("ℹ️  No questions were approved.")
+            print("INFO: No questions were approved.")
 
     def _edit_question(self, question: Question) -> Optional[Question]:
         """Allow user to edit a question."""
-        print("\n✏️  Edit mode - Press Enter to keep current value")
+        print("\nEdit mode - Press Enter to keep current value")
 
         # Edit question text
         new_text = input(f"Question [{question.question_text}]: ").strip()
@@ -462,10 +461,10 @@ class UserInterface:
 
         try:
             question._validate()
-            print("✅ Question edited successfully!")
+            print("SUCCESS: Question edited successfully!")
             return question
         except Exception as e:
-            print(f"❌ Invalid question: {e}")
+            print(f"ERROR: Invalid question: {e}")
             return None
 
     def _statistics_viewing_mode(self) -> None:
@@ -476,24 +475,24 @@ class UserInterface:
             # Overall statistics
             stats = self.quiz_manager.get_question_statistics()
 
-            print("📊 Overall Statistics:")
+            print("Overall Statistics:")
             self.formatter.print_statistics_table(stats)
 
             # Difficulty distribution
-            print("\n🎚️ Difficulty Distribution:")
+            print("\n Difficulty Distribution:")
             difficulty_stats = stats.get("difficulty_distribution", {})
             for level in range(1, 6):
                 count = difficulty_stats.get(str(level), 0)
                 print(f"  Level {level}: {count} questions")
 
             # Question type distribution
-            print("\n📝 Question Types:")
+            print("\n Question Types:")
             type_stats = stats.get("type_distribution", {})
             for q_type, count in type_stats.items():
                 print(f"  {q_type.upper()}: {count} questions")
 
             # Source distribution
-            print("\n🔧 Question Sources:")
+            print("\n Question Sources:")
             source_stats = stats.get("source_distribution", {})
             for source, count in source_stats.items():
                 print(f"  {source.upper()}: {count} questions")
@@ -501,7 +500,7 @@ class UserInterface:
             # Topic breakdown with performance
             topics = self.quiz_manager.get_all_topics()
             if topics:
-                print("\n📚 Topics with Performance:")
+                print("\n Topics with Performance:")
                 topic_performance = self.quiz_manager.get_topic_performance()
                 print(
                     f"{'Topic':<30} {'Questions':<10} {'Success Rate':<15} {'Attempts':<10}"
@@ -517,7 +516,7 @@ class UserInterface:
                     )
 
             # Recent performance trends
-            print("\n📈 Performance Trends:")
+            print("\n Performance Trends:")
             for days in [7, 30]:
                 recent_perf = self.quiz_manager.get_recent_performance(days)
                 if recent_perf["questions_attempted"] > 0:
@@ -532,7 +531,7 @@ class UserInterface:
                     print(f"    Topics covered: {recent_perf['topics_covered']}")
 
             # Show options for detailed views
-            print("\n📋 Detailed Views Available:")
+            print("\n Detailed Views Available:")
             print("1. Show all questions with metadata")
             print("2. Show questions by topic")
             print("3. Show questions by difficulty")
@@ -551,7 +550,7 @@ class UserInterface:
                 self._show_performance_by_type()
 
         except Exception as e:
-            print(f"❌ Error displaying statistics: {e}")
+            print(f" Error displaying statistics: {e}")
             logger.error(f"Error in statistics viewing mode: {e}")
 
     def _show_questions_by_topic(self) -> None:
@@ -559,23 +558,23 @@ class UserInterface:
         topics = self.quiz_manager.get_all_topics()
 
         if not topics:
-            print("ℹ️  No topics found.")
+            print("ℹ No topics found.")
             return
 
-        print("\n📚 Questions by Topic:")
+        print("\n Questions by Topic:")
         for topic in topics:
             questions = self.quiz_manager.get_questions_by_topic(topic)
-            print(f"\n🏷️  {topic} ({len(questions)} questions):")
+            print(f"\n  {topic} ({len(questions)} questions):")
 
             for i, question in enumerate(questions, 1):
-                status = "🟢" if question.is_enabled else "🔴"
+                status = "start" if question.is_enabled else "stop"
                 print(
                     f"  {i}. [{question.question_type.value}] {question.question_text[:80]}{'...' if len(question.question_text) > 80 else ''} {status}"
                 )
 
     def _show_questions_by_difficulty(self) -> None:
         """Show questions grouped by difficulty level."""
-        print("\n🎚️ Questions by Difficulty Level:")
+        print("\n Questions by Difficulty Level:")
 
         for level in range(1, 6):
             questions = [
@@ -584,9 +583,9 @@ class UserInterface:
                 if q.difficulty_level == level
             ]
             if questions:
-                print(f"\n📊 Level {level} ({len(questions)} questions):")
+                print(f"\nLevel {level} ({len(questions)} questions):")
                 for i, question in enumerate(questions, 1):
-                    status = "🟢" if question.is_enabled else "🔴"
+                    status = "ENABLED" if question.is_enabled else "DISABLED"
                     success_rate = question.statistics.success_rate
                     print(
                         f"  {i}. [{question.question_type.value}] {question.topic} - {success_rate:.1f}% {status}"
@@ -600,7 +599,7 @@ class UserInterface:
             print("ℹ️  No questions found.")
             return
 
-        print("\n📝 Performance by Question Type:")
+        print("\nPerformance by Question Type:")
 
         # Group by type
         mcq_questions = [
@@ -637,7 +636,7 @@ class UserInterface:
             print("ℹ️  No questions found.")
             return
 
-        print(f"\n📋 All Questions ({len(questions)} total):")
+        print(f"\nAll Questions ({len(questions)} total):")
 
         for i, question in enumerate(questions, 1):
             self.formatter.print_question_summary(question, i)
@@ -656,7 +655,7 @@ class UserInterface:
                     max_questions, 1, 50
                 )
                 if not is_valid:
-                    print(f"❌ {error_msg}")
+                    print(f"ERROR: {error_msg}")
                     return
             else:
                 count = 10
@@ -666,18 +665,18 @@ class UserInterface:
 
             if not questions:
                 print(
-                    "❌ No questions available for practice. Generate some questions first!"
+                    "ERROR: No questions available for practice. Generate some questions first!"
                 )
                 return
 
-            print(f"\n🎯 Starting practice with {len(questions)} questions")
-            print("💡 Tip: Questions you get wrong will appear more frequently")
+            print(f"\nStarting practice with {len(questions)} questions")
+            print("Tip: Questions you get wrong will appear more frequently")
 
             # Run practice session
             self._run_question_session(questions, is_practice=True)
 
         except Exception as e:
-            print(f"❌ Error in practice mode: {e}")
+            print(f"ERROR: Error in practice mode: {e}")
             logger.error(f"Error in practice mode: {e}")
 
     def _test_mode(self) -> None:
@@ -692,7 +691,7 @@ class UserInterface:
 
             if available_count == 0:
                 print(
-                    "❌ No questions available for test. Generate some questions first!"
+                    "ERROR: No questions available for test. Generate some questions first!"
                 )
                 return
 
@@ -712,7 +711,7 @@ class UserInterface:
             # Confirm test start
             confirm = (
                 input(
-                    f"\n⚠️  Start test with {count} questions? This will be timed. (y/n): "
+                    f"\nWARNING: Start test with {count} questions? This will be timed. (y/n): "
                 )
                 .lower()
                 .strip()
@@ -724,7 +723,7 @@ class UserInterface:
             # Get test questions
             questions = self.quiz_manager.get_test_questions(count)
 
-            print(f"\n🏁 Starting test with {len(questions)} questions")
+            print(f"\nStarting test with {len(questions)} questions")
             print("⏰ Your time will be tracked for each question")
             input("Press Enter to begin...")
 
@@ -733,24 +732,24 @@ class UserInterface:
 
             # Save and display results
             if self.quiz_manager.save_test_result(score, len(questions)):
-                print("\n💾 Test results saved!")
+                print("\nTest results saved!")
 
             percentage = (score / len(questions)) * 100 if questions else 0
-            print(f"\n🎉 Test completed!")
+            print(f"\nTest completed!")
             print(f"Final Score: {score}/{len(questions)} ({percentage:.1f}%)")
 
             # Performance feedback
             if percentage >= 90:
-                print("🌟 Excellent work!")
+                print("Excellent work!")
             elif percentage >= 75:
-                print("👍 Good job!")
+                print("Good job!")
             elif percentage >= 60:
-                print("👌 Not bad, keep practicing!")
+                print("Not bad, keep practicing!")
             else:
-                print("💪 Keep studying, you'll improve!")
+                print("Keep studying, you'll improve!")
 
         except Exception as e:
-            print(f"❌ Error in test mode: {e}")
+            print(f"ERROR: Error in test mode: {e}")
             logger.error(f"Error in test mode: {e}")
 
     def _run_question_session(
@@ -819,14 +818,12 @@ class UserInterface:
                     )
                     response_time = time.time() - start_time
 
-                    if success and evaluation:
+                    if success and evaluation and isinstance(evaluation, dict):
                         is_correct = evaluation.get("is_correct", False)
                         score_percentage = evaluation.get("score_percentage", 0)
                         feedback = evaluation.get("feedback", "")
 
-                        if (
-                            is_correct or score_percentage >= 70
-                        ):  # Partial credit threshold
+                        if is_correct or score_percentage >= 70:  # Partial credit threshold
                             print(f"✅ Correct! (Score: {score_percentage}%)")
                             correct_count += 1
                             is_correct = True
@@ -885,7 +882,7 @@ class UserInterface:
                 elif choice == "0":
                     break
                 else:
-                    print("❌ Invalid choice. Please try again.")
+                    print("ERROR: Invalid choice. Please try again.")
             except Exception as e:
                 print(f"❌ Error: {e}")
                 logger.error(f"Error in question management: {e}")
@@ -957,7 +954,7 @@ class UserInterface:
         question = self._find_question_by_partial_id(question_id)
 
         if not question:
-            print(f"❌ No question found with ID starting with '{question_id}'.")
+            print(f" No question found with ID starting with '{question_id}'.")
             return
 
         # Show question details
@@ -1030,7 +1027,7 @@ class UserInterface:
         question = self._find_question_by_partial_id(question_id)
 
         if not question:
-            print(f"❌ No question found with ID starting with '{question_id}'.")
+            print(f" No question found with ID starting with '{question_id}'.")
             return
 
         # Display comprehensive question details
@@ -1085,7 +1082,7 @@ class UserInterface:
         if len(matches) == 1:
             return matches[0]
         elif len(matches) > 1:
-            print(f"❌ Multiple questions found with ID starting '{partial_id}':")
+            print(f"Multiple questions found with ID starting '{partial_id}':")
             for q in matches:
                 print(f"  {q.question_id[:12]}... - {q.question_text[:50]}...")
             return None
@@ -1107,7 +1104,7 @@ class UserInterface:
             print(f"  LLM Provider: {info['llm_provider']}")
 
             data_summary = info.get("data_summary", {})
-            print(f"\n💾 Data Files:")
+            print(f"\nData Files:")
             print(f"  Data directory: {data_summary.get('data_directory', 'Unknown')}")
             print(f"  Total size: {data_summary.get('total_size_bytes', 0)} bytes")
             print(f"  Backups: {data_summary.get('backups_count', 0)}")
@@ -1126,15 +1123,15 @@ class UserInterface:
             # Environment check
             print(f"\n🔧 Environment:")
             api_key_set = bool(os.getenv("OPENAI_API_KEY"))
-            print(f"  OpenAI API Key: {'✅ Set' if api_key_set else '❌ Not set'}")
+            print(f"  OpenAI API Key: {'Set' if api_key_set else 'Not set'}")
 
             if not api_key_set:
                 print(
-                    "  ⚠️  Warning: No API key found. Question generation and evaluation will not work."
+                    " Warning: No API key found. Question generation and evaluation will not work."
                 )
 
         except Exception as e:
-            print(f"❌ Error retrieving system information: {e}")
+            print(f"Error retrieving system information: {e}")
             logger.error(f"Error in system info mode: {e}")
 
     def _export_data_mode(self) -> None:
@@ -1151,7 +1148,7 @@ class UserInterface:
             choice = input("Enter your choice (1-4): ").strip()
 
             if choice not in ["1", "2", "3", "4"]:
-                print("❌ Invalid choice.")
+                print("Invalid choice.")
                 return
 
             # Get file path
@@ -1171,15 +1168,15 @@ class UserInterface:
             if not file_path.endswith(f".{format_type}"):
                 file_path += f".{format_type}"
 
-            print(f"\n📤 Exporting to {file_path}...")
+            print(f"\nExporting to {file_path}...")
 
             if self.quiz_manager.export_data(file_path, format_type):
-                print(f"✅ Data exported successfully to {file_path}")
+                print(f"Data exported successfully to {file_path}")
             else:
-                print("❌ Export failed. Check logs for details.")
+                print("Export failed. Check logs for details.")
 
         except Exception as e:
-            print(f"❌ Error during export: {e}")
+            print(f"Error during export: {e}")
             logger.error(f"Error in export mode: {e}")
 
     def _exit_application(self) -> bool:
@@ -1189,12 +1186,12 @@ class UserInterface:
         Returns:
             True if user confirms exit, False otherwise
         """
-        print("\n👋 Thank you for using AI-Powered Learning Companion!")
+        print("\nThank you for using AI-Powered Learning Companion!")
 
         confirm = input("Are you sure you want to exit? (y/n): ").lower().strip()
 
         if confirm == "y":
-            print("Goodbye! Keep learning! 📚")
+            print("Goodbye! Keep learning!")
             return True
         else:
             print("Returning to main menu...")

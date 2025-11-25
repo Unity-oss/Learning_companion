@@ -6,10 +6,12 @@ This module contains the main application class that orchestrates all components
 of the AI-powered learning companion system.
 """
 
-import os
 import sys
 from pathlib import Path
-from typing import Optional
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Add the current directory to Python path for imports
 current_dir = Path(__file__).parent
@@ -18,7 +20,7 @@ sys.path.insert(0, str(current_dir))
 from user_interface import UserInterface
 from quiz_manager import QuizManager
 from file_manager import FileManager
-from llm_client import LLMClient, MockLLMClient
+from llm_client import MockLLMClient, LLMManager
 from config.logging_config import get_logger
 from config.app_config import get_config
 
@@ -50,19 +52,32 @@ class AILearningCompanion:
         if use_mock_client or (not self._has_valid_api_key() and self.config.security.allow_mock_client_in_prod):
             logger.info("Using mock LLM client")
             self.llm_client = MockLLMClient()
+            # Create a simple LLMManager wrapper for the mock client
+            self.llm_manager = type('MockLLMManager', (), {
+                'client': self.llm_client,
+                'generate_questions': lambda self, *args, **kwargs: self.client.generate_questions(*args, **kwargs),
+                'evaluate_answer': lambda self, *args, **kwargs: self.client.evaluate_answer(*args, **kwargs)
+            })()
         else:
-            logger.info("Using OpenAI LLM client")
-            api_config = self.config.get_api_config("openai")
-            self.llm_client = LLMClient(
-                api_key=api_config.get("api_key", ""),
-                model=api_config.get("model", "gpt-4o-mini"),
-                max_tokens=api_config.get("max_tokens", 2000),
-                temperature=api_config.get("temperature", 0.7)
-            )
+            logger.info("Using OpenAI LLM client") 
+            from config.app_config import get_api_config
+            api_config = get_api_config()  # This returns APIConfig object
+            try:
+                self.llm_manager = LLMManager(provider="openai", api_config=api_config)  # type: ignore
+                self.llm_client = self.llm_manager.client  # type: ignore
+            except Exception as e:
+                logger.error(f"Failed to create OpenAI LLM manager: {e}")
+                logger.info("Falling back to mock LLM client")
+                self.llm_client = MockLLMClient()
+                self.llm_manager = type('MockLLMManager', (), {
+                    'client': self.llm_client,
+                    'generate_questions': lambda self, *args, **kwargs: self.client.generate_questions(*args, **kwargs),
+                    'evaluate_answer': lambda self, *args, **kwargs: self.client.evaluate_answer(*args, **kwargs)
+                })()
         
         self.quiz_manager = QuizManager(
             file_manager=self.file_manager,
-            llm_client=self.llm_client
+            llm_manager=self.llm_manager
         )
         
         self.user_interface = UserInterface(
@@ -101,27 +116,26 @@ class AILearningCompanion:
             logger.info("Starting AI Learning Companion")
             
             # Display welcome message
-            print("🤖 Welcome to AI-Powered Learning Companion!")
+            print("Welcome to AI-Powered Learning Companion!")
             print("=" * 45)
             
             # Show configuration info
             if isinstance(self.llm_client, MockLLMClient):
-                print("⚠️  Running in MOCK mode (no real API calls)")
+                print("WARNING: Running in MOCK mode (no real API calls)")
             else:
-                print("✅ Connected to OpenAI API")
-            
-            print(f"📁 Data directory: {self.config.app['data_directory']}")
+                print("Connected to OpenAI API")
+                print(f"Data directory: {self.config.app['data_directory']}")
             print()
             
             # Start the main interface
-            self.user_interface.display_main_menu()
+            self.user_interface.run()
             
         except KeyboardInterrupt:
-            print("\n\n👋 Goodbye! Thanks for using AI Learning Companion.")
+            print("\n\nGoodbye! Thanks for using AI Learning Companion.")
             logger.info("Application terminated by user")
             
         except Exception as e:
-            print(f"\n❌ An unexpected error occurred: {e}")
+            print(f"\nERROR: An unexpected error occurred: {e}")
             logger.error(f"Unexpected error in main application: {e}", exc_info=True)
             
         finally:
@@ -186,7 +200,7 @@ def main() -> None:
         
     except Exception as e:
         logger.error(f"Failed to start application: {e}", exc_info=True)
-        print(f"❌ Failed to start application: {e}")
+        print(f"ERROR: Failed to start application: {e}")
         sys.exit(1)
 
 

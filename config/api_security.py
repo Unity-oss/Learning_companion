@@ -39,7 +39,7 @@ class APIKeyValidator:
         
         # Type check - api_key is truthy here so we can safely check type
         if not isinstance(api_key, str):
-            return False, "API key must be a string"  # type: ignore[unreachable]
+            return False, "API key must be a string"
 
         # Check for obvious placeholder values
         placeholder_patterns = [
@@ -247,6 +247,7 @@ def validate_environment_setup() -> Tuple[bool, list[str], list[str]]:
     try:
         import openai
         import requests
+        # Imports are only used for validation check
     except ImportError as e:
         errors.append(f"Missing required package: {e}")
 

@@ -51,16 +51,6 @@ coverage.xml
 *.cover
 .hypothesis/
 
-# Logs
-logs/
-*.log
-
-# Data files (may contain user data)
-data/*.json
-data/*.txt
-data/*.csv
-*.db
-*.sqlite3
 
 # OS generated files
 .DS_Store
@@ -81,8 +71,3 @@ Thumbs.db
 .dmypy.json
 dmypy.json
 
-# Project specific
-results.txt
-questions.json
-statistics.json
-question_status.json

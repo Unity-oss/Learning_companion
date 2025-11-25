@@ -133,7 +133,9 @@ class TestQuestion(unittest.TestCase):
     def test_mcq_question_setup(self):
         """Test MCQ question with options and correct answer."""
         # MCQ is already set up in setUp() method
-        self.assertEqual(len(self.mcq_question.options), 4)
+        self.assertIsNotNone(self.mcq_question.options)
+        if self.mcq_question.options is not None:
+            self.assertEqual(len(self.mcq_question.options), 4)
         self.assertEqual(self.mcq_question.correct_answer, "B")
 
     def test_freeform_question_setup(self):

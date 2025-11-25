@@ -8,7 +8,7 @@ statistics, and other data structures used throughout the application.
 import uuid
 from datetime import datetime
 from enum import Enum
-from typing import Dict, List, Optional, Union, Any
+from typing import Dict, List, Optional, Any
 from dataclasses import dataclass, field
 from config.logging_config import get_logger
 
@@ -108,7 +108,9 @@ class Question:
         statistics: Performance statistics for this question
     """
 
+    # Auto-assigned fields
     question_id: str = field(default_factory=lambda: str(uuid.uuid4()))
+    tags: List[str] = field(default_factory=list)
     question_type: QuestionType = QuestionType.FREEFORM
     topic: str = ""
     question_text: str = ""
