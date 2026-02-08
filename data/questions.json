@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "saved_at": "2025-11-25T08:55:49.557291",
+    "saved_at": "2025-11-28T15:11:28.254404",
     "version": "1.0",
-    "total_questions": 9
+    "total_questions": 17
   },
   "questions": {
     "9efee57e-2b0f-4350-b39c-26fd81d535d4": {
@@ -24,14 +24,14 @@
       "is_enabled": true,
       "difficulty_level": 1,
       "created_at": "2025-11-20T10:16:14.741214",
-      "modified_at": "2025-11-20T10:20:04.514294",
+      "modified_at": "2025-11-26T16:26:37.938044",
       "statistics": {
         "times_shown_practice": 0,
-        "times_shown_test": 1,
-        "correct_answers": 1,
-        "incorrect_answers": 0,
-        "last_shown": "2025-11-20T10:20:04.514289",
-        "average_response_time": 6.1513495445251465
+        "times_shown_test": 4,
+        "correct_answers": 3,
+        "incorrect_answers": 1,
+        "last_shown": "2025-11-26T16:26:37.937916",
+        "average_response_time": 7.5854567885398865
       }
     },
     "c43aa5bc-c52d-4495-92c5-d577d45bdb94": {
@@ -53,14 +53,14 @@
       "is_enabled": true,
       "difficulty_level": 1,
       "created_at": "2025-11-20T10:16:14.741281",
-      "modified_at": "2025-11-20T10:16:14.741282",
+      "modified_at": "2025-11-28T10:00:01.475821",
       "statistics": {
-        "times_shown_practice": 0,
-        "times_shown_test": 0,
-        "correct_answers": 0,
+        "times_shown_practice": 1,
+        "times_shown_test": 2,
+        "correct_answers": 3,
         "incorrect_answers": 0,
-        "last_shown": null,
-        "average_response_time": 0.0
+        "last_shown": "2025-11-28T10:00:01.475816",
+        "average_response_time": 6.237501859664917
       }
     },
     "f4872c8d-9ea3-4bdb-8f96-897e018eddc9": {
@@ -82,14 +82,14 @@
       "is_enabled": true,
       "difficulty_level": 1,
       "created_at": "2025-11-20T10:16:14.741320",
-      "modified_at": "2025-11-20T10:20:12.513319",
+      "modified_at": "2025-11-26T16:26:11.099224",
       "statistics": {
         "times_shown_practice": 0,
-        "times_shown_test": 1,
-        "correct_answers": 1,
+        "times_shown_test": 3,
+        "correct_answers": 3,
         "incorrect_answers": 0,
-        "last_shown": "2025-11-20T10:20:12.513313",
-        "average_response_time": 4.2980358600616455
+        "last_shown": "2025-11-26T16:26:11.099219",
+        "average_response_time": 6.640154679616292
       }
     },
     "87d65293-20b4-4d1c-babe-d39d7247767a": {
@@ -139,14 +139,14 @@
       "is_enabled": true,
       "difficulty_level": 2,
       "created_at": "2025-11-25T08:51:39.187947",
-      "modified_at": "2025-11-25T08:51:39.187951",
+      "modified_at": "2025-11-28T15:08:46.112436",
       "statistics": {
-        "times_shown_practice": 0,
-        "times_shown_test": 0,
-        "correct_answers": 0,
+        "times_shown_practice": 1,
+        "times_shown_test": 2,
+        "correct_answers": 3,
         "incorrect_answers": 0,
-        "last_shown": null,
-        "average_response_time": 0.0
+        "last_shown": "2025-11-28T15:08:46.112430",
+        "average_response_time": 7.550161838531494
       }
     },
     "304f262e-fbff-407e-a3b8-865de2dcd9d0": {
@@ -168,14 +168,14 @@
       "is_enabled": true,
       "difficulty_level": 2,
       "created_at": "2025-11-25T08:51:39.188019",
-      "modified_at": "2025-11-25T08:51:39.188020",
+      "modified_at": "2025-11-28T15:07:28.201909",
       "statistics": {
-        "times_shown_practice": 0,
-        "times_shown_test": 0,
+        "times_shown_practice": 4,
+        "times_shown_test": 1,
         "correct_answers": 0,
-        "incorrect_answers": 0,
-        "last_shown": null,
-        "average_response_time": 0.0
+        "incorrect_answers": 5,
+        "last_shown": "2025-11-28T15:07:28.201906",
+        "average_response_time": 12.319374656677246
       }
     },
     "199ead87-dedf-4c6f-b66e-087e607a7818": {
@@ -197,14 +197,14 @@
       "is_enabled": true,
       "difficulty_level": 2,
       "created_at": "2025-11-25T08:51:39.188051",
-      "modified_at": "2025-11-25T08:51:39.188052",
+      "modified_at": "2025-11-26T16:27:06.964434",
       "statistics": {
-        "times_shown_practice": 0,
+        "times_shown_practice": 5,
         "times_shown_test": 0,
         "correct_answers": 0,
-        "incorrect_answers": 0,
-        "last_shown": null,
-        "average_response_time": 0.0
+        "incorrect_answers": 5,
+        "last_shown": "2025-11-26T16:27:06.964395",
+        "average_response_time": 14.558547210693359
       }
     },
     "115c4581-e644-4eb6-864a-e06254a726dc": {
@@ -225,14 +225,14 @@
       "is_enabled": true,
       "difficulty_level": 2,
       "created_at": "2025-11-25T08:51:39.188080",
-      "modified_at": "2025-11-25T08:51:39.188081",
+      "modified_at": "2025-11-28T09:59:10.634266",
       "statistics": {
-        "times_shown_practice": 0,
-        "times_shown_test": 0,
-        "correct_answers": 0,
-        "incorrect_answers": 0,
-        "last_shown": null,
-        "average_response_time": 0.0
+        "times_shown_practice": 1,
+        "times_shown_test": 1,
+        "correct_answers": 1,
+        "incorrect_answers": 1,
+        "last_shown": "2025-11-28T09:59:10.634261",
+        "average_response_time": 49.38833820819855
       }
     },
     "5866189b-79d8-417d-8a45-ed7ea7b9bba9": {
@@ -253,7 +253,239 @@
       "is_enabled": true,
       "difficulty_level": 2,
       "created_at": "2025-11-25T08:51:39.188102",
-      "modified_at": "2025-11-25T08:51:39.188102",
+      "modified_at": "2025-11-28T15:08:07.993261",
+      "statistics": {
+        "times_shown_practice": 2,
+        "times_shown_test": 1,
+        "correct_answers": 0,
+        "incorrect_answers": 3,
+        "last_shown": "2025-11-28T15:08:07.993254",
+        "average_response_time": 27.679461638132732
+      }
+    },
+    "d2182fbc-2f12-4fce-852b-ac85e4f29e63": {
+      "question_id": "d2182fbc-2f12-4fce-852b-ac85e4f29e63",
+      "question_type": "mcq",
+      "topic": "architecture design",
+      "question_text": "What is the primary purpose of architectural design?",
+      "options": [
+        "A) To create aesthetically pleasing structures",
+        "B) To ensure the safety and functionality of buildings",
+        "C) To follow personal artistic expression",
+        "D) To minimize construction costs"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "The primary purpose of architectural design is to ensure that buildings are safe, functional, and meet the needs of their users.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415349",
+      "modified_at": "2025-11-28T09:51:33.421559",
+      "statistics": {
+        "times_shown_practice": 2,
+        "times_shown_test": 1,
+        "correct_answers": 2,
+        "incorrect_answers": 1,
+        "last_shown": "2025-11-28T09:51:33.421553",
+        "average_response_time": 14.426748911539713
+      }
+    },
+    "7fe4702b-d65a-4a07-8e40-e25395b5724c": {
+      "question_id": "7fe4702b-d65a-4a07-8e40-e25395b5724c",
+      "question_type": "mcq",
+      "topic": "architecture design",
+      "question_text": "Which of the following is a common material used in architectural design?",
+      "options": [
+        "A) Plastic",
+        "B) Steel",
+        "C) Paper",
+        "D) Fabric"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Steel is a common material used in architectural design due to its strength and durability.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415572",
+      "modified_at": "2025-11-28T09:59:52.039213",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 2,
+        "correct_answers": 2,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-28T09:59:52.039209",
+        "average_response_time": 6.571487069129944
+      }
+    },
+    "f109d136-9449-4ff6-92fe-b713fd56c0a2": {
+      "question_id": "f109d136-9449-4ff6-92fe-b713fd56c0a2",
+      "question_type": "mcq",
+      "topic": "architecture design",
+      "question_text": "What is the term for the layout of spaces within a building?",
+      "options": [
+        "A) Aesthetics",
+        "B) Floor plan",
+        "C) Elevation",
+        "D) Facade"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "A floor plan is the term used to describe the layout of spaces within a building.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415717",
+      "modified_at": "2025-11-28T10:00:14.362803",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 1,
+        "correct_answers": 1,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-28T10:00:14.362798",
+        "average_response_time": 9.721446990966797
+      }
+    },
+    "9cee3b54-b917-4b44-af3d-a05e05bd0ffc": {
+      "question_id": "9cee3b54-b917-4b44-af3d-a05e05bd0ffc",
+      "question_type": "freeform",
+      "topic": "architecture design",
+      "question_text": "What are the key elements to consider in architectural design?",
+      "options": null,
+      "correct_answer": null,
+      "reference_answer": "Key elements in architectural design include functionality, aesthetics, safety, sustainability, and context. Functionality ensures that the building serves its intended purpose effectively. Aesthetics relates to the visual appeal and style of the structure. Safety involves compliance with building codes and regulations to protect occupants. Sustainability focuses on minimizing environmental impact and energy consumption. Context refers to the relationship of the building with its surroundings, including cultural and environmental aspects.",
+      "key_points": [
+        "Functionality",
+        "Aesthetics",
+        "Safety",
+        "Sustainability",
+        "Context"
+      ],
+      "explanation": "",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415861",
+      "modified_at": "2025-11-26T15:57:35.415863",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "e918e0db-18af-4c54-80ce-51ea9a04fd56": {
+      "question_id": "e918e0db-18af-4c54-80ce-51ea9a04fd56",
+      "question_type": "mcq",
+      "topic": "python",
+      "question_text": "What keyword is used to define a function in Python?",
+      "options": [
+        "A) func",
+        "B) define",
+        "C) def",
+        "D) function"
+      ],
+      "correct_answer": "C",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "In Python, the keyword 'def' is used to define a function, followed by the function name and parentheses.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-28T09:49:08.226408",
+      "modified_at": "2025-11-28T09:59:39.079493",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 1,
+        "correct_answers": 1,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-28T09:59:39.079484",
+        "average_response_time": 8.75952696800232
+      }
+    },
+    "1e3fe325-ad7f-4fdc-a87d-2664193e6756": {
+      "question_id": "1e3fe325-ad7f-4fdc-a87d-2664193e6756",
+      "question_type": "freeform",
+      "topic": "python",
+      "question_text": "Explain the difference between a list and a tuple in Python.",
+      "options": null,
+      "correct_answer": null,
+      "reference_answer": "A list in Python is a mutable sequence type, meaning it can be modified after creation, allowing items to be added, removed, or changed. In contrast, a tuple is an immutable sequence type, meaning once it is created, it cannot be altered in terms of its contents. Lists are defined using square brackets [], while tuples are defined using parentheses (). This distinction affects how each data structure can be used in programs, with lists being more flexible in terms of modification.",
+      "key_points": [
+        "Lists are mutable, tuples are immutable.",
+        "Lists use square brackets, tuples use parentheses.",
+        "Lists can be modified, tuples cannot."
+      ],
+      "explanation": "",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-28T09:49:08.226531",
+      "modified_at": "2025-11-28T09:49:08.226532",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "dcffd787-fda9-4361-ae60-9ad72616258a": {
+      "question_id": "dcffd787-fda9-4361-ae60-9ad72616258a",
+      "question_type": "mcq",
+      "topic": "python",
+      "question_text": "What is the output of the following code: print(type([]))?",
+      "options": [
+        "A) <class 'list'>",
+        "B) <class 'dict'>",
+        "C) <class 'set'>",
+        "D) <class 'tuple'>"
+      ],
+      "correct_answer": "A",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "The output is <class 'list'> because the empty brackets [] represent a list in Python.",
+      "source": "llm",
+      "is_enabled": false,
+      "difficulty_level": 2,
+      "created_at": "2025-11-28T15:03:16.818050",
+      "modified_at": "2025-11-28T15:10:40.408323",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 1,
+        "correct_answers": 1,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-28T15:09:34.608817",
+        "average_response_time": 6.23912501335144
+      }
+    },
+    "e33a6cdd-0aeb-4e21-af17-05cbe1103b24": {
+      "question_id": "e33a6cdd-0aeb-4e21-af17-05cbe1103b24",
+      "question_type": "mcq",
+      "topic": "python",
+      "question_text": "Which of the following data types is NOT built into Python?",
+      "options": [
+        "A) List",
+        "B) Dictionary",
+        "C) Array",
+        "D) Tuple"
+      ],
+      "correct_answer": "C",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Array is not a built-in data type in Python; lists are used instead for dynamic arrays.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 2,
+      "created_at": "2025-11-28T15:03:16.818175",
+      "modified_at": "2025-11-28T15:03:16.818176",
       "statistics": {
         "times_shown_practice": 0,
         "times_shown_test": 0,

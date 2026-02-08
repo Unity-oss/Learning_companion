@@ -63,9 +63,9 @@ Select question types:
 Choose (1-3): 3
 
 Generating 5 questions on "Python functions"...
-⏳ Please wait while AI generates your questions...
+Please wait while AI generates your questions...
 
-✅ Successfully generated 5 questions!
+Successfully generated 5 questions!
 
 --- Generated Questions Preview ---
 
@@ -101,8 +101,8 @@ Would you like to:
 
 Choose (1-4): 1
 
-✅ All 5 questions saved successfully!
-📊 You now have 5 questions in your database.
+All 5 questions saved successfully!
+ You now have 5 questions in your database.
 
 Press Enter to return to main menu...
 ```
@@ -169,7 +169,7 @@ Current question text:
 Enter new question text (or press Enter to keep current):
 How did the Treaty of Versailles contribute to conditions that led to World War II?
 
-✅ Question text updated!
+Question text updated!
 
 1. Edit question text
 2. Edit reference answer
@@ -179,7 +179,7 @@ How did the Treaty of Versailles contribute to conditions that led to World War 
 
 Choose (1-5): 3
 
-✅ Question marked as acceptable!
+Question marked as acceptable!
 
 Moving to next question...
 ```
@@ -200,11 +200,11 @@ How many questions for this practice session? (1-10): 5
 Starting adaptive practice session...
 Questions will be selected based on your performance.
 
-📊 Session Progress: 0/5 completed
+ Session Progress: 0/5 completed
 
 --- Question 1/5 ---
 Topic: Python functions
-Difficulty: ⭐⭐ (You've answered this incorrectly before)
+Difficulty: (You've answered this incorrectly before)
 
 What is the correct syntax for defining a function in Python?
 
@@ -215,31 +215,31 @@ D) create myFunc():
 
 Your answer (A-D): B
 
-✅ Correct! Well done!
+Correct! Well done!
 
-💡 Explanation: In Python, functions are defined using the 'def' keyword followed by the function name and parentheses.
+Explanation: In Python, functions are defined using the 'def' keyword followed by the function name and parentheses.
 
-📊 Session Progress: 1/5 completed (100% so far)
+Session Progress: 1/5 completed (100% so far)
 
 --- Question 2/5 ---
 Topic: World War II causes  
-Difficulty: ⭐⭐⭐ (Never attempted - new question)
+Difficulty:  (Never attempted - new question)
 
 How did the Treaty of Versailles contribute to conditions that led to World War II?
 
 Your answer: The Treaty of Versailles imposed harsh penalties on Germany including massive reparations and territory losses. This created economic hardship and national resentment that Hitler used to gain support and justify his aggressive policies.
 
-⏳ Evaluating your answer using AI...
+ Evaluating your answer using AI...
 
-✅ Excellent answer! 
+ Excellent answer! 
 
-🤖 AI Feedback: Your response correctly identifies the key elements - harsh penalties, economic impact, and political consequences. You demonstrate good understanding of the cause-and-effect relationship between the treaty and later events.
+ AI Feedback: Your response correctly identifies the key elements - harsh penalties, economic impact, and political consequences. You demonstrate good understanding of the cause-and-effect relationship between the treaty and later events.
 
-📊 Session Progress: 2/5 completed (100% so far)
+Session Progress: 2/5 completed (100% so far)
 
 --- Question 3/5 ---
 Topic: Python functions
-Difficulty: ⭐ (You usually get this right)
+Difficulty: (You usually get this right)
 
 Which keyword is used to return a value from a function?
 
@@ -250,60 +250,60 @@ D) give
 
 Your answer (A-D): B
 
-✅ Correct!
+Correct!
 
-📊 Session Progress: 3/5 completed (100% so far)
+Session Progress: 3/5 completed (100% so far)
 
 --- Question 4/5 ---
 Topic: World War II causes
-Difficulty: ⭐⭐⭐ (Previous attempts: 1/3 correct)
+Difficulty: (Previous attempts: 1/3 correct)
 
 Describe the immediate trigger that led to the declaration of war in September 1939.
 
 Your answer: Germany invaded Poland
 
-⏳ Evaluating your answer using AI...
+Evaluating your answer using AI...
 
-⚠️ Partially correct, but could be more complete.
+Partially correct, but could be more complete.
 
-🤖 AI Feedback: You correctly identified Germany's invasion of Poland as the trigger. However, a complete answer would mention the specific date (September 1, 1939) and that Britain and France declared war on September 3, 1939, fulfilling their guarantee of Poland's independence.
+AI Feedback: You correctly identified Germany's invasion of Poland as the trigger. However, a complete answer would mention the specific date (September 1, 1939) and that Britain and France declared war on September 3, 1939, fulfilling their guarantee of Poland's independence.
 
-📊 Session Progress: 4/5 completed (75% so far)
+Session Progress: 4/5 completed (75% so far)
 
 --- Question 5/5 ---
 Topic: Python functions  
-Difficulty: ⭐⭐⭐ (Recent mistakes on this topic)
+Difficulty: (Recent mistakes on this topic)
 
 Explain what *args and **kwargs are used for in Python function definitions.
 
 Your answer: *args lets you pass a variable number of arguments to a function, while **kwargs lets you pass keyword arguments with names.
 
-⏳ Evaluating your answer using AI...
+Evaluating your answer using AI...
 
-✅ Good answer!
+Good answer!
 
-🤖 AI Feedback: You correctly understand the basic concept. *args handles variable positional arguments and **kwargs handles variable keyword arguments. Your explanation covers the essential functionality.
+AI Feedback: You correctly understand the basic concept. *args handles variable positional arguments and **kwargs handles variable keyword arguments. Your explanation covers the essential functionality.
 
-📊 Session Progress: 5/5 completed (80% overall)
+Session Progress: 5/5 completed (80% overall)
 
 === Practice Session Complete! ===
 
-📊 Session Summary:
+Session Summary:
 - Questions answered: 5
 - Correct answers: 4
 - Session score: 80%
 - Topics practiced: Python functions (3), World War II causes (2)
 
-🎯 Performance Analysis:
+Performance Analysis:
 - Strong areas: Python syntax, basic concepts
 - Improvement areas: Historical details and completeness
 
-📈 Progress Updates:
+Progress Updates:
 - 2 questions improved in difficulty ranking
 - 1 question needs more practice
 - Overall success rate increased by 3%
 
-🎉 Great job! Keep practicing to master these topics.
+Great job! Keep practicing to master these topics.
 
 Press Enter to return to main menu...
 ```
@@ -321,9 +321,9 @@ You have 8 enabled questions available for testing.
 
 How many questions for this test? (1-10): 5
 
-📝 Starting formal test session...
+Starting formal test session...
 
-⚠️ Test Rules:
+Test Rules:
 - No immediate feedback during the test
 - No hints or explanations
 - Final score will be calculated at the end
@@ -331,7 +331,7 @@ How many questions for this test? (1-10): 5
 
 Ready to begin? (Y/n): Y
 
-🕐 Test started at: 2024-11-19 15:30:45
+Test started at: 2024-11-19 15:30:45
 
 --- Question 1/5 ---
 Topic: Python functions
@@ -378,47 +378,47 @@ Explain what *args and **kwargs are used for in Python function definitions.
 
 Your answer: *args allows functions to accept variable positional arguments, **kwargs allows variable keyword arguments with names.
 
-🕐 Test completed at: 2024-11-19 15:35:12
-⏱️ Test duration: 4 minutes 27 seconds
+Test completed at: 2024-11-19 15:35:12
+Test duration: 4 minutes 27 seconds
 
-⏳ Evaluating test responses...
+Evaluating test responses...
 
 === TEST RESULTS ===
 
-📊 Final Score: 90% (4.5/5 questions correct)
+Final Score: 90% (4.5/5 questions correct)
 
-📝 Question-by-Question Results:
+Question-by-Question Results:
 
-✅ Question 1 (MCQ): Correct
+Question 1 (MCQ): Correct
    Topic: Python functions
    
-✅ Question 2 (Freeform): Excellent  
+Question 2 (Freeform): Excellent  
    Topic: World War II causes
    AI Score: 95% - Comprehensive and accurate answer
    
-✅ Question 3 (MCQ): Correct
+Question 3 (MCQ): Correct
    Topic: Python functions
    
-✅ Question 4 (Freeform): Excellent
+Question 4 (Freeform): Excellent
    Topic: World War II causes  
    AI Score: 100% - Complete answer with specific dates
    
-⚠️ Question 5 (Freeform): Good
+Question 5 (Freeform): Good
    Topic: Python functions
    AI Score: 75% - Correct but could be more detailed
 
-📈 Performance by Topic:
+Performance by Topic:
 - Python functions: 88% (2.75/3 correct)
 - World War II causes: 98% (1.95/2 correct)
 
-🎯 Comparison to Previous Tests:
+Comparison to Previous Tests:
 - Previous best: 75% (Test on 2024-11-18)
 - Improvement: +15 percentage points
 - Current streak: 2 improving tests
 
-💾 Test results saved to: data/test_results.txt
+Test results saved to: data/test_results.txt
 
-🎉 Excellent performance! You're showing strong improvement.
+Excellent performance! You're showing strong improvement.
 
 Press Enter to return to main menu...
 ```
@@ -432,28 +432,28 @@ Choose an option (1-6): 4
 
 === Learning Statistics ===
 
-📊 Overview
+Overview
 =============
 Total Questions: 15
 Enabled Questions: 12
 Disabled Questions: 3
 Database created: 2024-11-15
 
-📈 Performance Summary
+Performance Summary
 ======================
 Total Practice Attempts: 127
 Total Correct Answers: 98
 Overall Success Rate: 77.2%
 Current Learning Streak: 8 correct answers
 
-🎯 Test Performance
+Test Performance
 ===================
 Tests Taken: 5
 Best Test Score: 95% (2024-11-19)
 Average Test Score: 78.4%
-Recent Test Trend: ↗️ Improving
+Recent Test Trend: Improving
 
-📚 Questions by Topic
+Questions by Topic
 =====================
 Python functions: 8 questions (53%)
 ├─ Success rate: 82.5%
@@ -470,59 +470,59 @@ Calculus derivatives: 3 questions (20%)
 ├─ Attempts: 14  
 └─ Last practiced: 2024-11-18
 
-📊 Question Performance Distribution
+Question Performance Distribution
 ====================================
-🟢 Excellent (90%+ success): 5 questions
+Excellent (90%+ success): 5 questions
    - Function syntax basics
    - Return statement usage  
    - Variable arguments (*args)
    - WWII timeline events
    - Basic derivative rules
 
-🟡 Good (70-89% success): 4 questions  
+Good (70-89% success): 4 questions  
    - Function documentation
    - Keyword arguments (**kwargs)
    - Treaty of Versailles impact
    - Chain rule applications
 
-🔴 Needs Work (<70% success): 3 questions
+Needs Work (<70% success): 3 questions
    - Advanced function decorators
    - Appeasement policies analysis  
    - Implicit differentiation
 
-⭐ Recent Activity
+Recent Activity
 ==================
-📅 Today (2024-11-19):
+Today (2024-11-19):
 - Practice sessions: 2
 - Questions practiced: 10
 - Test sessions: 1  
 - New questions added: 5
 
-📅 This Week:
+This Week:
 - Practice sessions: 8
 - Total practice time: ~45 minutes
 - Questions practiced: 42
 - Success rate: 81.0%
 - Topics covered: 3
 
-🎯 Personalized Recommendations
+Personalized Recommendations
 ===============================
-1. 🔴 Focus on "Advanced function decorators" - only 45% success rate
-2. 📚 Practice more "Appeasement policies analysis" - attempted only 3 times
-3. ⭐ Great progress on "Python functions" - keep it up!
-4. 📈 Your test scores are improving - consider taking longer tests
-5. 🕒 Try practicing in the morning - your success rate is 12% higher then
+1. Focus on "Advanced function decorators" - only 45% success rate
+2. Practice more "Appeasement policies analysis" - attempted only 3 times
+3. Great progress on "Python functions" - keep it up!
+4. Your test scores are improving - consider taking longer tests
+5. Try practicing in the morning - your success rate is 12% higher then
 
-🏆 Achievements Unlocked
+ Achievements Unlocked
 ========================
-✅ First Steps: Generated your first question
-✅ Dedicated Learner: 7-day practice streak
-✅ Improving Student: Test score increased by 15%
-✅ Topic Explorer: Practiced 3+ different topics
-🔒 Question Master: Generate 50+ questions (Progress: 15/50)
-🔒 Perfect Score: Score 100% on a 10-question test
+First Steps: Generated your first question
+Dedicated Learner: 7-day practice streak
+Improving Student: Test score increased by 15%
+Topic Explorer: Practiced 3+ different topics
+Question Master: Generate 50+ questions (Progress: 15/50)
+Perfect Score: Score 100% on a 10-question test
 
-📊 Detailed Question Statistics
+Detailed Question Statistics
 ===============================
 Would you like to see detailed statistics for specific questions?
 1. List all questions with individual stats
@@ -535,28 +535,28 @@ Choose (1-5): 2
 
 === Questions That Need Practice ===
 
-🔴 Question ID: q003
+ Question ID: q003
 Topic: Python functions
 Question: "Explain how decorators work in Python..."
 Success Rate: 45% (5/11 attempts)
 Last Attempted: 2024-11-18
 Weight: 2.5 (high priority for practice)
 
-🔴 Question ID: q007  
+Question ID: q007  
 Topic: World War II causes
 Question: "Analyze the effectiveness of appeasement policies..."
 Success Rate: 33% (1/3 attempts)
 Last Attempted: 2024-11-17
 Weight: 3.0 (highest priority)
 
-🔴 Question ID: q012
+Question ID: q012
 Topic: Calculus derivatives
 Question: "Use implicit differentiation to find dy/dx..."
 Success Rate: 57% (4/7 attempts)  
 Last Attempted: 2024-11-18
 Weight: 1.8 (moderate priority)
 
-💡 Recommendations:
+ Recommendations:
 - Focus on question q007 first (highest weight)
 - Consider reviewing reference materials for decorators
 - Practice implicit differentiation with simpler examples first
@@ -573,7 +573,7 @@ Choose an option (1-6): 5
 
 === Manage Questions ===
 
-📊 Quick Stats: 15 total, 12 enabled, 3 disabled
+Quick Stats: 15 total, 12 enabled, 3 disabled
 
 1. List all questions
 2. Enable/disable questions  
@@ -587,31 +587,31 @@ Choose (1-7): 1
 
 === All Questions ===
 
-🟢 q001 | MCQ | Python functions | 85% success (17/20)
+q001 | MCQ | Python functions | 85% success (17/20)
    "What is the correct syntax for defining a function in Python?"
    Created: 2024-11-15 | Last attempted: 2024-11-19
 
-🟢 q002 | Freeform | Python functions | 78% success (14/18)
+q002 | Freeform | Python functions | 78% success (14/18)
    "Explain what *args and **kwargs are used for..."
    Created: 2024-11-15 | Last attempted: 2024-11-19
 
-🔴 q003 | Freeform | Python functions | 45% success (5/11)
+q003 | Freeform | Python functions | 45% success (5/11)
    "Explain how decorators work in Python..."
    Created: 2024-11-15 | Last attempted: 2024-11-18
 
-🟢 q004 | MCQ | Python functions | 92% success (11/12)
+q004 | MCQ | Python functions | 92% success (11/12)
    "Which keyword is used to return a value from a function?"
    Created: 2024-11-15 | Last attempted: 2024-11-19
 
-🔴 q005 | MCQ | World War II causes | 67% success (8/12)
+q005 | MCQ | World War II causes | 67% success (8/12)
    "Which event is considered the immediate cause of WWII?"
    Created: 2024-11-16 | Last attempted: 2024-11-18
 
-⚪ q006 | Freeform | World War II causes | DISABLED
+q006 | Freeform | World War II causes | DISABLED
    "Describe the political climate in 1930s Europe..."
    Created: 2024-11-16 | Never attempted
 
-🔴 q007 | Freeform | World War II causes | 33% success (1/3)
+q007 | Freeform | World War II causes | 33% success (1/3)
    "Analyze the effectiveness of appeasement policies..."
    Created: 2024-11-16 | Last attempted: 2024-11-17
 
@@ -628,7 +628,7 @@ Choose question ID to view details, or option (1-7): q003
 ID: q003
 Topic: Python functions  
 Type: Freeform
-Status: ✅ Enabled
+Status: Enabled
 Created: 2024-11-15 14:22:33
 Last Modified: 2024-11-15 14:22:33
 
@@ -651,18 +651,18 @@ def say_hello():
 
 When called, say_hello() prints: Before function, Hello!, After function"
 
-📊 Performance Statistics:
+Performance Statistics:
 - Total Attempts: 11
 - Correct Answers: 5  
 - Success Rate: 45.5%
 - Current Weight: 2.5 (high practice priority)
 - Average Response Time: 2.3 minutes
 
-📈 Attempt History:
-2024-11-18 15:30: ❌ Incorrect - "Decorators add functionality" (too brief)
-2024-11-18 10:15: ✅ Correct - Provided good example
-2024-11-17 16:45: ❌ Incorrect - Confused with class decorators
-2024-11-17 09:20: ✅ Correct - Excellent explanation
+ Attempt History:
+2024-11-18 15:30: Incorrect - "Decorators add functionality" (too brief)
+2024-11-18 10:15: Correct - Provided good example
+2024-11-17 16:45: Incorrect - Confused with class decorators
+2024-11-17 09:20: Correct - Excellent explanation
 [... more history ...]
 
 Actions:
@@ -676,7 +676,7 @@ Actions:
 
 Choose (1-7): 3
 
-❓ Currently enabled. Disable this question? (y/N): n
+ Currently enabled. Disable this question? (y/N): n
 
 Question remains enabled.
 
@@ -691,36 +691,36 @@ Press Enter to return to question details...
 # Check configuration status
 $ python scripts/config_cli.py info
 
-ℹ️  AI-Powered Learning Companion - Configuration Info
+  AI-Powered Learning Companion - Configuration Info
 ====================================================
 
-📁 Project Root: /home/user/ubusin-SAE.3.5
-📄 Data Directory: data
-🔧 Debug Mode: false
-📊 Log Level: INFO
+Project Root: /home/user/ubusin-SAE.3.5
+Data Directory: data
+Debug Mode: false
+Log Level: INFO
 
-🤖 OpenAI Configuration:
+  OpenAI Configuration:
   Model: gpt-4o-mini
   Max Tokens: 2000
   Temperature: 0.7
   API Key: sk-****...abc123
 
-🔒 Security Configuration:
+ Security Configuration:
   API Key Validation: true
   Rate Limiting: 60 calls/minute
   Session Timeout: 60 minutes
 
-💾 Database Configuration:
+Database Configuration:
   Questions File: data/questions.json
   Results File: data/test_results.txt
   Auto Backup: true
   Backup Retention: 30 days
 
-📄 Configuration Files:
-  .env: ✅ Exists - Environment variables
-  .env.example: ✅ Exists - Environment template
-  config.yaml: ❌ Missing - YAML configuration (optional)
-  .gitignore: ✅ Exists - Git ignore rules
+  Configuration Files:
+  .env:  Exists - Environment variables
+  .env.example: Exists - Environment template
+  config.yaml: Missing - YAML configuration (optional)
+  .gitignore: Exists - Git ignore rules
 ```
 
 ### Security Validation
@@ -729,8 +729,8 @@ $ python scripts/config_cli.py info
 # Quick security check
 $ python scripts/config_cli.py security --quick
 
-🔒 Running Security Validation...
-✅ No critical security issues found
+ Running Security Validation...
+No critical security issues found
 
 # Full security report
 $ python scripts/config_cli.py security
@@ -747,10 +747,10 @@ Detailed Issues:
 ----------------
 
 CONFIGURATION:
-  ℹ️ [INFO] .env file not found but .env.example exists
+   [INFO] .env file not found but .env.example exists
       Fix: Copy .env.example to .env and configure with your actual values
 
-  🔸 [MEDIUM] Private key files not excluded in .gitignore  
+   [MEDIUM] Private key files not excluded in .gitignore  
       Fix: Add *.key to .gitignore
 
 Security Recommendations:
@@ -774,12 +774,12 @@ General Security Best Practices:
 ```bash
 $ python scripts/setup_config.py
 
-🤖 AI-Powered Learning Companion - Configuration Setup
+ AI-Powered Learning Companion - Configuration Setup
 =====================================================
 
-📝 Created .env file from template
+ Created .env file from template
 
-🔑 OpenAI API Key Configuration
+ OpenAI API Key Configuration
 ------------------------------
 
 To use the AI features, you need an OpenAI API key.
@@ -789,25 +789,25 @@ Press Enter to skip API key setup (you can add it later to .env file)
 
 Enter your OpenAI API key: sk-proj-abc123...
 
-✅ API key format is valid
+ API key format is valid
 
-⚙️ Basic Configuration
+ Basic Configuration
 --------------------
 
 Enable debug mode? (y/N): n
 Data directory (default: data): 
 Enable automatic backups? (Y/n): y
 
-✅ Updated 1 configuration settings
+ Updated 1 configuration settings
 
-📁 Created directories: backups
+ Created directories: backups
 
-🔒 Running Security Validation
+ Running Security Validation
 -----------------------------
-✅ No critical security issues found
-📊 Full security report saved to: security_report.txt
+ No critical security issues found
+ Full security report saved to: security_report.txt
 
-✅ Configuration setup completed successfully!
+ Configuration setup completed successfully!
 
 Next steps:
 1. Review your .env file and adjust settings as needed
@@ -843,9 +843,9 @@ curriculum = [
 for topic, count, types in curriculum:
     print(f"Generating {count} questions on {topic}...")
     questions = qm.generate_questions(topic, count, types)
-    print(f"✅ Generated {len(questions)} questions")
+    print(f" Generated {len(questions)} questions")
 
-print(f"\n🎉 Curriculum complete! Total questions: {len(qm.get_questions())}")
+print(f"\n Curriculum complete! Total questions: {len(qm.get_questions())}")
 ```
 
 ### Automated Practice Sessions
@@ -864,8 +864,8 @@ async def daily_practice_session():
     correct_answers = 0
     total_questions = len(practice_questions)
     
-    print(f"🎯 Daily Practice Session - {datetime.now().strftime('%Y-%m-%d')}")
-    print(f"📚 {total_questions} questions selected based on your performance\n")
+    print(f" Daily Practice Session - {datetime.now().strftime('%Y-%m-%d')}")
+    print(f" {total_questions} questions selected based on your performance\n")
     
     for i, question in enumerate(practice_questions, 1):
         print(f"--- Question {i}/{total_questions} ---")
@@ -882,13 +882,13 @@ async def daily_practice_session():
         else:
             user_answer = input("Your answer: ").strip()
             is_correct, feedback = await qm.evaluate_freeform_answer(question, user_answer)
-            print(f"\n🤖 AI Feedback: {feedback}")
+            print(f"\n AI Feedback: {feedback}")
         
         if is_correct:
-            print("✅ Correct!")
+            print(" Correct!")
             correct_answers += 1
         else:
-            print("❌ Incorrect.")
+            print(" Incorrect.")
             
         # Update statistics
         qm.update_question_stats(question.id, is_correct)
@@ -896,15 +896,15 @@ async def daily_practice_session():
     
     # Session summary
     score = (correct_answers / total_questions) * 100
-    print(f"\n📊 Session Complete!")
+    print(f"\n Session Complete!")
     print(f"Score: {score:.1f}% ({correct_answers}/{total_questions})")
     
     if score >= 80:
-        print("🎉 Excellent work! You're mastering these topics.")
+        print(" Excellent work! You're mastering these topics.")
     elif score >= 60:
-        print("👍 Good progress! Keep practicing to improve.")
+        print(" Good progress! Keep practicing to improve.")
     else:
-        print("💪 Keep working! Focus on the topics you missed.")
+        print(" Keep working! Focus on the topics you missed.")
 
 # Run daily practice
 if __name__ == "__main__":
@@ -951,9 +951,9 @@ def import_questions_from_csv(filename):
             elif question.is_freeform() and question.validate_freeform():
                 questions.append(question)
             else:
-                print(f"⚠️ Invalid question skipped: {question.question_text[:50]}...")
+                print(f" Invalid question skipped: {question.question_text[:50]}...")
     
-    print(f"📥 Imported {len(questions)} valid questions from {filename}")
+    print(f" Imported {len(questions)} valid questions from {filename}")
     return questions
 
 # Example CSV format:

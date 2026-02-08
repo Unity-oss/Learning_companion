@@ -1,0 +1,13 @@
+2025-11-27 09:14:41 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-27 09:14:41 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-27 09:14:41 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-27 09:14:41 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-27 09:14:41 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-27 09:14:41 - file_manager - INFO - file_manager.py:139 - Successfully loaded 13 questions from data\questions.json
+2025-11-27 09:14:41 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 13 questions
+2025-11-27 09:14:41 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-27 09:14:41 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-27 09:14:41 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 13 questions
+2025-11-27 09:14:41 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-27 09:14:41 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-27 09:14:41 - __main__ - INFO - main.py:116 - Starting AI Learning Companion

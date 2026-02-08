@@ -596,7 +596,7 @@ class UserInterface:
         all_questions = self.quiz_manager.get_all_questions()
 
         if not all_questions:
-            print("ℹ️  No questions found.")
+            print("  No questions found.")
             return
 
         print("\nPerformance by Question Type:")
@@ -633,7 +633,7 @@ class UserInterface:
         questions = self.quiz_manager.get_all_questions()
 
         if not questions:
-            print("ℹ️  No questions found.")
+            print(" No questions found.")
             return
 
         print(f"\nAll Questions ({len(questions)} total):")
@@ -705,7 +705,7 @@ class UserInterface:
             )
 
             if not is_valid:
-                print(f"❌ {error_msg}")
+                print(f" {error_msg}")
                 return
 
             # Confirm test start
@@ -724,7 +724,7 @@ class UserInterface:
             questions = self.quiz_manager.get_test_questions(count)
 
             print(f"\nStarting test with {len(questions)} questions")
-            print("⏰ Your time will be tracked for each question")
+            print(" Your time will be tracked for each question")
             input("Press Enter to begin...")
 
             # Run test session
@@ -792,52 +792,51 @@ class UserInterface:
                 is_correct = self.quiz_manager.evaluate_mcq_answer(question, answer)
 
                 if is_correct:
-                    print("✅ Correct!")
+                    print(" Correct!")
                     correct_count += 1
                 else:
                     print(
-                        f"❌ Incorrect. The correct answer was: {question.correct_answer}"
+                        f" Incorrect. The correct answer was: {question.correct_answer}"
                     )
 
                 if question.explanation:
-                    print(f"💡 Explanation: {question.explanation}")
+                    print(f" Explanation: {question.explanation}")
 
             else:
                 # Handle Freeform
                 answer = input("\nYour answer: ").strip()
 
                 if not answer:
-                    print("❌ Empty answer provided.")
+                    print(" Empty answer provided.")
                     response_time = time.time() - start_time
                     is_correct = False
                 else:
-                    print("🤖 Evaluating your answer...")
+                    print(" Evaluating your answer...")
 
-                    success, evaluation, error = (
-                        self.quiz_manager.evaluate_freeform_answer(question, answer)
-                    )
+                    evaluation = self.quiz_manager.evaluate_freeform_answer(question, answer)
                     response_time = time.time() - start_time
 
-                    if success and evaluation and isinstance(evaluation, dict):
+                    if evaluation and isinstance(evaluation, dict) and not evaluation.get("error"):
                         is_correct = evaluation.get("is_correct", False)
                         score_percentage = evaluation.get("score_percentage", 0)
                         feedback = evaluation.get("feedback", "")
 
                         if is_correct or score_percentage >= 70:  # Partial credit threshold
-                            print(f"✅ Correct! (Score: {score_percentage}%)")
+                            print(f" Correct! (Score: {score_percentage}%)")
                             correct_count += 1
                             is_correct = True
                         else:
-                            print(f"❌ Incorrect (Score: {score_percentage}%)")
+                            print(f" Incorrect (Score: {score_percentage}%)")
                             is_correct = False
 
                         if feedback:
-                            print(f"💬 Feedback: {feedback}")
+                            print(f" Feedback: {feedback}")
 
-                        print(f"📚 Reference answer: {question.reference_answer}")
+                        print(f" Reference answer: {question.reference_answer}")
                     else:
-                        print(f"❌ Failed to evaluate answer: {error}")
-                        print(f"📚 Reference answer: {question.reference_answer}")
+                        error_msg = evaluation.get("error", "Evaluation failed") if evaluation else "Evaluation failed"
+                        print(f" Failed to evaluate answer: {error_msg}")
+                        print(f" Reference answer: {question.reference_answer}")
                         is_correct = False
 
             # Record the answer
@@ -858,7 +857,7 @@ class UserInterface:
         self.formatter.print_header("Question Management")
 
         while True:
-            print("\n📋 Question Management Options:")
+            print("\n Question Management Options:")
             print("1. List all questions")
             print("2. Search questions")
             print("3. Enable/Disable question")
@@ -884,12 +883,12 @@ class UserInterface:
                 else:
                     print("ERROR: Invalid choice. Please try again.")
             except Exception as e:
-                print(f"❌ Error: {e}")
+                print(f" Error: {e}")
                 logger.error(f"Error in question management: {e}")
 
     def _list_all_questions(self) -> None:
         """List all questions with filtering options."""
-        print("\n📋 Filter options:")
+        print("\n Filter options:")
         print("1. All questions")
         print("2. Enabled only")
         print("3. Disabled only")
@@ -911,14 +910,14 @@ class UserInterface:
             if topic:
                 questions = self.quiz_manager.search_questions(topic, ["topic"])
         else:
-            print("❌ Invalid filter choice.")
+            print(" Invalid filter choice.")
             return
 
         if not questions:
-            print("ℹ️  No questions found matching the criteria.")
+            print("  No questions found matching the criteria.")
             return
 
-        print(f"\n📋 Found {len(questions)} questions:")
+        print(f"\n Found {len(questions)} questions:")
 
         for i, question in enumerate(questions, 1):
             self.formatter.print_question_summary(question, i)
@@ -928,16 +927,16 @@ class UserInterface:
         query = input("Enter search query: ").strip()
 
         if not query:
-            print("❌ Search query cannot be empty.")
+            print(" Search query cannot be empty.")
             return
 
         questions = self.quiz_manager.search_questions(query)
 
         if not questions:
-            print(f"ℹ️  No questions found matching '{query}'.")
+            print(f"  No questions found matching '{query}'.")
             return
 
-        print(f"\n🔍 Found {len(questions)} questions matching '{query}':")
+        print(f"\n Found {len(questions)} questions matching '{query}':")
 
         for i, question in enumerate(questions, 1):
             self.formatter.print_question_summary(question, i)
@@ -947,7 +946,7 @@ class UserInterface:
         question_id = input("Enter question ID (first 8 characters): ").strip()
 
         if not question_id:
-            print("❌ Question ID cannot be empty.")
+            print(" Question ID cannot be empty.")
             return
 
         # Find question by partial ID
@@ -958,7 +957,7 @@ class UserInterface:
             return
 
         # Show question details
-        print("\n📋 Question details:")
+        print("\n Question details:")
         self.formatter.print_question_summary(question)
 
         current_status = "enabled" if question.is_enabled else "disabled"
@@ -974,9 +973,9 @@ class UserInterface:
 
         if confirm == "y":
             if self.quiz_manager.toggle_question_status(question.question_id):
-                print(f"✅ Question {new_status} successfully!")
+                print(f" Question {new_status} successfully!")
             else:
-                print(f"❌ Failed to {new_status.replace('d', '')} question.")
+                print(f" Failed to {new_status.replace('d', '')} question.")
         else:
             print("Operation cancelled.")
 
@@ -985,21 +984,21 @@ class UserInterface:
         question_id = input("Enter question ID (first 8 characters): ").strip()
 
         if not question_id:
-            print("❌ Question ID cannot be empty.")
+            print(" Question ID cannot be empty.")
             return
 
         # Find question by partial ID
         question = self._find_question_by_partial_id(question_id)
 
         if not question:
-            print(f"❌ No question found with ID starting with '{question_id}'.")
+            print(f" No question found with ID starting with '{question_id}'.")
             return
 
         # Show question details
-        print("\n📋 Question to be deleted:")
+        print("\n Question to be deleted:")
         self.formatter.print_question_summary(question)
 
-        print("\n⚠️  WARNING: This action cannot be undone!")
+        print("\n  WARNING: This action cannot be undone!")
         confirm1 = input("Type 'DELETE' to confirm deletion: ").strip()
 
         if confirm1 != "DELETE":
@@ -1010,9 +1009,9 @@ class UserInterface:
 
         if confirm2 == "y":
             if self.quiz_manager.delete_question(question.question_id):
-                print("✅ Question deleted successfully!")
+                print(" Question deleted successfully!")
             else:
-                print("❌ Failed to delete question.")
+                print(" Failed to delete question.")
         else:
             print("Deletion cancelled.")
 
@@ -1021,7 +1020,7 @@ class UserInterface:
         question_id = input("Enter question ID (first 8 characters): ").strip()
 
         if not question_id:
-            print("❌ Question ID cannot be empty.")
+            print(" Question ID cannot be empty.")
             return
 
         question = self._find_question_by_partial_id(question_id)
@@ -1031,7 +1030,7 @@ class UserInterface:
             return
 
         # Display comprehensive question details
-        print("\n📋 Question Details:")
+        print("\n Question Details:")
         print("=" * 60)
         print(f"ID: {question.question_id}")
         print(f"Type: {question.question_type.value.upper()}")
@@ -1061,7 +1060,7 @@ class UserInterface:
 
         # Statistics
         stats = question.statistics
-        print(f"\n📊 Statistics:")
+        print(f"\n Statistics:")
         print(f"  Practice attempts: {stats.times_shown_practice}")
         print(f"  Test attempts: {stats.times_shown_test}")
         print(f"  Total attempts: {stats.total_attempts}")
@@ -1096,7 +1095,7 @@ class UserInterface:
         try:
             info = self.quiz_manager.get_system_info()
 
-            print("🖥️  Application Status:")
+            print("  Application Status:")
             print(f"  Questions loaded: {info['questions_loaded']}")
             print(
                 f"  Auto-save: {'Enabled' if info['auto_save_enabled'] else 'Disabled'}"
@@ -1121,7 +1120,7 @@ class UserInterface:
                     print(f"  {file_type.title()}: Not found")
 
             # Environment check
-            print(f"\n🔧 Environment:")
+            print(f"\n Environment:")
             api_key_set = bool(os.getenv("OPENAI_API_KEY"))
             print(f"  OpenAI API Key: {'Set' if api_key_set else 'Not set'}")
 
@@ -1139,7 +1138,7 @@ class UserInterface:
         self.formatter.print_header("Export Data")
 
         try:
-            print("📤 Export Options:")
+            print(" Export Options:")
             print("1. Export all questions (JSON)")
             print("2. Export all questions (CSV)")
             print("3. Export enabled questions only (JSON)")

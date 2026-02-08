@@ -214,8 +214,8 @@ python scripts/config_cli.py info
 
 Expected output:
 ```
-✅ Configuration loaded successfully
-✅ OpenAI API key format is valid
+Configuration loaded successfully
+OpenAI API key format is valid
 ```
 
 ### 2. Security Check
@@ -230,7 +230,7 @@ python scripts/config_cli.py security
 
 Expected output:
 ```
-✅ No critical security issues found
+No critical security issues found
 ```
 
 ### 3. Test Installation
@@ -246,10 +246,10 @@ try:
     fm = FileManager()
     llm = LLMClient()
     qm = QuizManager(fm, llm)
-    print('✅ Installation successful!')
-    print('✅ All modules loaded correctly')
+    print('Installation successful!')
+    print('All modules loaded correctly')
 except Exception as e:
-    print(f'❌ Installation issue: {e}')
+    print(f'Installation issue: {e}')
 "
 ```
 
@@ -587,4 +587,3 @@ For additional help:
 - Search [GitHub Issues](https://github.com/TuringCollegeSubmissions/ubusin-SAE.3.5/issues) for solutions
 - Run `python scripts/config_cli.py validate` for configuration help
 
-**Happy Learning! 🚀**

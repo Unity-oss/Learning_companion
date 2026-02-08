@@ -1,0 +1,161 @@
+2025-11-26 15:54:12 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-26 15:54:12 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-26 15:54:12 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-26 15:54:13 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-26 15:54:13 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-26 15:54:13 - file_manager - INFO - file_manager.py:139 - Successfully loaded 9 questions from data\questions.json
+2025-11-26 15:54:13 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 9 questions
+2025-11-26 15:54:13 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-26 15:54:13 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-26 15:54:13 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 9 questions
+2025-11-26 15:54:13 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-26 15:54:13 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-26 15:54:13 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-26 15:54:41 - user_interface - INFO - user_interface.py:203 - User selected: Generate Questions
+2025-11-26 15:55:40 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-26 15:55:45 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-26 15:55:45 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-26 15:55:45 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-26 15:55:46 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-26 15:55:46 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-26 15:55:46 - file_manager - INFO - file_manager.py:139 - Successfully loaded 9 questions from data\questions.json
+2025-11-26 15:55:46 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 9 questions
+2025-11-26 15:55:46 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-26 15:55:46 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-26 15:55:46 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 9 questions
+2025-11-26 15:55:46 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-26 15:55:46 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-26 15:55:46 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-26 15:55:49 - user_interface - INFO - user_interface.py:203 - User selected: Generate Questions
+2025-11-26 15:57:21 - quiz_manager - INFO - quiz_manager.py:256 - Generating 5 questions for topic: architecture design, difficulty: 1
+2025-11-26 15:57:21 - llm_client - INFO - llm_client.py:284 - Generating 5 questions for topic: architecture design, difficulty: 1
+2025-11-26 15:57:35 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-26 15:57:35 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 925, Response time: 14.02s
+2025-11-26 15:57:35 - llm_client - INFO - llm_client.py:368 - Questions generated successfully
+2025-11-26 15:57:35 - quiz_manager - INFO - quiz_manager.py:287 - Successfully generated 5 questions
+2025-11-26 16:03:18 - file_manager - INFO - file_manager.py:84 - Successfully saved 10 questions to data\questions.json
+2025-11-26 16:03:18 - quiz_manager - INFO - quiz_manager.py:95 - Added question: d2182fbc-2f12-4fce-852b-ac85e4f29e63
+2025-11-26 16:03:18 - file_manager - INFO - file_manager.py:84 - Successfully saved 11 questions to data\questions.json
+2025-11-26 16:03:18 - quiz_manager - INFO - quiz_manager.py:95 - Added question: 7fe4702b-d65a-4a07-8e40-e25395b5724c
+2025-11-26 16:03:18 - file_manager - INFO - file_manager.py:84 - Successfully saved 12 questions to data\questions.json
+2025-11-26 16:03:18 - quiz_manager - INFO - quiz_manager.py:95 - Added question: f109d136-9449-4ff6-92fe-b713fd56c0a2
+2025-11-26 16:03:18 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:03:18 - quiz_manager - INFO - quiz_manager.py:95 - Added question: 9cee3b54-b917-4b44-af3d-a05e05bd0ffc
+2025-11-26 16:03:47 - user_interface - INFO - user_interface.py:203 - User selected: Statistics Viewing
+2025-11-26 16:08:24 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:08:39 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:09:24 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-26 16:09:29 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-26 16:09:29 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 354, Response time: 5.37s
+2025-11-26 16:09:29 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-26 16:09:29 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-26 16:09:29 - user_interface - ERROR - user_interface.py:680 - Error in practice mode: too many values to unpack (expected 3)
+2025-11-26 16:10:37 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-26 16:10:49 - quiz_manager - INFO - quiz_manager.py:412 - Selected 2 questions for test mode
+2025-11-26 16:11:00 - models - INFO - models.py:202 - Updated stats for question f4872c8d-9ea3-4bdb-8f96-897e018eddc9: 100.0% success rate
+2025-11-26 16:11:00 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:11:00 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for f4872c8d-9ea3-4bdb-8f96-897e018eddc9: correct
+2025-11-26 16:11:16 - models - INFO - models.py:202 - Updated stats for question 9efee57e-2b0f-4350-b39c-26fd81d535d4: 100.0% success rate
+2025-11-26 16:11:16 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:11:16 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 9efee57e-2b0f-4350-b39c-26fd81d535d4: correct
+2025-11-26 16:11:16 - file_manager - INFO - file_manager.py:184 - Saved test result: 2/2 (100.0%)
+2025-11-26 16:11:27 - user_interface - INFO - user_interface.py:203 - User selected: Manage Questions
+2025-11-26 16:11:50 - user_interface - INFO - user_interface.py:203 - User selected: System Information
+2025-11-26 16:12:24 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:12:28 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:12:54 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-26 16:12:59 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-26 16:12:59 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 352, Response time: 5.45s
+2025-11-26 16:12:59 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-26 16:12:59 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-26 16:12:59 - user_interface - ERROR - user_interface.py:680 - Error in practice mode: too many values to unpack (expected 3)
+2025-11-26 16:13:44 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:13:47 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:14:06 - models - INFO - models.py:202 - Updated stats for question 199ead87-dedf-4c6f-b66e-087e607a7818: 0.0% success rate
+2025-11-26 16:14:06 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:14:06 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 199ead87-dedf-4c6f-b66e-087e607a7818: incorrect
+2025-11-26 16:14:19 - models - INFO - models.py:202 - Updated stats for question 199ead87-dedf-4c6f-b66e-087e607a7818: 0.0% success rate
+2025-11-26 16:14:19 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:14:19 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 199ead87-dedf-4c6f-b66e-087e607a7818: incorrect
+2025-11-26 16:14:22 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:14:24 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:14:30 - models - INFO - models.py:202 - Updated stats for question 199ead87-dedf-4c6f-b66e-087e607a7818: 0.0% success rate
+2025-11-26 16:14:30 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:14:30 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 199ead87-dedf-4c6f-b66e-087e607a7818: incorrect
+2025-11-26 16:14:40 - models - INFO - models.py:202 - Updated stats for question 304f262e-fbff-407e-a3b8-865de2dcd9d0: 0.0% success rate
+2025-11-26 16:14:40 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:14:40 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 304f262e-fbff-407e-a3b8-865de2dcd9d0: incorrect
+2025-11-26 16:14:45 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:14:47 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:14:52 - models - INFO - models.py:202 - Updated stats for question 304f262e-fbff-407e-a3b8-865de2dcd9d0: 0.0% success rate
+2025-11-26 16:14:52 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:14:52 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 304f262e-fbff-407e-a3b8-865de2dcd9d0: incorrect
+2025-11-26 16:15:06 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-26 16:15:10 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-26 16:15:10 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 341, Response time: 4.28s
+2025-11-26 16:15:10 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-26 16:15:10 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-26 16:15:10 - user_interface - ERROR - user_interface.py:680 - Error in practice mode: too many values to unpack (expected 3)
+2025-11-26 16:25:41 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-26 16:25:50 - quiz_manager - INFO - quiz_manager.py:412 - Selected 2 questions for test mode
+2025-11-26 16:25:56 - models - INFO - models.py:202 - Updated stats for question 9efee57e-2b0f-4350-b39c-26fd81d535d4: 66.7% success rate
+2025-11-26 16:25:56 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:25:56 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 9efee57e-2b0f-4350-b39c-26fd81d535d4: incorrect
+2025-11-26 16:26:11 - models - INFO - models.py:202 - Updated stats for question f4872c8d-9ea3-4bdb-8f96-897e018eddc9: 100.0% success rate
+2025-11-26 16:26:11 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:26:11 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for f4872c8d-9ea3-4bdb-8f96-897e018eddc9: correct
+2025-11-26 16:26:11 - file_manager - INFO - file_manager.py:184 - Saved test result: 1/2 (50.0%)
+2025-11-26 16:26:17 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-26 16:26:23 - quiz_manager - INFO - quiz_manager.py:412 - Selected 2 questions for test mode
+2025-11-26 16:26:30 - models - INFO - models.py:202 - Updated stats for question 7fe4702b-d65a-4a07-8e40-e25395b5724c: 100.0% success rate
+2025-11-26 16:26:30 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:26:30 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 7fe4702b-d65a-4a07-8e40-e25395b5724c: correct
+2025-11-26 16:26:37 - models - INFO - models.py:202 - Updated stats for question 9efee57e-2b0f-4350-b39c-26fd81d535d4: 75.0% success rate
+2025-11-26 16:26:37 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:26:37 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 9efee57e-2b0f-4350-b39c-26fd81d535d4: correct
+2025-11-26 16:26:37 - file_manager - INFO - file_manager.py:184 - Saved test result: 2/2 (100.0%)
+2025-11-26 16:26:41 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:26:43 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:27:00 - models - INFO - models.py:202 - Updated stats for question d2182fbc-2f12-4fce-852b-ac85e4f29e63: 0.0% success rate
+2025-11-26 16:27:00 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:27:00 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for d2182fbc-2f12-4fce-852b-ac85e4f29e63: incorrect
+2025-11-26 16:27:06 - models - INFO - models.py:202 - Updated stats for question 199ead87-dedf-4c6f-b66e-087e607a7818: 0.0% success rate
+2025-11-26 16:27:06 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:27:06 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 199ead87-dedf-4c6f-b66e-087e607a7818: incorrect
+2025-11-26 16:27:15 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-26 16:27:22 - quiz_manager - INFO - quiz_manager.py:381 - Selected 2 questions for practice mode
+2025-11-26 16:27:45 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-26 16:27:49 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-26 16:27:49 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 348, Response time: 4.17s
+2025-11-26 16:27:49 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-26 16:27:49 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-26 16:27:49 - user_interface - ERROR - user_interface.py:680 - Error in practice mode: too many values to unpack (expected 3)
+2025-11-26 16:30:31 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-26 16:30:31 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-26 16:30:31 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-26 16:30:32 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-26 16:30:32 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-26 16:30:32 - file_manager - INFO - file_manager.py:139 - Successfully loaded 13 questions from data\questions.json
+2025-11-26 16:30:32 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 13 questions
+2025-11-26 16:30:32 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-26 16:30:32 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-26 16:30:32 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 13 questions
+2025-11-26 16:30:32 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-26 16:30:32 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-26 16:30:32 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-26 16:31:43 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-26 16:31:52 - quiz_manager - INFO - quiz_manager.py:412 - Selected 2 questions for test mode
+2025-11-26 16:32:02 - models - INFO - models.py:202 - Updated stats for question d2182fbc-2f12-4fce-852b-ac85e4f29e63: 50.0% success rate
+2025-11-26 16:32:02 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:32:02 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for d2182fbc-2f12-4fce-852b-ac85e4f29e63: correct
+2025-11-26 16:32:12 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-26 16:32:19 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-26 16:32:19 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 354, Response time: 6.25s
+2025-11-26 16:32:19 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-26 16:32:19 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-26 16:32:19 - models - INFO - models.py:202 - Updated stats for question 5866189b-79d8-417d-8a45-ed7ea7b9bba9: 0.0% success rate
+2025-11-26 16:32:19 - file_manager - INFO - file_manager.py:84 - Successfully saved 13 questions to data\questions.json
+2025-11-26 16:32:19 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 5866189b-79d8-417d-8a45-ed7ea7b9bba9: incorrect
+2025-11-26 16:32:19 - file_manager - INFO - file_manager.py:184 - Saved test result: 1/2 (50.0%)
+2025-11-26 16:33:34 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-26 16:33:39 - __main__ - INFO - main.py:152 - Application cleanup completed

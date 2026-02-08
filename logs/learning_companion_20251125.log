@@ -65,3 +65,41 @@
 2025-11-25 09:00:28 - user_interface - INFO - user_interface.py:203 - User selected: Statistics Viewing
 2025-11-25 09:01:03 - user_interface - INFO - user_interface.py:203 - User selected: Manage Questions
 2025-11-25 09:06:41 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-25 10:37:43 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-25 10:37:43 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-25 10:37:43 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-25 10:37:43 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-25 10:37:43 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-25 10:37:43 - file_manager - INFO - file_manager.py:139 - Successfully loaded 9 questions from data\questions.json
+2025-11-25 10:37:43 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 9 questions
+2025-11-25 10:37:43 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-25 10:37:43 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-25 10:37:43 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 9 questions
+2025-11-25 10:37:43 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-25 10:37:43 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-25 10:37:43 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-25 10:37:49 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-25 10:37:56 - quiz_manager - INFO - quiz_manager.py:381 - Selected 3 questions for practice mode
+2025-11-25 10:38:04 - models - INFO - models.py:202 - Updated stats for question cfb38b6d-943c-4303-a471-3846d8f6dc75: 100.0% success rate
+2025-11-25 10:38:04 - file_manager - INFO - file_manager.py:84 - Successfully saved 9 questions to data\questions.json
+2025-11-25 10:38:04 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for cfb38b6d-943c-4303-a471-3846d8f6dc75: correct
+2025-11-25 10:39:06 - models - INFO - models.py:202 - Updated stats for question 199ead87-dedf-4c6f-b66e-087e607a7818: 0.0% success rate
+2025-11-25 10:39:06 - file_manager - INFO - file_manager.py:84 - Successfully saved 9 questions to data\questions.json
+2025-11-25 10:39:06 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 199ead87-dedf-4c6f-b66e-087e607a7818: incorrect
+2025-11-25 10:39:17 - models - INFO - models.py:202 - Updated stats for question c43aa5bc-c52d-4495-92c5-d577d45bdb94: 100.0% success rate
+2025-11-25 10:39:17 - file_manager - INFO - file_manager.py:84 - Successfully saved 9 questions to data\questions.json
+2025-11-25 10:39:17 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for c43aa5bc-c52d-4495-92c5-d577d45bdb94: correct
+2025-11-25 10:40:16 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-25 10:40:27 - quiz_manager - INFO - quiz_manager.py:412 - Selected 3 questions for test mode
+2025-11-25 10:40:38 - models - INFO - models.py:202 - Updated stats for question cfb38b6d-943c-4303-a471-3846d8f6dc75: 100.0% success rate
+2025-11-25 10:40:38 - file_manager - INFO - file_manager.py:84 - Successfully saved 9 questions to data\questions.json
+2025-11-25 10:40:38 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for cfb38b6d-943c-4303-a471-3846d8f6dc75: correct
+2025-11-25 10:40:50 - models - INFO - models.py:202 - Updated stats for question 304f262e-fbff-407e-a3b8-865de2dcd9d0: 0.0% success rate
+2025-11-25 10:40:50 - file_manager - INFO - file_manager.py:84 - Successfully saved 9 questions to data\questions.json
+2025-11-25 10:40:50 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 304f262e-fbff-407e-a3b8-865de2dcd9d0: incorrect
+2025-11-25 10:40:57 - models - INFO - models.py:202 - Updated stats for question c43aa5bc-c52d-4495-92c5-d577d45bdb94: 100.0% success rate
+2025-11-25 10:40:57 - file_manager - INFO - file_manager.py:84 - Successfully saved 9 questions to data\questions.json
+2025-11-25 10:40:57 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for c43aa5bc-c52d-4495-92c5-d577d45bdb94: correct
+2025-11-25 10:40:57 - file_manager - INFO - file_manager.py:184 - Saved test result: 2/3 (66.7%)
+2025-11-25 10:41:39 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-25 10:41:42 - __main__ - INFO - main.py:152 - Application cleanup completed

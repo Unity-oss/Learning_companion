@@ -1,0 +1,208 @@
+2025-11-28 09:19:47 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-28 09:19:47 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-28 09:19:47 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-28 09:19:48 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-28 09:19:48 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-28 09:19:48 - file_manager - INFO - file_manager.py:139 - Successfully loaded 13 questions from data\questions.json
+2025-11-28 09:19:48 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 13 questions
+2025-11-28 09:19:48 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-28 09:19:48 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-28 09:19:48 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 13 questions
+2025-11-28 09:19:48 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-28 09:19:48 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-28 09:19:48 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-28 09:19:54 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-28 09:19:56 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-28 09:40:08 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-28 09:40:08 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-28 09:40:08 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-28 09:40:08 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-28 09:40:08 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-28 09:40:08 - file_manager - INFO - file_manager.py:139 - Successfully loaded 13 questions from data\questions.json
+2025-11-28 09:40:08 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 13 questions
+2025-11-28 09:40:08 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-28 09:40:08 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-28 09:40:08 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 13 questions
+2025-11-28 09:40:08 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-28 09:40:08 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-28 09:40:08 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-28 09:40:16 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-28 09:40:18 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-28 09:47:48 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-28 09:47:48 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-28 09:47:48 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-28 09:47:48 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-28 09:47:48 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-28 09:47:48 - file_manager - INFO - file_manager.py:139 - Successfully loaded 13 questions from data\questions.json
+2025-11-28 09:47:48 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 13 questions
+2025-11-28 09:47:48 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-28 09:47:48 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-28 09:47:48 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 13 questions
+2025-11-28 09:47:48 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-28 09:47:48 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-28 09:47:48 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-28 09:47:59 - user_interface - INFO - user_interface.py:203 - User selected: Generate Questions
+2025-11-28 09:48:56 - quiz_manager - INFO - quiz_manager.py:256 - Generating 3 questions for topic: python, difficulty: 1
+2025-11-28 09:48:56 - llm_client - INFO - llm_client.py:284 - Generating 3 questions for topic: python, difficulty: 1
+2025-11-28 09:49:08 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 09:49:08 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 718, Response time: 11.89s
+2025-11-28 09:49:08 - llm_client - INFO - llm_client.py:368 - Questions generated successfully
+2025-11-28 09:49:08 - quiz_manager - INFO - quiz_manager.py:287 - Successfully generated 3 questions
+2025-11-28 09:50:17 - file_manager - INFO - file_manager.py:84 - Successfully saved 14 questions to data\questions.json
+2025-11-28 09:50:17 - quiz_manager - INFO - quiz_manager.py:95 - Added question: e918e0db-18af-4c54-80ce-51ea9a04fd56
+2025-11-28 09:50:17 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 09:50:17 - quiz_manager - INFO - quiz_manager.py:95 - Added question: 9b2de385-d198-4da8-8b0c-1b301caf6450
+2025-11-28 09:50:17 - file_manager - INFO - file_manager.py:84 - Successfully saved 16 questions to data\questions.json
+2025-11-28 09:50:17 - quiz_manager - INFO - quiz_manager.py:95 - Added question: 1e3fe325-ad7f-4fdc-a87d-2664193e6756
+2025-11-28 09:50:46 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-28 09:50:56 - quiz_manager - INFO - quiz_manager.py:381 - Selected 3 questions for practice mode
+2025-11-28 09:51:11 - models - INFO - models.py:202 - Updated stats for question 304f262e-fbff-407e-a3b8-865de2dcd9d0: 0.0% success rate
+2025-11-28 09:51:11 - file_manager - INFO - file_manager.py:84 - Successfully saved 16 questions to data\questions.json
+2025-11-28 09:51:11 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 304f262e-fbff-407e-a3b8-865de2dcd9d0: incorrect
+2025-11-28 09:51:33 - models - INFO - models.py:202 - Updated stats for question d2182fbc-2f12-4fce-852b-ac85e4f29e63: 66.7% success rate
+2025-11-28 09:51:33 - file_manager - INFO - file_manager.py:84 - Successfully saved 16 questions to data\questions.json
+2025-11-28 09:51:33 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for d2182fbc-2f12-4fce-852b-ac85e4f29e63: correct
+2025-11-28 09:52:32 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-28 09:52:38 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 09:52:38 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 392, Response time: 5.92s
+2025-11-28 09:52:38 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-28 09:52:38 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-28 09:52:38 - models - INFO - models.py:202 - Updated stats for question 115c4581-e644-4eb6-864a-e06254a726dc: 100.0% success rate
+2025-11-28 09:52:38 - file_manager - INFO - file_manager.py:84 - Successfully saved 16 questions to data\questions.json
+2025-11-28 09:52:38 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 115c4581-e644-4eb6-864a-e06254a726dc: correct
+2025-11-28 09:53:44 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-28 09:53:51 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-28 09:54:38 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-28 09:54:38 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-28 09:54:38 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-28 09:54:39 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-28 09:54:39 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-28 09:54:39 - file_manager - INFO - file_manager.py:139 - Successfully loaded 16 questions from data\questions.json
+2025-11-28 09:54:39 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 16 questions
+2025-11-28 09:54:39 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-28 09:54:39 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-28 09:54:39 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 16 questions
+2025-11-28 09:54:39 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-28 09:54:39 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-28 09:54:39 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-28 09:54:55 - user_interface - INFO - user_interface.py:203 - User selected: Manage Questions
+2025-11-28 09:57:25 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 09:57:25 - quiz_manager - INFO - quiz_manager.py:196 - Deleted question: 9b2de385-d198-4da8-8b0c-1b301caf6450
+2025-11-28 09:58:15 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-28 09:58:29 - quiz_manager - INFO - quiz_manager.py:412 - Selected 5 questions for test mode
+2025-11-28 09:59:02 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-28 09:59:10 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 09:59:10 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 401, Response time: 7.89s
+2025-11-28 09:59:10 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-28 09:59:10 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-28 09:59:10 - models - INFO - models.py:202 - Updated stats for question 115c4581-e644-4eb6-864a-e06254a726dc: 50.0% success rate
+2025-11-28 09:59:10 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 09:59:10 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 115c4581-e644-4eb6-864a-e06254a726dc: incorrect
+2025-11-28 09:59:39 - models - INFO - models.py:202 - Updated stats for question e918e0db-18af-4c54-80ce-51ea9a04fd56: 100.0% success rate
+2025-11-28 09:59:39 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 09:59:39 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for e918e0db-18af-4c54-80ce-51ea9a04fd56: correct
+2025-11-28 09:59:52 - models - INFO - models.py:202 - Updated stats for question 7fe4702b-d65a-4a07-8e40-e25395b5724c: 100.0% success rate
+2025-11-28 09:59:52 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 09:59:52 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 7fe4702b-d65a-4a07-8e40-e25395b5724c: correct
+2025-11-28 10:00:01 - models - INFO - models.py:202 - Updated stats for question c43aa5bc-c52d-4495-92c5-d577d45bdb94: 100.0% success rate
+2025-11-28 10:00:01 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 10:00:01 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for c43aa5bc-c52d-4495-92c5-d577d45bdb94: correct
+2025-11-28 10:00:14 - models - INFO - models.py:202 - Updated stats for question f109d136-9449-4ff6-92fe-b713fd56c0a2: 100.0% success rate
+2025-11-28 10:00:14 - file_manager - INFO - file_manager.py:84 - Successfully saved 15 questions to data\questions.json
+2025-11-28 10:00:14 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for f109d136-9449-4ff6-92fe-b713fd56c0a2: correct
+2025-11-28 10:00:14 - file_manager - INFO - file_manager.py:184 - Saved test result: 4/5 (80.0%)
+2025-11-28 10:01:18 - user_interface - INFO - user_interface.py:203 - User selected: System Information
+2025-11-28 10:02:01 - user_interface - INFO - user_interface.py:203 - User selected: Export Data
+2025-11-28 10:02:30 - file_manager - INFO - file_manager.py:413 - Exported 15 questions to questions_export_20251128_100215.json
+2025-11-28 10:49:27 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-28 10:49:29 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-28 14:46:16 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-28 14:46:16 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-28 14:46:16 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-28 14:46:17 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-28 14:46:17 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-28 14:46:17 - file_manager - INFO - file_manager.py:139 - Successfully loaded 15 questions from data\questions.json
+2025-11-28 14:46:17 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 15 questions
+2025-11-28 14:46:17 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-28 14:46:17 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-28 14:46:17 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 15 questions
+2025-11-28 14:46:17 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-28 14:46:17 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-28 14:46:17 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-28 14:46:19 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-28 14:46:21 - __main__ - INFO - main.py:152 - Application cleanup completed
+2025-11-28 15:01:16 - config.app_config - INFO - app_config.py:327 - Configuration validation passed
+2025-11-28 15:01:16 - file_manager - INFO - file_manager.py:46 - Initialized FileManager with data directory: data
+2025-11-28 15:01:16 - __main__ - INFO - main.py:62 - Using OpenAI LLM client
+2025-11-28 15:01:17 - llm_client - INFO - llm_client.py:160 - Initialized OpenAI client with model: gpt-4o-mini
+2025-11-28 15:01:17 - llm_client - INFO - llm_client.py:538 - Initialized LLM manager with provider: openai
+2025-11-28 15:01:17 - file_manager - INFO - file_manager.py:139 - Successfully loaded 15 questions from data\questions.json
+2025-11-28 15:01:17 - quiz_manager - INFO - quiz_manager.py:61 - Loaded 15 questions
+2025-11-28 15:01:17 - file_manager - INFO - file_manager.py:265 - Config file does not exist, returning default config
+2025-11-28 15:01:17 - quiz_manager - INFO - quiz_manager.py:67 - Configuration loaded successfully
+2025-11-28 15:01:17 - quiz_manager - INFO - quiz_manager.py:54 - QuizManager initialized with 15 questions
+2025-11-28 15:01:17 - user_interface - INFO - user_interface.py:189 - UserInterface initialized
+2025-11-28 15:01:17 - __main__ - INFO - main.py:87 - AI Learning Companion initialized successfully
+2025-11-28 15:01:17 - __main__ - INFO - main.py:116 - Starting AI Learning Companion
+2025-11-28 15:01:50 - user_interface - INFO - user_interface.py:203 - User selected: Generate Questions
+2025-11-28 15:02:55 - quiz_manager - INFO - quiz_manager.py:256 - Generating 5 questions for topic: python, difficulty: 2
+2025-11-28 15:02:55 - llm_client - INFO - llm_client.py:284 - Generating 5 questions for topic: python, difficulty: 2
+2025-11-28 15:03:16 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 15:03:16 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 968, Response time: 21.21s
+2025-11-28 15:03:16 - llm_client - INFO - llm_client.py:368 - Questions generated successfully
+2025-11-28 15:03:16 - quiz_manager - INFO - quiz_manager.py:287 - Successfully generated 5 questions
+2025-11-28 15:04:36 - file_manager - INFO - file_manager.py:84 - Successfully saved 16 questions to data\questions.json
+2025-11-28 15:04:36 - quiz_manager - INFO - quiz_manager.py:95 - Added question: dcffd787-fda9-4361-ae60-9ad72616258a
+2025-11-28 15:04:36 - file_manager - INFO - file_manager.py:84 - Successfully saved 17 questions to data\questions.json
+2025-11-28 15:04:36 - quiz_manager - INFO - quiz_manager.py:95 - Added question: e33a6cdd-0aeb-4e21-af17-05cbe1103b24
+2025-11-28 15:04:36 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:04:36 - quiz_manager - INFO - quiz_manager.py:95 - Added question: ab952ba4-d43f-4431-9586-d1014d6532fb
+2025-11-28 15:04:44 - user_interface - INFO - user_interface.py:203 - User selected: Statistics Viewing
+2025-11-28 15:05:42 - user_interface - INFO - user_interface.py:203 - User selected: Practice Mode
+2025-11-28 15:05:50 - quiz_manager - INFO - quiz_manager.py:381 - Selected 3 questions for practice mode
+2025-11-28 15:06:19 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-28 15:06:23 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 15:06:23 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 361, Response time: 3.73s
+2025-11-28 15:06:23 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-28 15:06:23 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-28 15:06:23 - models - INFO - models.py:202 - Updated stats for question 5866189b-79d8-417d-8a45-ed7ea7b9bba9: 0.0% success rate
+2025-11-28 15:06:23 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:06:23 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 5866189b-79d8-417d-8a45-ed7ea7b9bba9: incorrect
+2025-11-28 15:07:28 - models - INFO - models.py:202 - Updated stats for question 304f262e-fbff-407e-a3b8-865de2dcd9d0: 0.0% success rate
+2025-11-28 15:07:28 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:07:28 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 304f262e-fbff-407e-a3b8-865de2dcd9d0: incorrect
+2025-11-28 15:08:04 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-28 15:08:07 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 15:08:07 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 380, Response time: 3.98s
+2025-11-28 15:08:07 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-28 15:08:07 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-28 15:08:07 - models - INFO - models.py:202 - Updated stats for question 5866189b-79d8-417d-8a45-ed7ea7b9bba9: 0.0% success rate
+2025-11-28 15:08:08 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:08:08 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for 5866189b-79d8-417d-8a45-ed7ea7b9bba9: incorrect
+2025-11-28 15:08:23 - user_interface - INFO - user_interface.py:203 - User selected: Test Mode
+2025-11-28 15:08:34 - quiz_manager - INFO - quiz_manager.py:412 - Selected 3 questions for test mode
+2025-11-28 15:08:46 - models - INFO - models.py:202 - Updated stats for question cfb38b6d-943c-4303-a471-3846d8f6dc75: 100.0% success rate
+2025-11-28 15:08:46 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:08:46 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for cfb38b6d-943c-4303-a471-3846d8f6dc75: correct
+2025-11-28 15:09:18 - llm_client - INFO - llm_client.py:391 - Evaluating student answer
+2025-11-28 15:09:22 - httpx - INFO - _client.py:1025 - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2025-11-28 15:09:22 - llm_client - INFO - llm_client.py:207 - OpenAI API call successful. Tokens used: 428, Response time: 4.80s
+2025-11-28 15:09:22 - llm_client - INFO - llm_client.py:440 - Answer evaluation completed successfully
+2025-11-28 15:09:22 - quiz_manager - INFO - quiz_manager.py:463 - Freeform answer evaluated: False
+2025-11-28 15:09:22 - models - INFO - models.py:202 - Updated stats for question ab952ba4-d43f-4431-9586-d1014d6532fb: 0.0% success rate
+2025-11-28 15:09:22 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:09:22 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for ab952ba4-d43f-4431-9586-d1014d6532fb: incorrect
+2025-11-28 15:09:34 - models - INFO - models.py:202 - Updated stats for question dcffd787-fda9-4361-ae60-9ad72616258a: 100.0% success rate
+2025-11-28 15:09:34 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:09:34 - quiz_manager - INFO - quiz_manager.py:506 - Recorded answer for dcffd787-fda9-4361-ae60-9ad72616258a: correct
+2025-11-28 15:09:34 - file_manager - INFO - file_manager.py:184 - Saved test result: 2/3 (66.7%)
+2025-11-28 15:09:42 - user_interface - INFO - user_interface.py:203 - User selected: Manage Questions
+2025-11-28 15:10:40 - file_manager - INFO - file_manager.py:84 - Successfully saved 18 questions to data\questions.json
+2025-11-28 15:10:40 - quiz_manager - INFO - quiz_manager.py:227 - Question dcffd787-fda9-4361-ae60-9ad72616258a disabled
+2025-11-28 15:11:28 - file_manager - INFO - file_manager.py:84 - Successfully saved 17 questions to data\questions.json
+2025-11-28 15:11:28 - quiz_manager - INFO - quiz_manager.py:196 - Deleted question: ab952ba4-d43f-4431-9586-d1014d6532fb
+2025-11-28 15:11:42 - user_interface - INFO - user_interface.py:203 - User selected: System Information
+2025-11-28 15:12:04 - user_interface - INFO - user_interface.py:203 - User selected: Export Data
+2025-11-28 15:12:14 - file_manager - INFO - file_manager.py:413 - Exported 17 questions to questions_export_20251128_151211.json
+2025-11-28 15:12:54 - user_interface - INFO - user_interface.py:203 - User selected: Exit
+2025-11-28 15:12:57 - __main__ - INFO - main.py:152 - Application cleanup completed

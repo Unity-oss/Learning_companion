@@ -1,0 +1,384 @@
+{
+  "metadata": {
+    "saved_at": "2025-11-26T16:14:19.761303",
+    "version": "1.0",
+    "total_questions": 13
+  },
+  "questions": {
+    "9efee57e-2b0f-4350-b39c-26fd81d535d4": {
+      "question_id": "9efee57e-2b0f-4350-b39c-26fd81d535d4",
+      "question_type": "mcq",
+      "topic": "girls",
+      "question_text": "What is a common activity that many girls participate in during childhood?",
+      "options": [
+        "A) Playing sports",
+        "B) Studying physics",
+        "C) Investing in stocks",
+        "D) Cooking gourmet meals"
+      ],
+      "correct_answer": "A",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Playing sports is a typical activity that encourages physical exercise and teamwork among girls.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741214",
+      "modified_at": "2025-11-26T16:11:16.388769",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 2,
+        "correct_answers": 2,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-26T16:11:16.388763",
+        "average_response_time": 9.747710466384888
+      }
+    },
+    "c43aa5bc-c52d-4495-92c5-d577d45bdb94": {
+      "question_id": "c43aa5bc-c52d-4495-92c5-d577d45bdb94",
+      "question_type": "mcq",
+      "topic": "girls",
+      "question_text": "Which of the following is often considered a traditional role for girls in many cultures?",
+      "options": [
+        "A) Policeman",
+        "B) Nurse",
+        "C) Scientist",
+        "D) Architect"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Nursing has historically been seen as a traditional role for girls due to societal norms.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741281",
+      "modified_at": "2025-11-25T10:40:57.789801",
+      "statistics": {
+        "times_shown_practice": 1,
+        "times_shown_test": 1,
+        "correct_answers": 2,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-25T10:40:57.789797",
+        "average_response_time": 6.279724359512329
+      }
+    },
+    "f4872c8d-9ea3-4bdb-8f96-897e018eddc9": {
+      "question_id": "f4872c8d-9ea3-4bdb-8f96-897e018eddc9",
+      "question_type": "mcq",
+      "topic": "girls",
+      "question_text": "What is a common form of self-expression that many girls use?",
+      "options": [
+        "A) Writing poetry",
+        "B) Calculating equations",
+        "C) Building machines",
+        "D) Conducting experiments"
+      ],
+      "correct_answer": "A",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Writing poetry is a widely used method for self-expression among girls.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741320",
+      "modified_at": "2025-11-26T16:11:00.244680",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 2,
+        "correct_answers": 2,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-26T16:11:00.244674",
+        "average_response_time": 6.278459429740906
+      }
+    },
+    "87d65293-20b4-4d1c-babe-d39d7247767a": {
+      "question_id": "87d65293-20b4-4d1c-babe-d39d7247767a",
+      "question_type": "freeform",
+      "topic": "girls",
+      "question_text": "What are some important factors that influence the development of girls during adolescence?",
+      "options": null,
+      "correct_answer": null,
+      "reference_answer": "During adolescence, girls experience various influences that shape their development. These include social interactions with peers, family dynamics, cultural expectations, and personal interests. Peer pressure can play a significant role in shaping self-identity, while support from family can provide emotional stability. Additionally, societal norms and media representations can impact self-esteem and aspirations.",
+      "key_points": [
+        "Peer interactions",
+        "Family support",
+        "Cultural influences"
+      ],
+      "explanation": "",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-20T10:16:14.741352",
+      "modified_at": "2025-11-20T10:16:14.741353",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "cfb38b6d-943c-4303-a471-3846d8f6dc75": {
+      "question_id": "cfb38b6d-943c-4303-a471-3846d8f6dc75",
+      "question_type": "mcq",
+      "topic": "Python Dictionaries",
+      "question_text": "What is the correct way to create an empty dictionary in Python?",
+      "options": [
+        "A) {} ",
+        "B) []",
+        "C) ()",
+        "D) <>"
+      ],
+      "correct_answer": "A",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "In Python, an empty dictionary can be created using curly braces '{}'.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 2,
+      "created_at": "2025-11-25T08:51:39.187947",
+      "modified_at": "2025-11-25T10:40:38.503090",
+      "statistics": {
+        "times_shown_practice": 1,
+        "times_shown_test": 1,
+        "correct_answers": 2,
+        "incorrect_answers": 0,
+        "last_shown": "2025-11-25T10:40:38.503083",
+        "average_response_time": 6.590331673622131
+      }
+    },
+    "304f262e-fbff-407e-a3b8-865de2dcd9d0": {
+      "question_id": "304f262e-fbff-407e-a3b8-865de2dcd9d0",
+      "question_type": "mcq",
+      "topic": "Python Dictionaries",
+      "question_text": "Which method is used to add a new key-value pair to a dictionary?",
+      "options": [
+        "A) add()",
+        "B) append()",
+        "C) update()",
+        "D) insert()"
+      ],
+      "correct_answer": "C",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "The update() method is used to add new key-value pairs or update existing ones in a dictionary.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 2,
+      "created_at": "2025-11-25T08:51:39.188019",
+      "modified_at": "2025-11-25T10:40:50.264198",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 1,
+        "correct_answers": 0,
+        "incorrect_answers": 1,
+        "last_shown": "2025-11-25T10:40:50.264193",
+        "average_response_time": 7.874464750289917
+      }
+    },
+    "199ead87-dedf-4c6f-b66e-087e607a7818": {
+      "question_id": "199ead87-dedf-4c6f-b66e-087e607a7818",
+      "question_type": "mcq",
+      "topic": "Python Dictionaries",
+      "question_text": "How can you access the value associated with the key 'name' in a dictionary called 'person'?",
+      "options": [
+        "A) person['name']",
+        "B) person.get('name')",
+        "C) Both A and B",
+        "D) None of the above"
+      ],
+      "correct_answer": "C",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Both person['name'] and person.get('name') can be used to access the value associated with the key 'name'.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 2,
+      "created_at": "2025-11-25T08:51:39.188051",
+      "modified_at": "2025-11-26T16:14:19.754730",
+      "statistics": {
+        "times_shown_practice": 3,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 3,
+        "last_shown": "2025-11-26T16:14:19.754725",
+        "average_response_time": 21.04541277885437
+      }
+    },
+    "115c4581-e644-4eb6-864a-e06254a726dc": {
+      "question_id": "115c4581-e644-4eb6-864a-e06254a726dc",
+      "question_type": "freeform",
+      "topic": "Python Dictionaries",
+      "question_text": "Explain the difference between a dictionary and a list in Python.",
+      "options": null,
+      "correct_answer": null,
+      "reference_answer": "A dictionary in Python is a collection of key-value pairs, where each key is unique and is used to access its associated value. A list, on the other hand, is an ordered collection of items that can be accessed by their index. While dictionaries provide a way to retrieve values based on keys, lists allow for ordered data retrieval and can contain duplicate items.",
+      "key_points": [
+        "Dictionaries store data as key-value pairs.",
+        "Lists store data as ordered items indexed by positions.",
+        "Dictionaries have unique keys, whereas lists can have duplicate values."
+      ],
+      "explanation": "",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 2,
+      "created_at": "2025-11-25T08:51:39.188080",
+      "modified_at": "2025-11-25T08:51:39.188081",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "5866189b-79d8-417d-8a45-ed7ea7b9bba9": {
+      "question_id": "5866189b-79d8-417d-8a45-ed7ea7b9bba9",
+      "question_type": "freeform",
+      "topic": "Python Dictionaries",
+      "question_text": "Describe a real-world application where dictionaries in Python could be useful.",
+      "options": null,
+      "correct_answer": null,
+      "reference_answer": "Dictionaries can be very useful in applications such as data storage for user profiles in a web application. For example, each user could be represented as a dictionary with keys such as 'username', 'email', 'age', and 'preferences', allowing easy access to user information and efficient updates. This structure allows developers to quickly retrieve and manipulate user data based on unique identifiers (keys) like 'username'.",
+      "key_points": [
+        "Dictionaries allow for efficient data access via unique keys.",
+        "Ideal for representing structured data such as user profiles.",
+        "Facilitates easy updates and modifications to data."
+      ],
+      "explanation": "",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 2,
+      "created_at": "2025-11-25T08:51:39.188102",
+      "modified_at": "2025-11-25T08:51:39.188102",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "d2182fbc-2f12-4fce-852b-ac85e4f29e63": {
+      "question_id": "d2182fbc-2f12-4fce-852b-ac85e4f29e63",
+      "question_type": "mcq",
+      "topic": "architecture design",
+      "question_text": "What is the primary purpose of architectural design?",
+      "options": [
+        "A) To create aesthetically pleasing structures",
+        "B) To ensure the safety and functionality of buildings",
+        "C) To follow personal artistic expression",
+        "D) To minimize construction costs"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "The primary purpose of architectural design is to ensure that buildings are safe, functional, and meet the needs of their users.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415349",
+      "modified_at": "2025-11-26T15:57:35.415360",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "7fe4702b-d65a-4a07-8e40-e25395b5724c": {
+      "question_id": "7fe4702b-d65a-4a07-8e40-e25395b5724c",
+      "question_type": "mcq",
+      "topic": "architecture design",
+      "question_text": "Which of the following is a common material used in architectural design?",
+      "options": [
+        "A) Plastic",
+        "B) Steel",
+        "C) Paper",
+        "D) Fabric"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "Steel is a common material used in architectural design due to its strength and durability.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415572",
+      "modified_at": "2025-11-26T15:57:35.415576",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "f109d136-9449-4ff6-92fe-b713fd56c0a2": {
+      "question_id": "f109d136-9449-4ff6-92fe-b713fd56c0a2",
+      "question_type": "mcq",
+      "topic": "architecture design",
+      "question_text": "What is the term for the layout of spaces within a building?",
+      "options": [
+        "A) Aesthetics",
+        "B) Floor plan",
+        "C) Elevation",
+        "D) Facade"
+      ],
+      "correct_answer": "B",
+      "reference_answer": null,
+      "key_points": [],
+      "explanation": "A floor plan is the term used to describe the layout of spaces within a building.",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415717",
+      "modified_at": "2025-11-26T15:57:35.415720",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    },
+    "9cee3b54-b917-4b44-af3d-a05e05bd0ffc": {
+      "question_id": "9cee3b54-b917-4b44-af3d-a05e05bd0ffc",
+      "question_type": "freeform",
+      "topic": "architecture design",
+      "question_text": "What are the key elements to consider in architectural design?",
+      "options": null,
+      "correct_answer": null,
+      "reference_answer": "Key elements in architectural design include functionality, aesthetics, safety, sustainability, and context. Functionality ensures that the building serves its intended purpose effectively. Aesthetics relates to the visual appeal and style of the structure. Safety involves compliance with building codes and regulations to protect occupants. Sustainability focuses on minimizing environmental impact and energy consumption. Context refers to the relationship of the building with its surroundings, including cultural and environmental aspects.",
+      "key_points": [
+        "Functionality",
+        "Aesthetics",
+        "Safety",
+        "Sustainability",
+        "Context"
+      ],
+      "explanation": "",
+      "source": "llm",
+      "is_enabled": true,
+      "difficulty_level": 1,
+      "created_at": "2025-11-26T15:57:35.415861",
+      "modified_at": "2025-11-26T15:57:35.415863",
+      "statistics": {
+        "times_shown_practice": 0,
+        "times_shown_test": 0,
+        "correct_answers": 0,
+        "incorrect_answers": 0,
+        "last_shown": null,
+        "average_response_time": 0.0
+      }
+    }
+  }
+}
